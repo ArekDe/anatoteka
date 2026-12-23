@@ -2,6 +2,7 @@
 """PNG z render_zanatomy.py -> WebP w assets, miniatury i ilustracje.json.
 
 python3 przygotuj.py KATALOG_PNG      (wymaga ImageMagick)
+Katalog moze miec tylko czesc miesni, narysowana w trybie "oba": pozostale zostaja w aplikacji bez zmian.
 """
 import glob, json, os, pathlib, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -13,11 +14,14 @@ WIDAC = 150   # tyle pikseli koloru musi byc widac, zeby ujecie przyczepu bylo c
 raport = {}
 for f in sorted(glob.glob(str(PNG / "raport_*.json")), key=os.path.getmtime):  # nowsze rendery wygrywaja
     for mid, r in json.load(open(f)).items():
-        raport.setdefault(mid, dict(ujecia=[], brak=[])); raport[mid]["ujecia"] += r["ujecia"]; raport[mid]["brak"] += r["brak"]
+        nowe = {u["tryb"] for u in r["ujecia"]}
+        raport[mid] = dict(ujecia=[u for u in raport.get(mid, dict(ujecia=[]))["ujecia"] if u["tryb"] not in nowe] + r["ujecia"], brak=r["brak"])
 (ASSETS / "rys").mkdir(parents=True, exist_ok=True); (ASSETS / "mini").mkdir(exist_ok=True)
 
+SPIS = ASSETS / "ilustracje.json"; stare = json.loads(SPIS.read_text(encoding="utf-8")) if SPIS.exists() else {}
 wynik, zadania = {}, []
 for mid, k in MIESNIE.items():
+    if mid not in raport: wynik[mid] = stare[mid]; continue
     r = raport[mid]; assert not r["brak"], (mid, r["brak"])
     kolej = {u: i for i, u in enumerate(k["ujecia"])}
     lista = sorted((dict(u, P=False, K=False) for u in r["ujecia"] if u["tryb"] == "miesien"), key=lambda u: kolej[u["ujecie"]])
@@ -33,7 +37,7 @@ for mid, k in MIESNIE.items():
     # miniatura: srodek pierwszego ujecia, na ktorym miesien wypelnia kadr
     zadania.append(["magick", PNG / lista[0]["plik"], "-gravity", "center", "-crop", "1000x1000+0+0", "+repage", "-resize", "240x240", "-quality", "82", ASSETS / "mini" / f"{mid}.webp"])
 with ThreadPoolExecutor(8) as ex: list(ex.map(lambda z: subprocess.run(z, check=True), zadania))
-(ASSETS / "ilustracje.json").write_text(json.dumps(wynik, indent=1), encoding="utf-8")
+SPIS.write_text(json.dumps(wynik, indent=1), encoding="utf-8")
 uzyte = {pathlib.Path(u["plik"]).name for l in wynik.values() for u in l}
 print("zbedne pliki:", sorted({p.name for p in (ASSETS / "rys").iterdir()} - uzyte))
 print("rysunkow", len(uzyte), "MiB", round(sum(p.stat().st_size for d in ("rys", "mini") for p in (ASSETS / d).iterdir()) / 2**20, 1),

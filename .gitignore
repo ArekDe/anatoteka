@@ -9,6 +9,3 @@ local.properties
 __pycache__/
 # Oryginalny model Z-Anatomy (83 MB) nie trafia do repozytorium; zob. README
 ilustracje/zrodla/**/*.zip
-# Wczesne próby rysunków, zastąpione przez render_zanatomy.py
-ilustracje/render.py
-ilustracje/probka/

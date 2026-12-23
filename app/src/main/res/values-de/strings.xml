@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Także nazwa pliku z treścią w assets/tresc -->
+    <string name="language">de</string>
+
+    <!-- Zakładki i teksty wspólne -->
+    <string name="tab_atlas">Atlas</string>
+    <string name="tab_cards">Karteikarten</string>
+    <string name="tab_quiz">Quiz</string>
+    <string name="tab_progress">Fortschritt</string>
+    <string name="back">Zurück</string>
+    <string name="close">Schließen</string>
+    <string name="muscles">Muskeln</string>
+    <string name="bones">Knochen</string>
+    <string name="nerves">Nerven</string>
+    <string name="all">Alle</string>
+    <string name="whole_body">Ganzer Körper</string>
+    <string name="n_of_m">%1$d von %2$d</string>
+
+    <!-- Atlas -->
+    <string name="atlas_muscles">Muskelatlas</string>
+    <string name="atlas_bones">Knochenatlas</string>
+    <string name="atlas_nerves">Nervenatlas</string>
+    <string name="hint_muscles">Name, Latein oder Nerv</string>
+    <string name="hint_bones">Name, Latein oder Teil</string>
+    <string name="hint_nerves">Name, Latein oder Muskel</string>
+    <string name="missing_muscle">Kein solcher Muskel gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
+    <string name="missing_bone">Kein solcher Knochen gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
+    <string name="missing_nerve">Kein solcher Nerv gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
+    <string name="clear">Löschen</string>
+    <string name="whole_region">Ganze Region</string>
+    <string name="all_muscles_3d">Muskeln des ganzen Körpers in 3D</string>
+    <string name="skeleton_3d">Ganzes Skelett in 3D</string>
+    <string name="all_nerves_3d">Alle Nerven in 3D</string>
+
+    <!-- Strona mięśnia, kości i nerwu -->
+    <string name="origin">Ursprung</string>
+    <string name="insertion">Ansatz</string>
+    <string name="both_attachments">Ursprung und Ansatz</string>
+    <string name="innervation">Innervation</string>
+    <string name="segments">Segmente: %1$s</string>
+    <string name="action">Funktion</string>
+    <string name="good_to_know">Gut zu wissen</string>
+    <string name="tap_to_enlarge">%1$s, %2$s. Zum Vergrößern tippen.</string>
+    <string name="no_attachments">Ursprung und Ansatz liegen nicht am Knochen, deshalb fehlen sie auf den Zeichnungen.</string>
+    <string name="tiny_attachments">Ursprung und Ansatz sind zu klein, um sie auf den Zeichnungen zu markieren.</string>
+    <string name="no_insertion">Der Ansatz liegt nicht am Knochen, deshalb zeigen die Zeichnungen nur den Ursprung.</string>
+    <string name="no_origin">Der Ursprung liegt nicht am Knochen, deshalb zeigen die Zeichnungen nur den Ansatz.</string>
+    <string name="landmarks">Wichtige Strukturen</string>
+    <string name="connects_with">Verbunden mit</string>
+    <string name="muscles_begin">Hier entspringen</string>
+    <string name="muscles_end">Hier setzen an</string>
+    <string name="course">Verlauf</string>
+    <string name="supplies_muscles">Versorgte Muskeln</string>
+    <string name="supplies_motor">Motorische Versorgung</string>
+    <string name="in_detail">Genauer</string>
+    <string name="sensation">Sensibilität</string>
+    <string name="when_injured">Bei Schädigung</string>
+
+    <!-- Ujęcia na rysunkach i w modelu -->
+    <string name="view_front">Von vorn</string>
+    <string name="view_back">Von hinten</string>
+    <string name="view_side">Von der Seite</string>
+    <string name="view_medial">Medial</string>
+    <string name="view_above">Von oben</string>
+    <string name="view_below">Von unten</string>
+    <string name="view_sole">Fußsohle</string>
+    <string name="view_inside">Von innen</string>
+    <string name="view_left">Linke Seite</string>
+
+    <!-- Model 3D -->
+    <string name="model_drag">%1$s, 3D-Modell. Zum Drehen seitlich ziehen.</string>
+    <string name="model_name">%1$s, 3D-Modell</string>
+    <string name="drag_to_rotate">Zum Drehen seitlich ziehen</string>
+    <string name="full_screen">Vollbild</string>
+    <string name="no_3d">Dieses Telefon kann das 3D-Modell nicht anzeigen.</string>
+    <string name="loading_model">Modell wird geladen…</string>
+    <string name="gestures">Ein Finger dreht, zwei zoomen und verschieben</string>
+    <string name="left_side">%1$s (linke Seite)</string>
+    <string name="hide">Ausblenden</string>
+    <string name="show">Öffnen</string>
+    <string name="attachments">Ansätze</string>
+    <string name="nerve">Nerv</string>
+    <string name="other_nerves">Andere Nerven</string>
+    <string name="nearby_muscles">Benachbarte Muskeln</string>
+    <string name="supplied_muscles">Versorgte Muskeln</string>
+    <string name="see_through_bones">Knochen durchsichtig</string>
+    <string name="undo">Rückgängig</string>
+    <string name="restore_all">Alle einblenden (%1$d)</string>
+    <string name="depth_deeper">Tiefere</string>
+    <string name="depth_deepest">Tiefste</string>
+    <string name="tap_part">Tippe auf einen Teil des Modells, um seinen Namen zu sehen.</string>
+    <string name="quality">Modellqualität</string>
+    <string name="quality_low">Niedrig</string>
+    <string name="quality_high">Hoch</string>
+    <string name="legend_origin">Ursprung</string>
+    <string name="legend_insertion">Ansatz</string>
+    <string name="legend_absent">%1$s: nicht am Knochen</string>
+
+    <!-- Fiszki -->
+    <string name="which_muscle">Welcher Muskel ist das?</string>
+    <string name="muscle_to_identify">Zeichnung eines Muskels zum Erkennen</string>
+    <plurals name="cards_today">
+        <item quantity="one">%d Karte für heute</item>
+        <item quantity="other">%d Karten für heute</item>
+    </plurals>
+    <string name="reviews_and_new">Wiederholungen: %1$d, neue: %2$d</string>
+    <string name="start_study">Lernen beginnen</string>
+    <string name="all_done">Für heute alles erledigt</string>
+    <string name="reviews_return">Die nächsten Wiederholungen erscheinen von selbst, wenn es so weit ist.</string>
+    <string name="new_per_day">Neue Karten pro Tag</string>
+    <string name="study_part">Einen Teil lernen</string>
+    <string name="choose_section">Bereich wählen</string>
+    <string name="hide_sections">Bereiche einklappen</string>
+    <string name="n_today">%1$d für heute</string>
+    <string name="done">erledigt</string>
+    <string name="seen_of">Gesehen: %1$d von %2$d</string>
+    <string name="end_study">Lernen beenden</string>
+    <plurals name="answers_given">
+        <item quantity="one">Du hast %d Antwort gegeben.</item>
+        <item quantity="other">Du hast %d Antworten gegeben.</item>
+    </plurals>
+    <string name="nothing_due">In diesem Bereich gibt es gerade nichts zu wiederholen.</string>
+    <string name="back_to_cards">Zurück zu den Karteikarten</string>
+    <string name="show_answer">Antwort zeigen</string>
+    <string name="how_did_it_go">Wie lief es? Unter jeder Bewertung steht, wann die Karte wiederkommt.</string>
+    <string name="rate_again">Weiß nicht</string>
+    <string name="rate_hard">Schwer</string>
+    <string name="rate_good">Gut</string>
+    <string name="rate_easy">Leicht</string>
+    <string name="minutes">%1$d Min.</string>
+    <string name="hours">%1$d Std.</string>
+    <plurals name="days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d Monat</item>
+        <item quantity="other">%d Monate</item>
+    </plurals>
+    <string name="years">%1$.1f Jahre</string>
+
+    <!-- Quiz -->
+    <string name="quiz_intro">10 Fragen zu Zeichnungen, Ansätzen, Innervation und Funktion der Muskeln.</string>
+    <string name="quiz_topics">Worum soll es gehen?</string>
+    <string name="only_chosen">%1$s: nur gewählte Bereiche</string>
+    <string name="start_quiz">Quiz starten</string>
+    <string name="end_quiz">Quiz beenden</string>
+    <string name="main_action">Hauptfunktion</string>
+    <string name="all_actions">Alle Funktionen: %1$s.</string>
+    <string name="see_result">Ergebnis ansehen</string>
+    <string name="next">Weiter</string>
+    <string name="correct_answer">richtige Antwort</string>
+    <string name="wrong_answer">deine Antwort, falsch</string>
+    <string name="result">Ergebnis: %1$d von %2$d</string>
+    <string name="no_mistakes">Fehlerfrei.</string>
+    <string name="to_review">Zum Wiederholen. Tippe auf einen Muskel, um ihn im Atlas zu sehen:</string>
+    <string name="identify_on_drawing">Erkennen auf der Zeichnung</string>
+    <string name="finish">Beenden</string>
+
+    <!-- Postępy -->
+    <string name="streak">in Folge gelernt</string>
+    <plurals name="ratings">
+        <item quantity="one">%d Karte</item>
+        <item quantity="other">%d Karten</item>
+    </plurals>
+    <string name="ratings_today">heute bewertet</string>
+    <string name="seen">Gesehen</string>
+    <string name="mastered">Gefestigt</string>
+    <string name="mastered_note">Eine gefestigte Karte behältst du mindestens 3 Wochen im Gedächtnis.</string>
+    <string name="weakest">Schwächste Bereiche</string>
+    <string name="weakest_empty">Sie erscheinen hier, sobald du mindestens 5 Fragen aus einem Bereich beantwortet hast.</string>
+    <string name="percent_good">%1$d %% richtig</string>
+
+    <!-- Ustawienia -->
+    <string name="settings">Einstellungen</string>
+    <string name="app_language">Sprache</string>
+    <string name="language_system">Wie im Telefon</string>
+    <string name="model_3d">3D-Modell</string>
+    <string name="about_link">Über die App, Urheber und Lizenzen</string>
+
+    <!-- O aplikacji -->
+    <string name="about">Über die App</string>
+    <string name="about_intro">Anatoteka ist ein interaktiver Anatomie-Atlas und eine Lernhilfe. Die App beschreibt die Muskeln, Knochen und Nerven des ganzen Körpers, und das 3D-Modell zeigt sie von allen Seiten. Karteikarten und Quiz helfen, das Wissen über die Muskeln zu festigen.</string>
+    <string name="about_offline">Die App funktioniert ohne Internet und sendet nichts vom Telefon.</string>
+    <string name="about_author_title">Autor</string>
+    <string name="about_author">Die App wird von ArekDe entwickelt:</string>
+    <string name="about_content_title">Zum Inhalt</string>
+    <string name="about_content">Beschreibungen und Übersetzungen wurden noch nicht von Fachleuten geprüft. Vergleiche Wichtiges deshalb mit einem Lehrbuch. Die App dient nicht zur Diagnose oder Behandlung.</string>
+    <string name="about_model_title">3D-Modell und Zeichnungen</string>
+    <string name="about_model">Sie beruhen auf dem Modell Z-Anatomy (Gauthier Kervyn und Mitautoren), das auf BodyParts3D aufbaut, © The Database Center for Life Science (CC BY 4.0). Änderungen: Auswahl der Strukturen, vereinfachte Netze, Farben, Beleuchtung, markierte Ansätze sowie ergänzte Muskeln, Nerven, Knorpel und Zähne, die im Modell fehlten. Die markierten Ansatzflächen sind nur ungefähr; die vollständige Liste steht in der Beschreibung des Muskels.</string>
+    <string name="about_license">Modell und Zeichnungen stehen unter der Lizenz CC BY-SA 4.0. Du darfst sie kopieren und verändern, wenn du die Urheber nennst und dieselbe Lizenz beibehältst:</string>
+    <string name="about_cards">Die Wiederholungstermine berechnet der Algorithmus FSRS-6 auf Grundlage von py-fsrs, © Open Spaced Repetition (MIT-Lizenz).</string>
+    <string name="about_source_title">Quellcode</string>
+    <string name="about_source">Der Code der App ist offen und steht unter der Lizenz GPL-3.0:</string>
+</resources>

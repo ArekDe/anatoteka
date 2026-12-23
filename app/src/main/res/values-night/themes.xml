@@ -1,6 +1,6 @@
 <resources>
     <color name="tlo">#0F1518</color>
-    <style name="Theme.Fizjo" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Anatoteka" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/tlo</item>
     </style>
 </resources>

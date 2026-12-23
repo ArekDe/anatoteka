@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Także nazwa pliku z treścią w assets/tresc -->
+    <string name="language">pl</string>
+
+    <!-- Zakładki i teksty wspólne -->
+    <string name="tab_atlas">Atlas</string>
+    <string name="tab_cards">Fiszki</string>
+    <string name="tab_quiz">Quiz</string>
+    <string name="tab_progress">Postępy</string>
+    <string name="back">Wróć</string>
+    <string name="close">Zamknij</string>
+    <string name="muscles">Mięśnie</string>
+    <string name="bones">Kości</string>
+    <string name="nerves">Nerwy</string>
+    <string name="all">Wszystkie</string>
+    <string name="whole_body">Całe ciało</string>
+    <string name="n_of_m">%1$d z %2$d</string>
+
+    <!-- Atlas -->
+    <string name="atlas_muscles">Atlas mięśni</string>
+    <string name="atlas_bones">Atlas kości</string>
+    <string name="atlas_nerves">Atlas nerwów</string>
+    <string name="hint_muscles">Nazwa, łacina albo nerw</string>
+    <string name="hint_bones">Nazwa, łacina albo element</string>
+    <string name="hint_nerves">Nazwa, łacina albo mięsień</string>
+    <string name="missing_muscle">Nie ma takiego mięśnia. Sprawdź pisownię albo wybierz inny dział.</string>
+    <string name="missing_bone">Nie ma takiej kości. Sprawdź pisownię albo wybierz inny dział.</string>
+    <string name="missing_nerve">Nie ma takiego nerwu. Sprawdź pisownię albo wybierz inny dział.</string>
+    <string name="clear">Wyczyść</string>
+    <string name="whole_region">Cała okolica</string>
+    <string name="all_muscles_3d">Mięśnie całego ciała w 3D</string>
+    <string name="skeleton_3d">Cały szkielet w 3D</string>
+    <string name="all_nerves_3d">Wszystkie nerwy w 3D</string>
+
+    <!-- Strona mięśnia, kości i nerwu -->
+    <string name="origin">Przyczep początkowy</string>
+    <string name="insertion">Przyczep końcowy</string>
+    <string name="both_attachments">Oba przyczepy</string>
+    <string name="innervation">Unerwienie</string>
+    <string name="segments">Segmenty: %1$s</string>
+    <string name="action">Działanie</string>
+    <string name="good_to_know">Warto wiedzieć</string>
+    <string name="tap_to_enlarge">%1$s, %2$s. Dotknij, aby powiększyć.</string>
+    <string name="no_attachments">Przyczepy nie leżą na kości, dlatego nie ma ich na rysunkach.</string>
+    <string name="tiny_attachments">Przyczepy są zbyt małe, aby zaznaczyć je na rysunkach.</string>
+    <string name="no_insertion">Przyczep końcowy nie leży na kości, dlatego na rysunkach jest tylko początkowy.</string>
+    <string name="no_origin">Przyczep początkowy nie leży na kości, dlatego na rysunkach jest tylko końcowy.</string>
+    <string name="landmarks">Najważniejsze elementy</string>
+    <string name="connects_with">Łączy się z</string>
+    <string name="muscles_begin">Tu się zaczynają</string>
+    <string name="muscles_end">Tu się kończą</string>
+    <string name="course">Przebieg</string>
+    <string name="supplies_muscles">Unerwia mięśnie</string>
+    <string name="supplies_motor">Unerwia ruchowo</string>
+    <string name="in_detail">Dokładniej</string>
+    <string name="sensation">Czucie</string>
+    <string name="when_injured">Gdy jest uszkodzony</string>
+
+    <!-- Ujęcia na rysunkach i w modelu -->
+    <string name="view_front">Przód</string>
+    <string name="view_back">Tył</string>
+    <string name="view_side">Bok</string>
+    <string name="view_medial">Przyśrodkowo</string>
+    <string name="view_above">Od góry</string>
+    <string name="view_below">Od dołu</string>
+    <string name="view_sole">Podeszwa</string>
+    <string name="view_inside">Od wewnątrz</string>
+    <string name="view_left">Lewy bok</string>
+
+    <!-- Model 3D -->
+    <string name="model_drag">%1$s, model 3D. Przeciągnij w bok, aby obrócić.</string>
+    <string name="model_name">%1$s, model 3D</string>
+    <string name="drag_to_rotate">Przeciągnij w bok, aby obrócić</string>
+    <string name="full_screen">Pełny ekran</string>
+    <string name="no_3d">Ten telefon nie wyświetli modelu 3D.</string>
+    <string name="loading_model">Wczytuję model…</string>
+    <string name="gestures">Jeden palec obraca, dwa przybliżają i przesuwają</string>
+    <string name="left_side">%1$s (strona lewa)</string>
+    <string name="hide">Ukryj</string>
+    <string name="show">Pokaż</string>
+    <string name="attachments">Przyczepy</string>
+    <string name="nerve">Nerw</string>
+    <string name="other_nerves">Inne nerwy</string>
+    <string name="nearby_muscles">Sąsiednie mięśnie</string>
+    <string name="supplied_muscles">Unerwiane mięśnie</string>
+    <string name="see_through_bones">Prześwietl kości</string>
+    <string name="undo">Cofnij</string>
+    <string name="restore_all">Przywróć wszystkie (%1$d)</string>
+    <string name="depth_deeper">Głębsze</string>
+    <string name="depth_deepest">Najgłębsze</string>
+    <string name="tap_part">Dotknij części modelu, aby zobaczyć jej nazwę.</string>
+    <string name="quality">Jakość modelu</string>
+    <string name="quality_low">Oszczędna</string>
+    <string name="quality_high">Wysoka</string>
+    <string name="legend_origin">początkowy</string>
+    <string name="legend_insertion">końcowy</string>
+    <string name="legend_absent">%1$s: nie na kości</string>
+
+    <!-- Fiszki -->
+    <string name="which_muscle">Jaki to mięsień?</string>
+    <string name="muscle_to_identify">Rysunek mięśnia do rozpoznania</string>
+    <plurals name="cards_today">
+        <item quantity="one">%d fiszka na dziś</item>
+        <item quantity="few">%d fiszki na dziś</item>
+        <item quantity="many">%d fiszek na dziś</item>
+        <item quantity="other">%d fiszki na dziś</item>
+    </plurals>
+    <string name="reviews_and_new">Powtórki: %1$d, nowe: %2$d</string>
+    <string name="start_study">Zacznij naukę</string>
+    <string name="all_done">Na dziś wszystko</string>
+    <string name="reviews_return">Następne powtórki pojawią się same, kiedy przyjdzie na nie pora.</string>
+    <string name="new_per_day">Nowe fiszki dziennie</string>
+    <string name="study_part">Ucz się wybranej części</string>
+    <string name="choose_section">Wybierz dział</string>
+    <string name="hide_sections">Zwiń działy</string>
+    <string name="n_today">%1$d na dziś</string>
+    <string name="done">zrobione</string>
+    <string name="seen_of">Poznane: %1$d z %2$d</string>
+    <string name="end_study">Zakończ naukę</string>
+    <plurals name="answers_given">
+        <item quantity="one">Za Tobą %d odpowiedź.</item>
+        <item quantity="few">Za Tobą %d odpowiedzi.</item>
+        <item quantity="many">Za Tobą %d odpowiedzi.</item>
+        <item quantity="other">Za Tobą %d odpowiedzi.</item>
+    </plurals>
+    <string name="nothing_due">W tym dziale nie ma teraz nic do powtórki.</string>
+    <string name="back_to_cards">Wróć do fiszek</string>
+    <string name="show_answer">Pokaż odpowiedź</string>
+    <string name="how_did_it_go">Jak poszło? Pod oceną widać, kiedy fiszka wróci.</string>
+    <string name="rate_again">Nie wiem</string>
+    <string name="rate_hard">Trudne</string>
+    <string name="rate_good">Dobrze</string>
+    <string name="rate_easy">Łatwe</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours">%1$d godz.</string>
+    <plurals name="days">
+        <item quantity="one">%d dzień</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dni</item>
+        <item quantity="other">%d dnia</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d miesiąc</item>
+        <item quantity="few">%d miesiące</item>
+        <item quantity="many">%d miesięcy</item>
+        <item quantity="other">%d miesiąca</item>
+    </plurals>
+    <string name="years">%1$.1f roku</string>
+
+    <!-- Quiz -->
+    <string name="quiz_intro">10 pytań o rysunki, przyczepy, unerwienie i działanie mięśni.</string>
+    <string name="quiz_topics">Z czego pytać?</string>
+    <string name="only_chosen">%1$s: tylko wybrane działy</string>
+    <string name="start_quiz">Zacznij quiz</string>
+    <string name="end_quiz">Zakończ quiz</string>
+    <string name="main_action">Główne działanie</string>
+    <string name="all_actions">Wszystkie działania: %1$s.</string>
+    <string name="see_result">Zobacz wynik</string>
+    <string name="next">Dalej</string>
+    <string name="correct_answer">poprawna odpowiedź</string>
+    <string name="wrong_answer">Twoja odpowiedź, błędna</string>
+    <string name="result">Wynik: %1$d z %2$d</string>
+    <string name="no_mistakes">Bez błędu.</string>
+    <string name="to_review">Do powtórki. Dotknij mięśnia, aby zobaczyć go w atlasie:</string>
+    <string name="identify_on_drawing">Rozpoznanie na rysunku</string>
+    <string name="finish">Zakończ</string>
+
+    <!-- Postępy -->
+    <string name="streak">nauki z rzędu</string>
+    <plurals name="ratings">
+        <item quantity="one">%d ocena</item>
+        <item quantity="few">%d oceny</item>
+        <item quantity="many">%d ocen</item>
+        <item quantity="other">%d oceny</item>
+    </plurals>
+    <string name="ratings_today">fiszek dzisiaj</string>
+    <string name="seen">Poznane</string>
+    <string name="mastered">Utrwalone</string>
+    <string name="mastered_note">Utrwalona fiszka to taka, którą pamiętasz przez co najmniej 3 tygodnie.</string>
+    <string name="weakest">Najsłabsze działy</string>
+    <string name="weakest_empty">Pojawią się tu, gdy odpowiesz na co najmniej 5 pytań z jednego działu.</string>
+    <string name="percent_good">%1$d%% dobrze</string>
+
+    <!-- Ustawienia -->
+    <string name="settings">Ustawienia</string>
+    <string name="app_language">Język</string>
+    <string name="language_system">Jak w telefonie</string>
+    <string name="model_3d">Model 3D</string>
+    <string name="about_link">O aplikacji, autorzy i licencje</string>
+
+    <!-- O aplikacji -->
+    <string name="about">O aplikacji</string>
+    <string name="about_intro">Anatoteka to interaktywny atlas anatomii i pomoc w nauce. Opisuje mięśnie, kości i nerwy całego ciała, a model 3D pozwala obejrzeć je z każdej strony. Fiszki i quiz pomagają utrwalić wiedzę o mięśniach.</string>
+    <string name="about_offline">Aplikacja działa bez internetu i niczego nie wysyła z telefonu.</string>
+    <string name="about_author_title">Autor</string>
+    <string name="about_author">Aplikację tworzy ArekDe:</string>
+    <string name="about_content_title">O treści</string>
+    <string name="about_content">Opisów ani tłumaczeń nie sprawdził jeszcze specjalista, dlatego ważne informacje porównaj z podręcznikiem. Aplikacja nie służy do diagnozowania ani leczenia.</string>
+    <string name="about_model_title">Model 3D i rysunki</string>
+    <string name="about_model">Powstały na podstawie modelu Z-Anatomy (Gauthier Kervyn i współautorzy), opartego na BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Zmiany: wybór struktur, uproszczone siatki, kolory, oświetlenie, oznaczenia przyczepów oraz dorobione mięśnie, nerwy, chrząstki i zęby, których w nim nie było. Zaznaczone pola przyczepów są przybliżone, a ich pełna lista jest w opisie mięśnia.</string>
+    <string name="about_license">Model i rysunki są dostępne na licencji CC BY-SA 4.0. Możesz je kopiować i zmieniać, jeśli podasz autorów i zachowasz tę samą licencję:</string>
+    <string name="about_cards">Terminy powtórek wylicza algorytm FSRS-6 na podstawie py-fsrs, © Open Spaced Repetition (licencja MIT).</string>
+    <string name="about_source_title">Kod źródłowy</string>
+    <string name="about_source">Kod aplikacji jest otwarty i dostępny na licencji GPL-3.0:</string>
+</resources>

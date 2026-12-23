@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Także nazwa pliku z treścią w assets/tresc -->
+    <string name="language">ru</string>
+
+    <!-- Zakładki i teksty wspólne -->
+    <string name="tab_atlas">Атлас</string>
+    <string name="tab_cards">Карточки</string>
+    <string name="tab_quiz">Тест</string>
+    <string name="tab_progress">Прогресс</string>
+    <string name="back">Назад</string>
+    <string name="close">Закрыть</string>
+    <string name="muscles">Мышцы</string>
+    <string name="bones">Кости</string>
+    <string name="nerves">Нервы</string>
+    <string name="all">Все</string>
+    <string name="whole_body">Всё тело</string>
+    <string name="n_of_m">%1$d из %2$d</string>
+
+    <!-- Atlas -->
+    <string name="atlas_muscles">Атлас мышц</string>
+    <string name="atlas_bones">Атлас костей</string>
+    <string name="atlas_nerves">Атлас нервов</string>
+    <string name="hint_muscles">Название, латынь или нерв</string>
+    <string name="hint_bones">Название, латынь или часть</string>
+    <string name="hint_nerves">Название, латынь или мышца</string>
+    <string name="missing_muscle">Такой мышцы нет. Проверьте написание или выберите другой раздел.</string>
+    <string name="missing_bone">Такой кости нет. Проверьте написание или выберите другой раздел.</string>
+    <string name="missing_nerve">Такого нерва нет. Проверьте написание или выберите другой раздел.</string>
+    <string name="clear">Очистить</string>
+    <string name="whole_region">Вся область</string>
+    <string name="all_muscles_3d">Мышцы всего тела в 3D</string>
+    <string name="skeleton_3d">Весь скелет в 3D</string>
+    <string name="all_nerves_3d">Все нервы в 3D</string>
+
+    <!-- Strona mięśnia, kości i nerwu -->
+    <string name="origin">Начало</string>
+    <string name="insertion">Прикрепление</string>
+    <string name="both_attachments">Начало и прикрепление</string>
+    <string name="innervation">Иннервация</string>
+    <string name="segments">Сегменты: %1$s</string>
+    <string name="action">Функция</string>
+    <string name="good_to_know">Полезно знать</string>
+    <string name="tap_to_enlarge">%1$s, %2$s. Коснитесь, чтобы увеличить.</string>
+    <string name="no_attachments">Начало и прикрепление находятся не на кости, поэтому на рисунках их нет.</string>
+    <string name="tiny_attachments">Места начала и прикрепления слишком малы, чтобы отметить их на рисунках.</string>
+    <string name="no_insertion">Место прикрепления находится не на кости, поэтому на рисунках отмечено только начало.</string>
+    <string name="no_origin">Начало мышцы находится не на кости, поэтому на рисунках отмечено только прикрепление.</string>
+    <string name="landmarks">Основные части</string>
+    <string name="connects_with">С чем соединяется</string>
+    <string name="muscles_begin">Здесь начинаются</string>
+    <string name="muscles_end">Здесь прикрепляются</string>
+    <string name="course">Ход нерва</string>
+    <string name="supplies_muscles">Иннервирует мышцы</string>
+    <string name="supplies_motor">Двигательная иннервация</string>
+    <string name="in_detail">Подробнее</string>
+    <string name="sensation">Чувствительность</string>
+    <string name="when_injured">При повреждении</string>
+
+    <!-- Ujęcia na rysunkach i w modelu -->
+    <string name="view_front">Спереди</string>
+    <string name="view_back">Сзади</string>
+    <string name="view_side">Сбоку</string>
+    <string name="view_medial">Медиально</string>
+    <string name="view_above">Сверху</string>
+    <string name="view_below">Снизу</string>
+    <string name="view_sole">Подошва</string>
+    <string name="view_inside">Изнутри</string>
+    <string name="view_left">Слева</string>
+
+    <!-- Model 3D -->
+    <string name="model_drag">%1$s, 3D-модель. Проведите вбок, чтобы повернуть.</string>
+    <string name="model_name">%1$s, 3D-модель</string>
+    <string name="drag_to_rotate">Проведите вбок, чтобы повернуть</string>
+    <string name="full_screen">На весь экран</string>
+    <string name="no_3d">Этот телефон не может показать 3D-модель.</string>
+    <string name="loading_model">Модель загружается…</string>
+    <string name="gestures">Один палец вращает, два приближают и двигают</string>
+    <string name="left_side">%1$s (левая сторона)</string>
+    <string name="hide">Скрыть</string>
+    <string name="show">Открыть</string>
+    <string name="attachments">Прикрепления</string>
+    <string name="nerve">Нерв</string>
+    <string name="other_nerves">Другие нервы</string>
+    <string name="nearby_muscles">Соседние мышцы</string>
+    <string name="supplied_muscles">Иннервируемые мышцы</string>
+    <string name="see_through_bones">Прозрачные кости</string>
+    <string name="undo">Отменить</string>
+    <string name="restore_all">Вернуть все (%1$d)</string>
+    <string name="depth_deeper">Средние</string>
+    <string name="depth_deepest">Глубокие</string>
+    <string name="tap_part">Коснитесь части модели, чтобы увидеть её название.</string>
+    <string name="quality">Качество модели</string>
+    <string name="quality_low">Низкое</string>
+    <string name="quality_high">Высокое</string>
+    <string name="legend_origin">начало</string>
+    <string name="legend_insertion">прикрепление</string>
+    <string name="legend_absent">%1$s: не на кости</string>
+
+    <!-- Fiszki -->
+    <string name="which_muscle">Какая это мышца?</string>
+    <string name="muscle_to_identify">Рисунок мышцы, которую нужно узнать</string>
+    <plurals name="cards_today">
+        <item quantity="one">%d карточка на сегодня</item>
+        <item quantity="few">%d карточки на сегодня</item>
+        <item quantity="many">%d карточек на сегодня</item>
+        <item quantity="other">%d карточки на сегодня</item>
+    </plurals>
+    <string name="reviews_and_new">Повторения: %1$d, новые: %2$d</string>
+    <string name="start_study">Начать учёбу</string>
+    <string name="all_done">На сегодня всё</string>
+    <string name="reviews_return">Следующие повторения появятся сами, когда придёт время.</string>
+    <string name="new_per_day">Новых карточек в день</string>
+    <string name="study_part">Учить отдельную часть</string>
+    <string name="choose_section">Выбрать раздел</string>
+    <string name="hide_sections">Свернуть разделы</string>
+    <string name="n_today">%1$d на сегодня</string>
+    <string name="done">готово</string>
+    <string name="seen_of">Пройдено: %1$d из %2$d</string>
+    <string name="end_study">Закончить учёбу</string>
+    <plurals name="answers_given">
+        <item quantity="one">Вы дали %d ответ.</item>
+        <item quantity="few">Вы дали %d ответа.</item>
+        <item quantity="many">Вы дали %d ответов.</item>
+        <item quantity="other">Вы дали %d ответа.</item>
+    </plurals>
+    <string name="nothing_due">В этом разделе сейчас нечего повторять.</string>
+    <string name="back_to_cards">Назад к карточкам</string>
+    <string name="show_answer">Показать ответ</string>
+    <string name="how_did_it_go">Как получилось? Под оценкой видно, когда карточка вернётся.</string>
+    <string name="rate_again">Не знаю</string>
+    <string name="rate_hard">Трудно</string>
+    <string name="rate_good">Хорошо</string>
+    <string name="rate_easy">Легко</string>
+    <string name="minutes">%1$d мин</string>
+    <string name="hours">%1$d ч</string>
+    <plurals name="days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d месяц</item>
+        <item quantity="few">%d месяца</item>
+        <item quantity="many">%d месяцев</item>
+        <item quantity="other">%d месяца</item>
+    </plurals>
+    <string name="years">%1$.1f года</string>
+
+    <!-- Quiz -->
+    <string name="quiz_intro">10 вопросов о рисунках, прикреплении, иннервации и функциях мышц.</string>
+    <string name="quiz_topics">О чём спрашивать?</string>
+    <string name="only_chosen">%1$s: только выбранные разделы</string>
+    <string name="start_quiz">Начать тест</string>
+    <string name="end_quiz">Закончить тест</string>
+    <string name="main_action">Основная функция</string>
+    <string name="all_actions">Все функции: %1$s.</string>
+    <string name="see_result">Посмотреть результат</string>
+    <string name="next">Далее</string>
+    <string name="correct_answer">правильный ответ</string>
+    <string name="wrong_answer">ваш ответ, неверный</string>
+    <string name="result">Результат: %1$d из %2$d</string>
+    <string name="no_mistakes">Без ошибок.</string>
+    <string name="to_review">Стоит повторить. Коснитесь мышцы, чтобы открыть её в атласе:</string>
+    <string name="identify_on_drawing">Узнать на рисунке</string>
+    <string name="finish">Закончить</string>
+
+    <!-- Postępy -->
+    <string name="streak">занятий подряд</string>
+    <plurals name="ratings">
+        <item quantity="one">%d оценка</item>
+        <item quantity="few">%d оценки</item>
+        <item quantity="many">%d оценок</item>
+        <item quantity="other">%d оценки</item>
+    </plurals>
+    <string name="ratings_today">карточек сегодня</string>
+    <string name="seen">Пройдено</string>
+    <string name="mastered">Закреплено</string>
+    <string name="mastered_note">Закреплённая карточка — та, которую вы помните не меньше 3 недель.</string>
+    <string name="weakest">Самые слабые разделы</string>
+    <string name="weakest_empty">Они появятся здесь, когда вы ответите хотя бы на 5 вопросов из одного раздела.</string>
+    <string name="percent_good">%1$d %% верно</string>
+
+    <!-- Ustawienia -->
+    <string name="settings">Настройки</string>
+    <string name="app_language">Язык</string>
+    <string name="language_system">Как в телефоне</string>
+    <string name="model_3d">3D-модель</string>
+    <string name="about_link">О приложении, авторы и лицензии</string>
+
+    <!-- O aplikacji -->
+    <string name="about">О приложении</string>
+    <string name="about_intro">Anatoteka — интерактивный атлас анатомии и помощник в учёбе. Он описывает мышцы, кости и нервы всего тела, а 3D-модель позволяет рассмотреть их со всех сторон. Карточки и тест помогают запомнить мышцы.</string>
+    <string name="about_offline">Приложение работает без интернета и ничего не отправляет с телефона.</string>
+    <string name="about_author_title">Автор</string>
+    <string name="about_author">Приложение создаёт ArekDe:</string>
+    <string name="about_content_title">О содержании</string>
+    <string name="about_content">Описания и переводы ещё не проверял специалист, поэтому важные сведения сверяйте с учебником. Приложение не предназначено для диагностики и лечения.</string>
+    <string name="about_model_title">3D-модель и рисунки</string>
+    <string name="about_model">Они созданы на основе модели Z-Anatomy (Gauthier Kervyn и соавторы), которая опирается на BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Изменения: выбор структур, упрощённые сетки, цвета, освещение, отметки мест прикрепления, а также добавленные мышцы, нервы, хрящи и зубы, которых в модели не было. Отмеченные места прикрепления приблизительны, а полный их список есть в описании мышцы.</string>
+    <string name="about_license">Модель и рисунки доступны по лицензии CC BY-SA 4.0. Их можно копировать и изменять, если указать авторов и сохранить ту же лицензию:</string>
+    <string name="about_cards">Даты повторений рассчитывает алгоритм FSRS-6 на основе py-fsrs, © Open Spaced Repetition (лицензия MIT).</string>
+    <string name="about_source_title">Исходный код</string>
+    <string name="about_source">Код приложения открыт и доступен по лицензии GPL-3.0:</string>
+</resources>
