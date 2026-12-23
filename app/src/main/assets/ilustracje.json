@@ -1,0 +1,1451 @@
+{
+ "czworoboczny": [
+  {
+   "plik": "rys/czworoboczny__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/czworoboczny__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/czworoboczny__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/czworoboczny__zblizenieK_gora.webp",
+   "tryb": "przyczepy",
+   "ujecie": "gora",
+   "P": false,
+   "K": true
+  }
+ ],
+ "najszerszy_grzbietu": [
+  {
+   "plik": "rys/najszerszy_grzbietu__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/najszerszy_grzbietu__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/najszerszy_grzbietu__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/najszerszy_grzbietu__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  }
+ ],
+ "dzwigacz_lopatki": [
+  {
+   "plik": "rys/dzwigacz_lopatki__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_lopatki__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_lopatki__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_lopatki__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "rownolegloboczny_wiekszy": [
+  {
+   "plik": "rys/rownolegloboczny_wiekszy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/rownolegloboczny_wiekszy__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "rownolegloboczny_mniejszy": [
+  {
+   "plik": "rys/rownolegloboczny_mniejszy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/rownolegloboczny_mniejszy__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "piersiowy_wiekszy": [
+  {
+   "plik": "rys/piersiowy_wiekszy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/piersiowy_wiekszy__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/piersiowy_wiekszy__przyczepy_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/piersiowy_wiekszy__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/piersiowy_wiekszy__zblizenieK_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "piersiowy_mniejszy": [
+  {
+   "plik": "rys/piersiowy_mniejszy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/piersiowy_mniejszy__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/piersiowy_mniejszy__przyczepy_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/piersiowy_mniejszy__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/piersiowy_mniejszy__zblizenieK_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "podobojczykowy": [
+  {
+   "plik": "rys/podobojczykowy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/podobojczykowy__miesien_dol.webp",
+   "tryb": "miesien",
+   "ujecie": "dol",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/podobojczykowy__zblizenieK_dol.webp",
+   "tryb": "przyczepy",
+   "ujecie": "dol",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zebaty_przedni": [
+  {
+   "plik": "rys/zebaty_przedni__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zebaty_przedni__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zebaty_przedni__przyczepy_odsl_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "odsl_przod",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/zebaty_przedni__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/zebaty_przedni__zblizenieK_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "naramienny": [
+  {
+   "plik": "rys/naramienny__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/naramienny__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/naramienny__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/naramienny__przyczepy_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/naramienny__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/naramienny__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "nadgrzebieniowy": [
+  {
+   "plik": "rys/nadgrzebieniowy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/nadgrzebieniowy__miesien_gora.webp",
+   "tryb": "miesien",
+   "ujecie": "gora",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/nadgrzebieniowy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/nadgrzebieniowy__przyczepy_gora.webp",
+   "tryb": "przyczepy",
+   "ujecie": "gora",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/nadgrzebieniowy__zblizenieP_gora.webp",
+   "tryb": "przyczepy",
+   "ujecie": "gora",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/nadgrzebieniowy__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "podgrzebieniowy": [
+  {
+   "plik": "rys/podgrzebieniowy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/podgrzebieniowy__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/podgrzebieniowy__przyczepy_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/podgrzebieniowy__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/podgrzebieniowy__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "obly_mniejszy": [
+  {
+   "plik": "rys/obly_mniejszy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/obly_mniejszy__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/obly_mniejszy__przyczepy_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/obly_mniejszy__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/obly_mniejszy__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "obly_wiekszy": [
+  {
+   "plik": "rys/obly_wiekszy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/obly_wiekszy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/obly_wiekszy__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  }
+ ],
+ "podlopatkowy": [
+  {
+   "plik": "rys/podlopatkowy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/podlopatkowy__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/podlopatkowy__przyczepy_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/podlopatkowy__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/podlopatkowy__zblizenieK_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "dwuglowy_ramienia": [
+  {
+   "plik": "rys/dwuglowy_ramienia__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dwuglowy_ramienia__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dwuglowy_ramienia__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dwuglowy_ramienia__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/dwuglowy_ramienia__zblizenieK_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": true
+  }
+ ],
+ "ramienny": [
+  {
+   "plik": "rys/ramienny__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienny__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienny__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienny__przyczepy_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/ramienny__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienny__zblizenieK_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "kruczo_ramienny": [
+  {
+   "plik": "rys/kruczo_ramienny__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/kruczo_ramienny__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/kruczo_ramienny__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  }
+ ],
+ "trojglowy_ramienia": [
+  {
+   "plik": "rys/trojglowy_ramienia__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/trojglowy_ramienia__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/trojglowy_ramienia__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/trojglowy_ramienia__przyczepy_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/trojglowy_ramienia__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/trojglowy_ramienia__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "lokciowy": [
+  {
+   "plik": "rys/lokciowy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/lokciowy__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/lokciowy__przyczepy_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/lokciowy__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/lokciowy__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "nawrotny_obly": [
+  {
+   "plik": "rys/nawrotny_obly__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/nawrotny_obly__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/nawrotny_obly__przyczepy_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/nawrotny_obly__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/nawrotny_obly__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zginacz_promieniowy_nadgarstka": [
+  {
+   "plik": "rys/zginacz_promieniowy_nadgarstka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_promieniowy_nadgarstka__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_promieniowy_nadgarstka__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  }
+ ],
+ "dloniowy_dlugi": [
+  {
+   "plik": "rys/dloniowy_dlugi__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dloniowy_dlugi__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dloniowy_dlugi__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  }
+ ],
+ "zginacz_lokciowy_nadgarstka": [
+  {
+   "plik": "rys/zginacz_lokciowy_nadgarstka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_lokciowy_nadgarstka__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_lokciowy_nadgarstka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_lokciowy_nadgarstka__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_lokciowy_nadgarstka__zblizenieK_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zginacz_powierzchowny_palcow": [
+  {
+   "plik": "rys/zginacz_powierzchowny_palcow__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_powierzchowny_palcow__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_powierzchowny_palcow__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_powierzchowny_palcow__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zginacz_gleboki_palcow": [
+  {
+   "plik": "rys/zginacz_gleboki_palcow__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_gleboki_palcow__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_gleboki_palcow__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zginacz_dlugi_kciuka": [
+  {
+   "plik": "rys/zginacz_dlugi_kciuka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_dlugi_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_dlugi_kciuka__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_dlugi_kciuka__zblizenieK_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": true
+  }
+ ],
+ "nawrotny_czworoboczny": [
+  {
+   "plik": "rys/nawrotny_czworoboczny__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/nawrotny_czworoboczny__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  }
+ ],
+ "ramienno_promieniowy": [
+  {
+   "plik": "rys/ramienno_promieniowy__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienno_promieniowy__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienno_promieniowy__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienno_promieniowy__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/ramienno_promieniowy__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_promieniowy_dlugi_nadgarstka": [
+  {
+   "plik": "rys/prostownik_promieniowy_dlugi_nadgarstka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_promieniowy_dlugi_nadgarstka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_promieniowy_dlugi_nadgarstka__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_promieniowy_dlugi_nadgarstka__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_promieniowy_krotki_nadgarstka": [
+  {
+   "plik": "rys/prostownik_promieniowy_krotki_nadgarstka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_promieniowy_krotki_nadgarstka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_promieniowy_krotki_nadgarstka__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_promieniowy_krotki_nadgarstka__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_palcow": [
+  {
+   "plik": "rys/prostownik_palcow__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_palcow__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_palcow__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_palcow__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_palca_malego": [
+  {
+   "plik": "rys/prostownik_palca_malego__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_palca_malego__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_palca_malego__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  }
+ ],
+ "prostownik_lokciowy_nadgarstka": [
+  {
+   "plik": "rys/prostownik_lokciowy_nadgarstka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_lokciowy_nadgarstka__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_lokciowy_nadgarstka__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  }
+ ],
+ "odwracacz": [
+  {
+   "plik": "rys/odwracacz__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwracacz__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwracacz__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwracacz__przyczepy_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/odwracacz__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/odwracacz__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "odwodziciel_dlugi_kciuka": [
+  {
+   "plik": "rys/odwodziciel_dlugi_kciuka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_dlugi_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_dlugi_kciuka__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_dlugi_kciuka__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_krotki_kciuka": [
+  {
+   "plik": "rys/prostownik_krotki_kciuka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_krotki_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_krotki_kciuka__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_krotki_kciuka__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_dlugi_kciuka": [
+  {
+   "plik": "rys/prostownik_dlugi_kciuka__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_dlugi_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_dlugi_kciuka__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_dlugi_kciuka__zblizenieK_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": false,
+   "K": true
+  }
+ ],
+ "prostownik_wskaziciela": [
+  {
+   "plik": "rys/prostownik_wskaziciela__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_wskaziciela__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_wskaziciela__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/prostownik_wskaziciela__zblizenieK_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": false,
+   "K": true
+  }
+ ],
+ "odwodziciel_krotki_kciuka": [
+  {
+   "plik": "rys/odwodziciel_krotki_kciuka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_krotki_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  }
+ ],
+ "zginacz_krotki_kciuka": [
+  {
+   "plik": "rys/zginacz_krotki_kciuka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_krotki_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_krotki_kciuka__zblizenieP_bok.webp",
+   "tryb": "przyczepy",
+   "ujecie": "bok",
+   "P": true,
+   "K": false
+  }
+ ],
+ "przeciwstawiacz_kciuka": [
+  {
+   "plik": "rys/przeciwstawiacz_kciuka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/przeciwstawiacz_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  }
+ ],
+ "przywodziciel_kciuka": [
+  {
+   "plik": "rys/przywodziciel_kciuka__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/przywodziciel_kciuka__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/przywodziciel_kciuka__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/przywodziciel_kciuka__zblizenieK_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": true
+  }
+ ],
+ "odwodziciel_palca_malego": [
+  {
+   "plik": "rys/odwodziciel_palca_malego__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_palca_malego__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_palca_malego__przyczepy_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/odwodziciel_palca_malego__zblizenieP_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/odwodziciel_palca_malego__zblizenieK_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zginacz_krotki_palca_malego": [
+  {
+   "plik": "rys/zginacz_krotki_palca_malego__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_krotki_palca_malego__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_krotki_palca_malego__zblizenieP_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/zginacz_krotki_palca_malego__zblizenieK_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "przeciwstawiacz_palca_malego": [
+  {
+   "plik": "rys/przeciwstawiacz_palca_malego__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/przeciwstawiacz_palca_malego__miesien_przysrodek.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/przeciwstawiacz_palca_malego__zblizenieP_przysrodek.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": true,
+   "K": false
+  }
+ ],
+ "glistowate": [
+  {
+   "plik": "rys/glistowate__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/glistowate__miesien_bok.webp",
+   "tryb": "miesien",
+   "ujecie": "bok",
+   "P": false,
+   "K": false
+  }
+ ],
+ "miedzykostne_grzbietowe": [
+  {
+   "plik": "rys/miedzykostne_grzbietowe__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/miedzykostne_grzbietowe__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/miedzykostne_grzbietowe__zblizenieP_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  }
+ ],
+ "miedzykostne_dloniowe": [
+  {
+   "plik": "rys/miedzykostne_dloniowe__miesien_przod.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/miedzykostne_dloniowe__miesien_tyl.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  }
+ ]
+}
