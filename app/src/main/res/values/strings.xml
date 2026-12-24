@@ -13,7 +13,10 @@
     <string name="close">Close</string>
     <string name="muscles">Muscles</string>
     <string name="bones">Bones</string>
+    <string name="joints">Joints</string>
     <string name="nerves">Nerves</string>
+    <string name="vessels">Vessels</string>
+    <string name="organs">Organs</string>
     <string name="all">All</string>
     <string name="whole_body">Whole body</string>
     <string name="n_of_m">%1$d of %2$d</string>
@@ -21,18 +24,30 @@
     <!-- Atlas -->
     <string name="atlas_muscles">Muscle atlas</string>
     <string name="atlas_bones">Bone atlas</string>
+    <string name="atlas_joints">Joint atlas</string>
     <string name="atlas_nerves">Nerve atlas</string>
+    <string name="atlas_vessels">Vessel atlas</string>
+    <string name="atlas_organs">Organ atlas</string>
     <string name="hint_muscles">Name, Latin or nerve</string>
     <string name="hint_bones">Name, Latin or landmark</string>
+    <string name="hint_joints">Name, Latin or ligament</string>
     <string name="hint_nerves">Name, Latin or muscle</string>
+    <string name="hint_vessels">Name, Latin or branch</string>
+    <string name="hint_organs">Name, Latin or part</string>
     <string name="missing_muscle">No such muscle. Check the spelling or choose another section.</string>
     <string name="missing_bone">No such bone. Check the spelling or choose another section.</string>
+    <string name="missing_joint">No such joint. Check the spelling or choose another section.</string>
     <string name="missing_nerve">No such nerve. Check the spelling or choose another section.</string>
+    <string name="missing_vessel">No such vessel. Check the spelling or choose another section.</string>
+    <string name="missing_organ">No such organ. Check the spelling or choose another section.</string>
     <string name="clear">Clear</string>
     <string name="whole_region">Whole region</string>
     <string name="all_muscles_3d">Muscles of the whole body in 3D</string>
     <string name="skeleton_3d">Whole skeleton in 3D</string>
+    <string name="all_joints_3d">All joints and ligaments in 3D</string>
     <string name="all_nerves_3d">All nerves in 3D</string>
+    <string name="all_vessels_3d">All vessels in 3D</string>
+    <string name="all_organs_3d">All organs in 3D</string>
 
     <!-- Strona mięśnia, kości i nerwu -->
     <string name="origin">Origin</string>
@@ -49,6 +64,8 @@
     <string name="no_origin">The origin is not on bone, so the drawings show only the insertion.</string>
     <string name="landmarks">Main landmarks</string>
     <string name="connects_with">Connects with</string>
+    <string name="description">Description</string>
+    <string name="movements">Movements</string>
     <string name="muscles_begin">Muscles that begin here</string>
     <string name="muscles_end">Muscles that end here</string>
     <string name="course">Course</string>
@@ -57,6 +74,14 @@
     <string name="in_detail">In detail</string>
     <string name="sensation">Sensation</string>
     <string name="when_injured">When it is injured</string>
+    <string name="branches">Branches</string>
+    <string name="tributaries">Tributaries</string>
+    <string name="supplies">Supplies</string>
+    <string name="drains">Drains</string>
+    <string name="location">Location</string>
+    <string name="structure">Structure</string>
+    <string name="function">Function</string>
+    <string name="blood_supply">Blood supply</string>
 
     <!-- Ujęcia na rysunkach i w modelu -->
     <string name="view_front">Front</string>
@@ -83,7 +108,13 @@
     <string name="attachments">Attachments</string>
     <string name="nerve">Nerve</string>
     <string name="other_nerves">Other nerves</string>
+    <string name="other_vessels">Other vessels</string>
+    <string name="nearby_vessels">Nearby vessels</string>
+    <string name="nearby_organs">Nearby organs</string>
     <string name="nearby_muscles">Nearby muscles</string>
+    <string name="nearby_joints">Nearby ligaments</string>
+    <string name="fasciae">Fasciae</string>
+    <string name="nearby_fasciae">Nearby fasciae</string>
     <string name="supplied_muscles">Muscles supplied</string>
     <string name="see_through_bones">See-through bones</string>
     <string name="undo">Undo</string>
@@ -91,6 +122,9 @@
     <string name="depth_deeper">Deeper</string>
     <string name="depth_deepest">Deepest</string>
     <string name="tap_part">Tap a part of the model to see its name.</string>
+    <string name="sex">Sex</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
     <string name="quality">Model quality</string>
     <string name="quality_low">Low</string>
     <string name="quality_high">High</string>
@@ -100,6 +134,14 @@
 
     <!-- Fiszki -->
     <string name="which_muscle">Which muscle is this?</string>
+    <string name="ask_origin">Where does this muscle begin?</string>
+    <string name="ask_origin_many">Where do these muscles begin?</string>
+    <string name="ask_insertion">Where does this muscle end?</string>
+    <string name="ask_insertion_many">Where do these muscles end?</string>
+    <string name="ask_nerve">Which nerve supplies this muscle?</string>
+    <string name="ask_nerve_many">Which nerve supplies these muscles?</string>
+    <string name="ask_action">What does this muscle do?</string>
+    <string name="ask_action_many">What do these muscles do?</string>
     <string name="muscle_to_identify">Drawing of a muscle to identify</string>
     <plurals name="cards_today">
         <item quantity="one">%d card for today</item>
@@ -182,14 +224,15 @@
 
     <!-- O aplikacji -->
     <string name="about">About</string>
-    <string name="about_intro">Anatoteka is an interactive anatomy atlas and study aid. It describes the muscles, bones and nerves of the whole body, and the 3D model shows them from every side. Flashcards and the quiz help you remember the muscles.</string>
+    <string name="about_intro">Anatoteka is an interactive anatomy atlas and study aid. It describes the muscles, bones, joints, nerves, vessels and organs of the whole body, and the 3D model shows them from every side. Flashcards and the quiz help you remember the muscles.</string>
     <string name="about_offline">The app works without the internet and sends nothing from your phone.</string>
     <string name="about_author_title">Author</string>
     <string name="about_author">The app is made by ArekDe:</string>
     <string name="about_content_title">About the content</string>
     <string name="about_content">The descriptions and translations have not yet been checked by a specialist, so compare anything important with a textbook. The app is not meant for diagnosis or treatment.</string>
     <string name="about_model_title">3D model and drawings</string>
-    <string name="about_model">They are based on the Z-Anatomy model (Gauthier Kervyn and co-authors), which builds on BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Changes: a selection of structures, simplified meshes, colours, lighting, marked attachments, and added muscles, nerves, cartilages and teeth that the model did not have. The marked attachment areas are approximate; the full list is in the description of each muscle.</string>
+    <string name="about_model">They are based on the Z-Anatomy model (Gauthier Kervyn and co-authors), which builds on BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Changes: a selection of structures, simplified meshes, colours, lighting, marked attachments, and added muscles, nerves, cartilages, ligaments, teeth and organs that the model did not have. The marked attachment areas are approximate; the full list is in the description of each muscle.</string>
+    <string name="about_female">The female model was derived from the male one. The bones were reshaped using the average differences measured in CT scans of 966 people from the TotalSegmentator dataset (CC BY 4.0); the limbs, larynx and muscle thickness follow published measurements. The female perineum and reproductive organs were modelled separately. It shows an average body, and real bodies vary. Data:</string>
     <string name="about_license">The model and drawings are available under the CC BY-SA 4.0 licence. You may copy and change them if you credit the authors and keep the same licence:</string>
     <string name="about_cards">The FSRS-6 algorithm works out the review dates. It is based on py-fsrs, © Open Spaced Repetition (MIT licence).</string>
     <string name="about_source_title">Source code</string>

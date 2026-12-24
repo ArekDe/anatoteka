@@ -13,6 +13,9 @@ import io.github.arekde.anatoteka.three.Options
 import io.github.arekde.anatoteka.three.Quality
 import io.github.arekde.anatoteka.three.Renderer
 import io.github.arekde.anatoteka.three.Scene
+import io.github.arekde.anatoteka.three.Sex
+import io.github.arekde.anatoteka.three.Variant
+import io.github.arekde.anatoteka.three.boneTexture
 import io.github.arekde.anatoteka.three.bounds
 import io.github.arekde.anatoteka.three.layers
 import io.github.arekde.anatoteka.three.pick
@@ -44,13 +47,14 @@ class RenderTest {
         val content = Content.load(context, "pl")
         val egl = Egl(null, w, h)
         try {
-            for (quality in Quality.entries) {
+            for (variant in Sex.entries.flatMap { sex -> Quality.entries.map { Variant(it, sex) } }) {
+                val label = "${variant.sex}_${variant.quality}"
                 val t0 = System.nanoTime()
-                val model = context.assets.open(quality.file).use(Model3D::read)
+                val model = context.assets.open(variant.file).use(Model3D::read)
                 val t1 = System.nanoTime()
-                val renderer = Renderer(model)
+                val renderer = Renderer(model, boneTexture(context))
                 glFinish()
-                Log.i("AnatotekaRender", "$quality wczytanie ${(t1 - t0) / 1_000_000} ms, wysłanie na GPU ${(System.nanoTime() - t1) / 1_000_000} ms, ${glGetString(GL_RENDERER)}")
+                Log.i("AnatotekaRender", "$label wczytanie ${(t1 - t0) / 1_000_000} ms, wysłanie na GPU ${(System.nanoTime() - t1) / 1_000_000} ms, ${glGetString(GL_RENDERER)}")
 
                 fun layers(route: String, options: Options?) = Topic.of(content, route)!!.let { t -> t to layers(model, t.focus, options ?: t.options, null) }
                 fun shot(name: String, route: String, view: String? = null, options: Options? = null, zoom: Float = 1f) {
@@ -62,7 +66,7 @@ class RenderTest {
                     val colors = HashSet<Int>()
                     for (y in 0 until h step 9) for (x in 0 until w step 9) colors += bmp.getPixel(x, y)
                     assertTrue("$name: pusty obraz", colors.size > 150)
-                    File(dir, "${quality.name}_$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    File(dir, "${label}_$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 }
                 shot("naramienny_przyczepy", "miesien/naramienny", options = Options(attachments = true))
                 shot("triceps_nerw", "miesien/trojglowy_ramienia", options = Options(nerves = true))
@@ -98,6 +102,24 @@ class RenderTest {
                 shot("kulszowy", "nerw/kulszowy")
                 shot("twarzowy", "nerw/cz7")
                 shot("splot", "nerw/splot_ramienny", options = Options(nerves = true))
+                shot("naczynia", Topic.ALL_VESSELS)
+                shot("narzady", Topic.ALL_ORGANS)
+                shot("aorta", "naczynie/aorta")
+                shot("naczynia_mozgu", "naczynie/mozgu")
+                shot("serce", "narzad/serce")
+                shot("mozg", "narzad/mozg")
+                shot("oko_budowa", "narzad/oko")
+                shot("komory_mozgu", "narzad/komory_mozgu")
+                shot("rdzen", "narzad/rdzen_drogi")
+                shot("kolano", "staw/kolanowy")
+                shot("kolano_sasiedzi", "staw/kolanowy", options = Options(joints = true, muscles = true))
+                shot("krzyzowe", "staw/kolano_wewnatrz")
+                shot("kanal_stepu", "staw/kanal_stepu", options = Options(muscles = true))
+                shot("powiez_brzucha", "staw/powiez_brzucha")
+                shot("powiez_uda", "staw/powiez_uda")
+                shot("stawy", Topic.ALL_JOINTS)
+                shot("powiezie", Topic.ALL_MUSCLES, view = "tyl", options = Options(muscles = true, joints = true, fasciae = true))
+                shot("miednica", if (variant.sex == Sex.FEMALE) "narzad/macica" else "narzad/prostata")
 
                 for ((name, route, options) in listOf(
                     Triple("typowa", "miesien/dwuglowy_ramienia", null),
@@ -105,7 +127,11 @@ class RenderTest {
                     Triple("całe ciało", Topic.ALL_MUSCLES, null),
                     Triple("nerw", "nerw/promieniowy", null),
                     Triple("kość prześwietlona", "kosc/lopatka", null),
-                    Triple("najcięższa", "szkielet/nerwy", Options(muscles = true, nerves = true, xray = true)),
+                    Triple("naczynia", Topic.ALL_VESSELS, null),
+                    Triple("narządy", Topic.ALL_ORGANS, null),
+                    Triple("stawy", Topic.ALL_JOINTS, null),
+                    Triple("powięź", "staw/powiez_brzucha", null),
+                    Triple("najcięższa", Topic.ALL_MUSCLES, Options(muscles = true, nerves = true, vessels = true, organs = true, joints = true, fasciae = true, xray = true)),
                 )) {
                     val (topic, layers) = layers(route, options)
                     val c = Camera.framing(model.bounds(topic.focus), "tyl", w.toFloat() / h)
@@ -117,7 +143,7 @@ class RenderTest {
                     val p = System.nanoTime()
                     var hits = 0
                     repeat(20) { if (model.pick(layers, c, w * (0.3f + it * 0.02f), h * 0.45f, w, h, 60f) != null) hits++ }
-                    Log.i("AnatotekaRender", "$quality scena $name: ${"%.1f".format(frame)} ms na klatkę, stuknięcie ${"%.1f".format((System.nanoTime() - p) / 20 / 1e6)} ms ($hits/20 trafień)")
+                    Log.i("AnatotekaRender", "$label scena $name: ${"%.1f".format(frame)} ms na klatkę, stuknięcie ${"%.1f".format((System.nanoTime() - p) / 20 / 1e6)} ms ($hits/20 trafień)")
                 }
             }
         } finally {

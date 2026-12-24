@@ -66,23 +66,38 @@ fun AnatotekaRoot(vm: AppViewModel, onLanguage: (String) -> Unit) {
             composable("atlas") { AtlasScreen(vm.content, openSettings) { nav.navigate(it) } }
             composable("miesien/{id}") { entry ->
                 val muscle = vm.content.muscle(entry.arguments?.getString("id").orEmpty())
-                val quality by vm.quality.collectAsStateWithLifecycle()
-                if (muscle != null) MuscleScreen(vm.content, muscle, quality, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (muscle != null) MuscleScreen(vm.content, muscle, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
             }
             composable("kosc/{id}") { entry ->
                 val bone = vm.content.bone(entry.arguments?.getString("id").orEmpty())
-                val quality by vm.quality.collectAsStateWithLifecycle()
-                if (bone != null) BoneScreen(vm.content, bone, quality, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (bone != null) BoneScreen(vm.content, bone, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+            }
+            composable("staw/{id}") { entry ->
+                val joint = vm.content.joint(entry.arguments?.getString("id").orEmpty())
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (joint != null) JointScreen(vm.content, joint, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
             }
             composable("nerw/{id}") { entry ->
                 val nerve = vm.content.nerve(entry.arguments?.getString("id").orEmpty())
-                val quality by vm.quality.collectAsStateWithLifecycle()
-                if (nerve != null) NerveScreen(vm.content, nerve, quality, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (nerve != null) NerveScreen(vm.content, nerve, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+            }
+            composable("naczynie/{id}") { entry ->
+                val vessel = vm.content.vessel(entry.arguments?.getString("id").orEmpty())
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (vessel != null) VesselScreen(vm.content, vessel, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+            }
+            composable("narzad/{id}") { entry ->
+                val organ = vm.content.organ(entry.arguments?.getString("id").orEmpty())
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (organ != null) OrganScreen(vm.content, organ, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
             }
             composable("model/{kind}/{id}") { entry ->
                 val topic = remember(entry) { Topic.of(vm.content, "${entry.arguments?.getString("kind")}/${entry.arguments?.getString("id")}") }
-                val quality by vm.quality.collectAsStateWithLifecycle()
-                if (topic != null) Model3DScreen(vm.content, topic, quality, vm::setQuality, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
+                val variant by vm.variant.collectAsStateWithLifecycle()
+                if (topic != null) Model3DScreen(vm.content, topic, variant, vm::setVariant, onPage = { nav.navigate(it) }, onBack = { nav.popBackStack() })
             }
             composable("fiszki") {
                 DecksScreen(vm.content, dashboard, openSettings, onNewPerDay = vm::setNewPerDay) { group ->
@@ -117,11 +132,11 @@ fun AnatotekaRoot(vm: AppViewModel, onLanguage: (String) -> Unit) {
             composable("postepy") { ProgressScreen(vm.content, dashboard, openSettings) }
             composable("ustawienia") {
                 var language by remember { mutableStateOf(vm.language) }
-                val quality by vm.quality.collectAsStateWithLifecycle()
+                val variant by vm.variant.collectAsStateWithLifecycle()
                 val newPerDay by vm.newPerDay.collectAsStateWithLifecycle()
                 SettingsScreen(
-                    language, quality, newPerDay,
-                    onLanguage = { language = it; onLanguage(it) }, onQuality = vm::setQuality, onNewPerDay = vm::setNewPerDay,
+                    language, variant, newPerDay,
+                    onLanguage = { language = it; onLanguage(it) }, onVariant = vm::setVariant, onNewPerDay = vm::setNewPerDay,
                     onAbout = { nav.navigate("o_aplikacji") }, onBack = { nav.popBackStack() },
                 )
             }

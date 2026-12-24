@@ -1,5 +1,6 @@
 package io.github.arekde.anatoteka.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.AndroidEmbeddedExternalSurface
 import androidx.compose.foundation.background
@@ -84,7 +85,10 @@ import io.github.arekde.anatoteka.three.Quality
 import io.github.arekde.anatoteka.three.Renderer
 import io.github.arekde.anatoteka.three.Rgb
 import io.github.arekde.anatoteka.three.Scene
+import io.github.arekde.anatoteka.three.Sex
+import io.github.arekde.anatoteka.three.Variant
 import io.github.arekde.anatoteka.three.bounds
+import io.github.arekde.anatoteka.three.boneTexture
 import io.github.arekde.anatoteka.three.layers
 import io.github.arekde.anatoteka.three.pick
 import java.util.concurrent.Executors
@@ -102,6 +106,9 @@ import kotlinx.coroutines.withContext
 @Stable
 class Viewer3DState(val focus: Focus, private val startView: String, start: Options = Options()) {
     var model by mutableStateOf<Model3D?>(null)
+        private set
+    /** Model, do którego odnosi się kamera: męski i żeński mają inne wymiary. */
+    private var cameraFor: Sex? = null
     var failed by mutableStateOf(false)
     var camera by mutableStateOf<Camera?>(null)
     var options by mutableStateOf(start)
@@ -116,6 +123,13 @@ class Viewer3DState(val focus: Focus, private val startView: String, start: Opti
     private fun framing(view: String) = model?.let { Camera.framing(it.bounds(focus), view, aspect) }
 
     fun reset() { camera = framing(startView) }
+
+    fun show(next: Model3D, sex: Sex) {
+        val old = model
+        if (cameraFor != null && cameraFor != sex) camera = if (old == null) null else camera?.follow(old, next)
+        cameraFor = sex
+        model = next
+    }
     val limits: ClosedFloatingPointRange<Float> get() {
         val base = framing(startView)?.distance ?: 1f
         return (base * 0.2f).coerceIn(0.06f, 0.4f)..maxOf(base * 1.2f, (base * 3f).coerceAtMost(4f))
@@ -133,8 +147,23 @@ class Viewer3DState(val focus: Focus, private val startView: String, start: Opti
 
     fun set(options: Options) { this.options = options; picked = null }
 
-    /** Zdjęte mięśnie, które w tej warstwie byłoby widać, w kolejności zdejmowania. Przywrócenie innych nic by nie zmieniło. */
-    val hidden: List<String> by derivedStateOf { options.hidden.filter { (model?.depth(it) ?: Model3D.DEPTHS) >= options.depth } }
+    /** Zdjęte części, które teraz byłoby widać, w kolejności zdejmowania. Przywrócenie innych nic by nie zmieniło. */
+    val hidden: List<String> by derivedStateOf {
+        val o = options
+        val m = model ?: return@derivedStateOf o.hidden
+        fun has(id: String, vararg kinds: PartKind) = kinds.any { m.parts(it, id).isNotEmpty() }
+        o.hidden.filter { id ->
+            (o.organs || focus is Focus.Organ) && has(id, PartKind.ORGAN) ||
+                o.muscles && m.depth(id) >= o.depth && has(id, PartKind.MUSCLE, PartKind.BODY_MUSCLE, PartKind.BACKDROP) ||
+                focus is Focus.Joint && id in focus.parts || o.joints && m.joints.any { it.id == id } || o.fasciae && m.fasciae.any { it.id == id }
+        }
+    }
+    /** Części można zdejmować i zaglądać pod spód w widoku całego ciała, na stronie stawu i, jeśli do niego należą, na stronie narządu. */
+    fun removable(p: Picked): Boolean = when (p.kind) {
+        PartKind.MUSCLE, PartKind.BODY_MUSCLE, PartKind.BACKDROP, PartKind.JOINT, PartKind.FASCIA -> focus == Focus.Skeleton || focus is Focus.Joint
+        PartKind.ORGAN -> focus == Focus.Skeleton || focus is Focus.Organ && p.id in focus.parts
+        else -> false
+    }
     fun hide(id: String) = set(options.copy(hidden = options.hidden + id))
     fun restoreLast() { hidden.lastOrNull()?.let { set(options.copy(hidden = options.hidden - it)) } }
     fun restoreAll() = set(options.copy(hidden = emptyList()))
@@ -144,13 +173,18 @@ class Viewer3DState(val focus: Focus, private val startView: String, start: Opti
         fun saver(topic: Topic) = listSaver<Viewer3DState, Any>(
             save = { s ->
                 val o = s.options
-                listOf(o.attachments, o.muscles, o.nerves, o.xray, o.depth, ArrayList(o.hidden)) + s.camera?.run { listOf(yaw, pitch, distance, x, y, z) }.orEmpty()
+                listOf(o.attachments, o.muscles, o.nerves, o.xray, o.depth, ArrayList(o.hidden), o.vessels, o.organs, o.joints, o.fasciae, s.cameraFor?.name.orEmpty()) +
+                    s.camera?.run { listOf(yaw, pitch, distance, x, y, z) }.orEmpty()
             },
             restore = { v ->
                 val hidden = (v[5] as List<*>).filterIsInstance<String>()
-                val c = v.drop(6).filterIsInstance<Float>()
-                Viewer3DState(topic.focus, topic.view, Options(v[0] as Boolean, v[1] as Boolean, v[2] as Boolean, v[3] as Boolean, v[4] as Int, hidden))
-                    .apply { if (c.isNotEmpty()) camera = Camera(c[0], c[1], c[2], c[3], c[4], c[5]) }
+                val c = v.drop(11).filterIsInstance<Float>()
+                fun on(i: Int) = v[i] as Boolean
+                Viewer3DState(topic.focus, topic.view, Options(on(0), on(1), on(2), on(3), v[4] as Int, hidden, on(6), on(7), on(8), on(9)))
+                    .apply {
+                        if (c.isNotEmpty()) camera = Camera(c[0], c[1], c[2], c[3], c[4], c[5])
+                        cameraFor = Sex.entries.find { it.name == v[10] }
+                    }
             },
         )
     }
@@ -160,12 +194,12 @@ private fun Color.toRgb() = Rgb(red, green, blue)
 
 /** Sama powierzchnia 3D. Rysuje tylko wtedy, gdy coś się zmieni, więc w spoczynku nie zużywa baterii. */
 @Composable
-fun Viewer3D(state: Viewer3DState, quality: Quality, description: String, modifier: Modifier = Modifier) {
+fun Viewer3D(state: Viewer3DState, variant: Variant, description: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
     val background = LocalAnatomy.current.plate.toRgb()
-    LaunchedEffect(state, quality) {
+    LaunchedEffect(state, variant) {
         try {
-            state.model = Model3D.load(context, quality)
+            state.show(Model3D.load(context, variant), variant.sex)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Throwable) { // także brak pamięci: zostają zwykłe rysunki
@@ -194,7 +228,7 @@ fun Viewer3D(state: Viewer3DState, quality: Quality, description: String, modifi
                             var egl: Egl? = null
                             try {
                                 egl = Egl(surface)
-                                val renderer = Renderer(model)
+                                val renderer = Renderer(model, boneTexture(context))
                                 combine(scene.filterNotNull(), size, ::Pair).conflate().takeWhile { (s, wh) ->
                                     renderer.draw(s, wh.width, wh.height)
                                     egl.swap()
@@ -217,7 +251,7 @@ fun Viewer3D(state: Viewer3DState, quality: Quality, description: String, modifi
 
 /** Podgląd na stronie mięśnia: ruch w bok obraca, ruch w pionie dalej przewija stronę. */
 @Composable
-fun InlineViewer3D(state: Viewer3DState, quality: Quality, name: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun InlineViewer3D(state: Viewer3DState, variant: Variant, onVariant: ((Variant) -> Unit)?, name: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier
             .pointerInput(state) {
@@ -229,11 +263,12 @@ fun InlineViewer3D(state: Viewer3DState, quality: Quality, name: String, onOpen:
             }
             .pointerInput(state) { detectTapGestures { onOpen() } },
     ) {
-        Viewer3D(state, quality, stringResource(R.string.model_drag, name), Modifier.fillMaxSize())
+        Viewer3D(state, variant, stringResource(R.string.model_drag, name), Modifier.fillMaxSize())
         when {
             state.failed -> Hint(stringResource(R.string.no_3d), Modifier.align(Alignment.Center))
             !state.touched -> Hint(stringResource(R.string.drag_to_rotate), Modifier.align(Alignment.TopCenter))
         }
+        if (onVariant != null && !state.failed) SexPicker(variant.sex, { onVariant(variant.copy(sex = it)) }, Modifier.align(Alignment.BottomStart).padding(12.dp))
         FilledTonalButton(onOpen, Modifier.align(Alignment.BottomEnd).padding(12.dp)) { Text(stringResource(R.string.full_screen)) }
     }
 }
@@ -245,37 +280,38 @@ private fun Hint(text: String, modifier: Modifier) {
     }
 }
 
-/** Podgląd w ramce na stronie kości i nerwu. */
+/** Podgląd w ramce na stronie kości, stawu, nerwu, naczynia i narządu. */
 @Composable
-fun ViewerCard(focus: Focus, view: String, options: Options, name: String, quality: Quality, onOpen: () -> Unit) {
-    val state = remember(focus) { Viewer3DState(focus, view, options) }
+fun ViewerCard(topic: Topic, variant: Variant, onVariant: (Variant) -> Unit, onOpen: () -> Unit) {
+    val state = remember(topic.route) { Viewer3DState(topic.focus, topic.view, topic.options) }
     Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(20.dp)).background(LocalAnatomy.current.plate)) {
-        InlineViewer3D(state, quality, name, onOpen, Modifier.fillMaxSize())
+        InlineViewer3D(state, topic.variant(variant), onVariant.takeIf { topic.only == null }, topic.title, onOpen, Modifier.fillMaxSize())
     }
 }
 
 @Composable
-fun Model3DScreen(content: Content, topic: Topic, quality: Quality, onQuality: (Quality) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit) {
+fun Model3DScreen(content: Content, topic: Topic, variant: Variant, onVariant: (Variant) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit) {
     val state = rememberSaveable(topic.route, saver = Viewer3DState.saver(topic)) { Viewer3DState(topic.focus, topic.view, topic.options) }
-    Model3DScreen(content, topic, state, quality, onQuality, onPage, onBack)
+    Model3DScreen(content, topic, state, variant, onVariant, onPage, onBack)
 }
 
 @Composable
 internal fun Model3DScreen(
-    content: Content, topic: Topic, state: Viewer3DState, quality: Quality,
-    onQuality: (Quality) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit,
+    content: Content, topic: Topic, state: Viewer3DState, variant: Variant,
+    onVariant: (Variant) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var turning by remember { mutableStateOf<Job?>(null) }
     var gestures by rememberSaveable { mutableIntStateOf(0) }
 
     Column(Modifier.fillMaxSize().background(LocalAnatomy.current.plate)) {
-        Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(start = 8.dp, top = 8.dp, end = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onBack) { AppIcon(R.drawable.ic_back, stringResource(R.string.back)) }
             Column(Modifier.weight(1f).padding(start = 4.dp)) {
                 Text(topic.title, style = MaterialTheme.typography.titleMedium)
                 Text(topic.latin, style = LatinStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (topic.only == null) SexPicker(variant.sex, { onVariant(variant.copy(sex = it)) }, Modifier.padding(start = 12.dp))
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Box(
@@ -313,7 +349,7 @@ internal fun Model3DScreen(
                             onTap = { state.pick(it.x, it.y, 14.dp.toPx()) },
                         )
                     },
-            ) { Viewer3D(state, quality, stringResource(R.string.model_name, topic.title), Modifier.fillMaxSize()) }
+            ) { Viewer3D(state, topic.variant(variant), stringResource(R.string.model_name, topic.title), Modifier.fillMaxSize()) }
             when {
                 state.failed -> Hint(stringResource(R.string.no_3d), Modifier.align(Alignment.Center))
                 state.model == null -> Hint(stringResource(R.string.loading_model), Modifier.align(Alignment.Center))
@@ -321,14 +357,12 @@ internal fun Model3DScreen(
             }
             Column(Modifier.align(Alignment.BottomCenter).padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 state.picked?.let { p ->
-                    // W widoku całego ciała mięsień można zdjąć i zajrzeć pod spód.
-                    val removable = state.focus == Focus.Skeleton && p.kind in listOf(PartKind.MUSCLE, PartKind.BODY_MUSCLE, PartKind.BACKDROP)
-                    PickedCard(content, p, topic.route, { state.hide(p.id) }.takeIf { removable }, onPage)
+                    PickedCard(content, p, topic.route, { state.hide(p.id) }.takeIf { state.removable(p) }, onPage)
                 }
-                if (state.options.muscles && state.hidden.isNotEmpty()) HiddenBar(state)
+                if (state.hidden.isNotEmpty()) HiddenBar(state)
             }
         }
-        Controls(topic, state, quality, onQuality) { view ->
+        Controls(topic, state, variant.quality, { onVariant(variant.copy(quality = it)) }) { view ->
             turning?.cancel()
             turning = scope.launch { state.turnTo(view) }
         }
@@ -336,17 +370,26 @@ internal fun Model3DScreen(
 }
 
 /** Nazwa wskazanej części, łacina i adres jej strony, jeśli ją ma. */
-private fun Content.describe(p: Picked): Triple<String, String, String?>? = when (p.kind) {
+private fun Content.describe(p: Picked, current: String): Triple<String, String, String?>? = when (p.kind) {
     PartKind.MUSCLE, PartKind.BODY_MUSCLE -> muscle(p.id.removeSuffix(Model3D.LEFT))?.let { Triple(it.name, it.lat, Topic.muscle(it.id)) }
     PartKind.NERVE -> nerve(p.id.removeSuffix(Model3D.LEFT))?.let { Triple(it.name, it.lat, Topic.nerve(it.id)) }
     PartKind.BONE -> bonePart(p.id)?.let { (page, part) -> Triple(part.name, part.lat, Topic.bone(page.id)) }
-    PartKind.BACKDROP -> band(p.id.removeSuffix(Model3D.LEFT))?.let { Triple(it.name, it.lat, null) }
+    PartKind.ARTERY, PartKind.VEIN -> vesselPart(p.id)?.let { (page, part) -> Triple(part.name, part.lat, Topic.vessel(page.id)) }
+    PartKind.ORGAN -> organPart(p.id)?.let { (page, part) -> Triple(part.name, part.lat, Topic.organ(page.id)) }
+    PartKind.JOINT, PartKind.FASCIA -> jointPart(p.id)?.let { (page, part) ->
+        val route = Topic.joint(page.id)
+        // Torebkę stawową ma wiele stawów, więc poza stroną stawu trzeba powiedzieć, który to.
+        Triple(if (isSharedName(part) && route != current) "${page.name}: ${part.name}" else part.name, part.lat, route)
+    }
+    PartKind.BACKDROP -> band(p.id.removeSuffix(Model3D.LEFT))?.let {
+        Triple(it.name, it.lat, jointPart(it.id)?.let { (page) -> Topic.joint(page.id) } ?: organPart(it.id)?.let { (page) -> Topic.organ(page.id) })
+    }
     PartKind.ORIGIN, PartKind.INSERTION -> null
 }
 
 @Composable
 private fun PickedCard(content: Content, picked: Picked, current: String, onHide: (() -> Unit)?, onPage: (String) -> Unit) {
-    val (name, latin, page) = content.describe(picked) ?: return
+    val (name, latin, page) = content.describe(picked, current) ?: return
     Surface(Modifier.padding(8.dp), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         // Przy długiej nazwie albo dużych literach przyciski schodzą do nowej linii.
         FlowRow(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
@@ -362,7 +405,7 @@ private fun PickedCard(content: Content, picked: Picked, current: String, onHide
     }
 }
 
-/** Przywracanie zdjętych mięśni. Leży na modelu, bo zmiana wysokości panelu przesuwałaby go pod palcem. */
+/** Przywracanie zdjętych części. Leży na modelu, bo zmiana wysokości panelu przesuwałaby go pod palcem. */
 @Composable
 private fun HiddenBar(state: Viewer3DState) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
@@ -375,6 +418,56 @@ private fun HiddenBar(state: Viewer3DState) {
     }
 }
 
+/** Przełącznik jednej warstwy widoku. */
+private class Switch(@param:StringRes val label: Int, val on: (Options) -> Boolean, val flip: (Options) -> Options)
+
+private fun switches(focus: Focus, attachments: Boolean): List<Switch> = buildList {
+    fun add(label: Int?, on: (Options) -> Boolean, flip: (Options) -> Options) { if (label != null) add(Switch(label, on, flip)) }
+    add(R.string.attachments.takeIf { attachments }, Options::attachments) { it.copy(attachments = !it.attachments) }
+    val nerves = when (focus) {
+        is Focus.Muscle -> if (focus.nerves.size > 1) R.string.nerves else R.string.nerve
+        is Focus.Nerve -> R.string.other_nerves
+        Focus.Skeleton -> R.string.nerves
+        else -> null
+    }
+    add(nerves, Options::nerves) { it.copy(nerves = !it.nerves) }
+    val muscles = when (focus) {
+        is Focus.Muscle -> R.string.nearby_muscles
+        is Focus.Nerve -> if (focus.muscles.isEmpty()) null else R.string.supplied_muscles
+        is Focus.Joint -> if (focus.muscles.isEmpty()) R.string.nearby_muscles else R.string.muscles
+        Focus.Skeleton -> R.string.muscles
+        else -> null
+    }
+    add(muscles, Options::muscles) { it.copy(muscles = !it.muscles) }
+    val joints = when (focus) {
+        is Focus.Joint -> if (focus.fascia) null else R.string.nearby_joints
+        Focus.Skeleton -> R.string.joints
+        else -> null
+    }
+    add(joints, Options::joints) { it.copy(joints = !it.joints) }
+    val fasciae = when (focus) {
+        is Focus.Joint -> if (focus.fascia) R.string.nearby_fasciae else null
+        Focus.Skeleton -> R.string.fasciae
+        else -> null
+    }
+    add(fasciae, Options::fasciae) { it.copy(fasciae = !it.fasciae) }
+    val vessels = when (focus) {
+        is Focus.Vessel -> R.string.other_vessels
+        is Focus.Organ -> R.string.nearby_vessels
+        Focus.Skeleton -> R.string.vessels
+        else -> null
+    }
+    add(vessels, Options::vessels) { it.copy(vessels = !it.vessels) }
+    val organs = when (focus) {
+        is Focus.Vessel -> if (focus.organs.isEmpty()) null else R.string.organs
+        is Focus.Organ -> R.string.nearby_organs
+        Focus.Skeleton -> R.string.organs
+        else -> null
+    }
+    add(organs, Options::organs) { it.copy(organs = !it.organs) }
+    add(R.string.see_through_bones.takeIf { focus !is Focus.Muscle }, Options::xray) { it.copy(xray = !it.xray) }
+}
+
 @Composable
 private fun Controls(topic: Topic, state: Viewer3DState, quality: Quality, onQuality: (Quality) -> Unit, onView: (String) -> Unit) {
     val focus = state.focus
@@ -384,26 +477,16 @@ private fun Controls(topic: Topic, state: Viewer3DState, quality: Quality, onQua
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             val scrolling = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp)
             Row(scrolling, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for ((view, label) in listOf("przod" to R.string.view_front, "bok" to R.string.view_side, "tyl" to R.string.view_back, "przysrodek" to if (focus == Focus.Skeleton) R.string.view_left else R.string.view_medial)) {
+                for ((view, label) in listOf("przod" to R.string.view_front, "bok" to R.string.view_side, "tyl" to R.string.view_back, "przysrodek" to if (focus.bothSides) R.string.view_left else R.string.view_medial)) {
                     AssistChip({ onView(view) }, { Text(stringResource(label)) })
                 }
             }
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (focus is Focus.Muscle && state.model?.hasAttachments(focus.id) != false) {
-                    FilterChip(o.attachments, { set(o.copy(attachments = !o.attachments)) }, { Text(stringResource(R.string.attachments)) })
+                val attachments = focus is Focus.Muscle && state.model?.hasAttachments(focus.id) != false
+                // Najpierw to, od czego widok się zaczyna, bo reszta może się nie zmieścić na ekranie.
+                for (s in switches(focus, attachments).sortedByDescending { it.on(topic.options) }) {
+                    FilterChip(s.on(o), { set(s.flip(o)) }, { Text(stringResource(s.label)) })
                 }
-                if (focus !is Focus.Bone) {
-                    val label = when (focus) { is Focus.Muscle -> if (focus.nerves.size > 1) R.string.nerves else R.string.nerve; is Focus.Nerve -> R.string.other_nerves; else -> R.string.nerves }
-                    FilterChip(o.nerves, { set(o.copy(nerves = !o.nerves)) }, { Text(stringResource(label)) })
-                }
-                val muscles = when (focus) {
-                    is Focus.Muscle -> R.string.nearby_muscles
-                    is Focus.Nerve -> if (focus.muscles.isEmpty()) null else R.string.supplied_muscles
-                    is Focus.Bone -> null
-                    Focus.Skeleton -> R.string.muscles
-                }
-                if (muscles != null) FilterChip(o.muscles, { set(o.copy(muscles = !o.muscles)) }, { Text(stringResource(muscles)) })
-                if (focus !is Focus.Muscle) FilterChip(o.xray, { set(o.copy(xray = !o.xray)) }, { Text(stringResource(R.string.see_through_bones)) })
             }
             if (focus == Focus.Skeleton && o.muscles) SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(IntrinsicSize.Min)) {
                 listOf(R.string.all, R.string.depth_deeper, R.string.depth_deepest).forEachIndexed { i, label ->
@@ -423,6 +506,22 @@ private fun Controls(topic: Topic, state: Viewer3DState, quality: Quality, onQua
                 Text(stringResource(R.string.quality), Modifier.padding(end = 8.dp), style = MaterialTheme.typography.labelLarge)
                 QualityPicker(quality, onQuality, Modifier.widthIn(min = 240.dp))
             }
+        }
+    }
+}
+
+/** Model męski albo żeński. Na modelu są same znaki, a w ustawieniach także nazwy. */
+@Composable
+fun SexPicker(sex: Sex, onSex: (Sex) -> Unit, modifier: Modifier = Modifier, named: Boolean = false) {
+    SingleChoiceSegmentedButtonRow(modifier.height(IntrinsicSize.Min)) {
+        Sex.entries.forEachIndexed { i, s ->
+            val name = stringResource(s.label)
+            SegmentedButton(
+                sex == s, { onSex(s) }, SegmentedButtonDefaults.itemShape(i, Sex.entries.size), Modifier.fillMaxHeight(),
+                // Na stronie mięśnia przełącznik leży na modelu, więc nie może być przezroczysty.
+                colors = SegmentedButtonDefaults.colors(inactiveContainerColor = MaterialTheme.colorScheme.surface),
+                icon = { if (named) AppIcon(s.icon, null, Modifier.size(SegmentedButtonDefaults.IconSize)) },
+            ) { if (named) Text(name) else AppIcon(s.icon, name) }
         }
     }
 }

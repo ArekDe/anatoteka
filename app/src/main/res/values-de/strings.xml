@@ -12,7 +12,10 @@
     <string name="close">Schließen</string>
     <string name="muscles">Muskeln</string>
     <string name="bones">Knochen</string>
+    <string name="joints">Gelenke</string>
     <string name="nerves">Nerven</string>
+    <string name="vessels">Gefäße</string>
+    <string name="organs">Organe</string>
     <string name="all">Alle</string>
     <string name="whole_body">Ganzer Körper</string>
     <string name="n_of_m">%1$d von %2$d</string>
@@ -20,18 +23,30 @@
     <!-- Atlas -->
     <string name="atlas_muscles">Muskelatlas</string>
     <string name="atlas_bones">Knochenatlas</string>
+    <string name="atlas_joints">Gelenkatlas</string>
     <string name="atlas_nerves">Nervenatlas</string>
+    <string name="atlas_vessels">Gefäßatlas</string>
+    <string name="atlas_organs">Organatlas</string>
     <string name="hint_muscles">Name, Latein oder Nerv</string>
     <string name="hint_bones">Name, Latein oder Teil</string>
+    <string name="hint_joints">Name, Latein oder Band</string>
     <string name="hint_nerves">Name, Latein oder Muskel</string>
+    <string name="hint_vessels">Name, Latein oder Ast</string>
+    <string name="hint_organs">Name, Latein oder Teil</string>
     <string name="missing_muscle">Kein solcher Muskel gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
     <string name="missing_bone">Kein solcher Knochen gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
+    <string name="missing_joint">Kein solches Gelenk gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
     <string name="missing_nerve">Kein solcher Nerv gefunden. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
+    <string name="missing_vessel">Kein solches Gefäß. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
+    <string name="missing_organ">Kein solches Organ. Prüfe die Schreibweise oder wähle einen anderen Bereich.</string>
     <string name="clear">Löschen</string>
     <string name="whole_region">Ganze Region</string>
     <string name="all_muscles_3d">Muskeln des ganzen Körpers in 3D</string>
     <string name="skeleton_3d">Ganzes Skelett in 3D</string>
+    <string name="all_joints_3d">Alle Gelenke und Bänder in 3D</string>
     <string name="all_nerves_3d">Alle Nerven in 3D</string>
+    <string name="all_vessels_3d">Alle Gefäße in 3D</string>
+    <string name="all_organs_3d">Alle Organe in 3D</string>
 
     <!-- Strona mięśnia, kości i nerwu -->
     <string name="origin">Ursprung</string>
@@ -48,6 +63,8 @@
     <string name="no_origin">Der Ursprung liegt nicht am Knochen, deshalb zeigen die Zeichnungen nur den Ansatz.</string>
     <string name="landmarks">Wichtige Strukturen</string>
     <string name="connects_with">Verbunden mit</string>
+    <string name="description">Beschreibung</string>
+    <string name="movements">Bewegungen</string>
     <string name="muscles_begin">Hier entspringen</string>
     <string name="muscles_end">Hier setzen an</string>
     <string name="course">Verlauf</string>
@@ -56,6 +73,14 @@
     <string name="in_detail">Genauer</string>
     <string name="sensation">Sensibilität</string>
     <string name="when_injured">Bei Schädigung</string>
+    <string name="branches">Äste</string>
+    <string name="tributaries">Zuflüsse</string>
+    <string name="supplies">Versorgungsgebiet</string>
+    <string name="drains">Einzugsgebiet</string>
+    <string name="location">Lage</string>
+    <string name="structure">Aufbau</string>
+    <string name="function">Funktion</string>
+    <string name="blood_supply">Blutversorgung</string>
 
     <!-- Ujęcia na rysunkach i w modelu -->
     <string name="view_front">Von vorn</string>
@@ -82,7 +107,13 @@
     <string name="attachments">Ansätze</string>
     <string name="nerve">Nerv</string>
     <string name="other_nerves">Andere Nerven</string>
+    <string name="other_vessels">Andere Gefäße</string>
+    <string name="nearby_vessels">Gefäße in der Nähe</string>
+    <string name="nearby_organs">Benachbarte Organe</string>
     <string name="nearby_muscles">Benachbarte Muskeln</string>
+    <string name="nearby_joints">Benachbarte Bänder</string>
+    <string name="fasciae">Faszien</string>
+    <string name="nearby_fasciae">Benachbarte Faszien</string>
     <string name="supplied_muscles">Versorgte Muskeln</string>
     <string name="see_through_bones">Knochen durchsichtig</string>
     <string name="undo">Rückgängig</string>
@@ -90,6 +121,9 @@
     <string name="depth_deeper">Tiefere</string>
     <string name="depth_deepest">Tiefste</string>
     <string name="tap_part">Tippe auf einen Teil des Modells, um seinen Namen zu sehen.</string>
+    <string name="sex">Geschlecht</string>
+    <string name="male">Mann</string>
+    <string name="female">Frau</string>
     <string name="quality">Modellqualität</string>
     <string name="quality_low">Niedrig</string>
     <string name="quality_high">Hoch</string>
@@ -99,6 +133,14 @@
 
     <!-- Fiszki -->
     <string name="which_muscle">Welcher Muskel ist das?</string>
+    <string name="ask_origin">Wo beginnt dieser Muskel?</string>
+    <string name="ask_origin_many">Wo beginnen diese Muskeln?</string>
+    <string name="ask_insertion">Wo endet dieser Muskel?</string>
+    <string name="ask_insertion_many">Wo enden diese Muskeln?</string>
+    <string name="ask_nerve">Welcher Nerv versorgt diesen Muskel?</string>
+    <string name="ask_nerve_many">Welcher Nerv versorgt diese Muskeln?</string>
+    <string name="ask_action">Was macht dieser Muskel?</string>
+    <string name="ask_action_many">Was machen diese Muskeln?</string>
     <string name="muscle_to_identify">Zeichnung eines Muskels zum Erkennen</string>
     <plurals name="cards_today">
         <item quantity="one">%d Karte für heute</item>
@@ -181,14 +223,15 @@
 
     <!-- O aplikacji -->
     <string name="about">Über die App</string>
-    <string name="about_intro">Anatoteka ist ein interaktiver Anatomie-Atlas und eine Lernhilfe. Die App beschreibt die Muskeln, Knochen und Nerven des ganzen Körpers, und das 3D-Modell zeigt sie von allen Seiten. Karteikarten und Quiz helfen, das Wissen über die Muskeln zu festigen.</string>
+    <string name="about_intro">Anatoteka ist ein interaktiver Anatomie-Atlas und eine Lernhilfe. Die App beschreibt die Muskeln, Knochen, Gelenke, Nerven, Gefäße und Organe des ganzen Körpers, und das 3D-Modell zeigt sie von allen Seiten. Karteikarten und Quiz helfen, das Wissen über die Muskeln zu festigen.</string>
     <string name="about_offline">Die App funktioniert ohne Internet und sendet nichts vom Telefon.</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author">Die App wird von ArekDe entwickelt:</string>
     <string name="about_content_title">Zum Inhalt</string>
     <string name="about_content">Beschreibungen und Übersetzungen wurden noch nicht von Fachleuten geprüft. Vergleiche Wichtiges deshalb mit einem Lehrbuch. Die App dient nicht zur Diagnose oder Behandlung.</string>
     <string name="about_model_title">3D-Modell und Zeichnungen</string>
-    <string name="about_model">Sie beruhen auf dem Modell Z-Anatomy (Gauthier Kervyn und Mitautoren), das auf BodyParts3D aufbaut, © The Database Center for Life Science (CC BY 4.0). Änderungen: Auswahl der Strukturen, vereinfachte Netze, Farben, Beleuchtung, markierte Ansätze sowie ergänzte Muskeln, Nerven, Knorpel und Zähne, die im Modell fehlten. Die markierten Ansatzflächen sind nur ungefähr; die vollständige Liste steht in der Beschreibung des Muskels.</string>
+    <string name="about_model">Sie beruhen auf dem Modell Z-Anatomy (Gauthier Kervyn und Mitautoren), das auf BodyParts3D aufbaut, © The Database Center for Life Science (CC BY 4.0). Änderungen: Auswahl der Strukturen, vereinfachte Netze, Farben, Beleuchtung, markierte Ansätze sowie ergänzte Muskeln, Nerven, Knorpel, Bänder, Zähne und Organe, die im Modell fehlten. Die markierten Ansatzflächen sind nur ungefähr; die vollständige Liste steht in der Beschreibung des Muskels.</string>
+    <string name="about_female">Das weibliche Modell wurde aus dem männlichen abgeleitet. Die Knochen wurden nach den mittleren Unterschieden verändert, gemessen in CT-Aufnahmen von 966 Personen aus dem Datensatz TotalSegmentator (CC BY 4.0). Gliedmaßen, Kehlkopf und Muskeldicke folgen veröffentlichten Messwerten. Der weibliche Damm und die weiblichen Fortpflanzungsorgane wurden eigens modelliert. Gezeigt wird ein Durchschnittskörper, echte Körper unterscheiden sich. Daten:</string>
     <string name="about_license">Modell und Zeichnungen stehen unter der Lizenz CC BY-SA 4.0. Du darfst sie kopieren und verändern, wenn du die Urheber nennst und dieselbe Lizenz beibehältst:</string>
     <string name="about_cards">Die Wiederholungstermine berechnet der Algorithmus FSRS-6 auf Grundlage von py-fsrs, © Open Spaced Repetition (MIT-Lizenz).</string>
     <string name="about_source_title">Quellcode</string>

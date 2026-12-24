@@ -23,7 +23,7 @@ import io.github.arekde.anatoteka.study.StudyPlanner
 import io.github.arekde.anatoteka.study.daysBetween
 import io.github.arekde.anatoteka.study.flashcards
 import io.github.arekde.anatoteka.study.toLocalDate
-import io.github.arekde.anatoteka.three.Quality
+import io.github.arekde.anatoteka.three.Variant
 import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -110,12 +110,12 @@ class AppViewModel(
     /** Pusty, gdy ma być ten sam co w telefonie. */
     val language: String get() = settings.language
 
-    private val _quality = MutableStateFlow(settings.quality)
-    val quality: StateFlow<Quality> = _quality
+    private val _variant = MutableStateFlow(settings.variant)
+    val variant: StateFlow<Variant> = _variant
 
-    fun setQuality(q: Quality) {
-        settings.quality = q
-        _quality.value = q
+    fun setVariant(v: Variant) {
+        settings.variant = v
+        _variant.value = v
     }
 
     private fun newLeft(reviews: List<ReviewEntity>, perDay: Int, t: Long): Int =

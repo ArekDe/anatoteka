@@ -186,9 +186,9 @@
    "K": true
   },
   {
-   "plik": "rys/piersiowy_wiekszy__zblizenieP_bok.webp",
+   "plik": "rys/piersiowy_wiekszy__zblizenieP_przod.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "przod",
    "P": true,
    "K": false
   },
@@ -487,6 +487,13 @@
    "ujecie": "przod",
    "P": false,
    "K": false
+  },
+  {
+   "plik": "rys/obly_wiekszy__przyczepy_przod.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": true,
+   "K": true
   },
   {
    "plik": "rys/obly_wiekszy__zblizenieP_bok.webp",
@@ -1568,9 +1575,9 @@
    "K": false
   },
   {
-   "plik": "rys/przeciwstawiacz_palca_malego__przyczepy_przysrodek.webp",
+   "plik": "rys/przeciwstawiacz_palca_malego__przyczepy_przod.webp",
    "tryb": "przyczepy",
-   "ujecie": "przysrodek",
+   "ujecie": "przod",
    "P": true,
    "K": true
   },
@@ -2157,9 +2164,9 @@
    "K": true
   },
   {
-   "plik": "rys/grzebieniowy__zblizenieP_bok.webp",
+   "plik": "rys/grzebieniowy__zblizenieP_przod.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "przod",
    "P": true,
    "K": false
   },
@@ -2612,6 +2619,13 @@
    "K": false
   },
   {
+   "plik": "rys/brzuchaty_lydki__przyczepy_tyl.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": true
+  },
+  {
    "plik": "rys/brzuchaty_lydki__zblizenieP_tyl.webp",
    "tryb": "przyczepy",
    "ujecie": "tyl",
@@ -2945,9 +2959,9 @@
    "K": false
   },
   {
-   "plik": "rys/odwodziciel_palucha__zblizenieP_bok.webp",
+   "plik": "rys/odwodziciel_palucha__zblizenieP_podeszwa.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "podeszwa",
    "P": true,
    "K": false
   },
@@ -3042,9 +3056,9 @@
    "K": false
   },
   {
-   "plik": "rys/zginacz_krotki_palcow__zblizenieP_bok.webp",
+   "plik": "rys/zginacz_krotki_palcow__zblizenieP_podeszwa.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "podeszwa",
    "P": true,
    "K": false
   },
@@ -4574,9 +4588,9 @@
    "K": true
   },
   {
-   "plik": "rys/pochyly_tylny__zblizenieP_przod.webp",
+   "plik": "rys/pochyly_tylny__zblizenieP_bok.webp",
    "tryb": "przyczepy",
-   "ujecie": "przod",
+   "ujecie": "bok",
    "P": true,
    "K": false
   },
@@ -4678,9 +4692,9 @@
    "K": true
   },
   {
-   "plik": "rys/prosty_przedni_glowy__zblizenieP_bok.webp",
+   "plik": "rys/prosty_przedni_glowy__zblizenieP_przod.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "przod",
    "P": true,
    "K": false
   },
@@ -5454,9 +5468,9 @@
    "K": false
   },
   {
-   "plik": "rys/dzwigacz_wargi_gornej__zblizenieP_bok.webp",
+   "plik": "rys/dzwigacz_wargi_gornej__zblizenieP_przod.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "przod",
    "P": true,
    "K": false
   }
@@ -5560,9 +5574,9 @@
    "K": false
   },
   {
-   "plik": "rys/jarzmowy_mniejszy__zblizenieP_bok.webp",
+   "plik": "rys/jarzmowy_mniejszy__zblizenieP_przod.webp",
    "tryb": "przyczepy",
-   "ujecie": "bok",
+   "ujecie": "przod",
    "P": true,
    "K": false
   }

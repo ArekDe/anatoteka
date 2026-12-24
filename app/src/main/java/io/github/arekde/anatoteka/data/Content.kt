@@ -3,6 +3,7 @@ package io.github.arekde.anatoteka.data
 import android.content.Context
 import androidx.annotation.StringRes
 import io.github.arekde.anatoteka.R
+import io.github.arekde.anatoteka.three.Sex
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -45,6 +46,10 @@ data class Muscle(
     @SerialName("mK") val insertionSites: Set<String>,
     /** Zastrzeżenie do rysunku; taki mięsień nie trafia do pytań „Jaki to mięsień?”. */
     @SerialName("rysUwaga") val imageNote: String = "",
+    /** Płeć, u której mięsień występuje. Null, gdy u obu. */
+    @SerialName("plec") val only: Sex? = null,
+    /** Strona o kilku mięśniach naraz: pytania są wtedy w liczbie mnogiej. */
+    @SerialName("mnogie") val many: Boolean = false,
 )
 
 @Serializable
@@ -109,6 +114,79 @@ data class Nerve(
     @SerialName("miesnie") val muscles: List<String>,
 )
 
+/** Strona o naczyniu: tętnicy albo żyle z najbliższymi gałęziami. */
+@Serializable
+data class Vessel(
+    val id: String,
+    @SerialName("nazwa") val name: String,
+    val lat: String,
+    @SerialName("dzial") val region: String,
+    @SerialName("przebieg") val course: String,
+    /** Gałęzie tętnicy albo dopływy żyły. */
+    @SerialName("galezie") val branches: List<String>,
+    /** Co zaopatruje tętnica albo skąd zbiera krew żyła. */
+    @SerialName("obszar") val area: String,
+    @SerialName("uwagi") val notes: String,
+    @SerialName("zyla") val isVein: Boolean = false,
+    @SerialName("czesci") val parts: List<NamedPart>,
+    /** Części narządów, przy których biegnie. */
+    @SerialName("narzady") val organs: List<String> = emptyList(),
+)
+
+@Serializable
+data class Organ(
+    val id: String,
+    @SerialName("nazwa") val name: String,
+    val lat: String,
+    @SerialName("dzial") val region: String,
+    @SerialName("polozenie") val location: String,
+    @SerialName("budowa") val structure: List<String>,
+    @SerialName("czynnosc") val function: String,
+    @SerialName("krew") val blood: String,
+    @SerialName("nerwy") val nerves: String,
+    @SerialName("uwagi") val notes: String,
+    @SerialName("czesci") val parts: List<NamedPart>,
+    /** Płeć, u której narząd występuje. Null, gdy u obu. */
+    @SerialName("plec") val only: Sex? = null,
+)
+
+/** Ruch w stawie. */
+@Serializable
+data class Movement(
+    /** Działanie, to samo co w opisach mięśni. */
+    @SerialName("funkcja") val function: String,
+    /** Przybliżony zakres, np. „80–90°”. Pusty, gdy nie da się go podać. */
+    @SerialName("zakres") val range: String,
+)
+
+/** Strona o stawie, kaletkach, troczkach albo powięzi. */
+@Serializable
+data class Joint(
+    val id: String,
+    @SerialName("nazwa") val name: String,
+    val lat: String,
+    @SerialName("dzial") val region: String,
+    @SerialName("opis") val summary: String,
+    @SerialName("budowa") val structure: List<String>,
+    @SerialName("nerwy") val nerves: String,
+    @SerialName("uwagi") val notes: String,
+    @SerialName("czesci") val parts: List<NamedPart>,
+    /** Części szkieletu, które tworzą staw. Puste, gdy w widoku 3D ma być cały szkielet. */
+    @SerialName("kosci") val bones: List<String>,
+    /** Mięśnie, które powięź otacza albo których ścięgna przytrzymuje troczek. */
+    @SerialName("miesnie") val muscles: List<String>,
+    @SerialName("ruchy") val movements: List<Movement>,
+    @SerialName("widok") val view: String,
+    /** Widok 3D pokazuje obie strony ciała. */
+    @SerialName("obie") val bothSides: Boolean = false,
+    /** Kości stawu zasłaniają to, co najważniejsze, więc widok zaczyna się od przezroczystych. */
+    @SerialName("xray") val xray: Boolean = false,
+) {
+    val isFascia get() = region == "powiezie"
+    /** Prawdziwe połączenie kości, a nie kaletka, troczek albo powięź. */
+    val joinsBones get() = !isFascia && region != "troczki" && region != "kaletki"
+}
+
 @Serializable
 private data class ContentFile(
     val calosc: Map<String, String>,
@@ -124,6 +202,12 @@ private data class ContentFile(
     val dzialyNerwow: List<Group>,
     val opisyNerwow: List<Nerve>,
     val pasma: List<NamedPart>,
+    val dzialyNaczyn: List<Group>,
+    val naczynia: List<Vessel>,
+    val dzialyNarzadow: List<Group>,
+    val narzady: List<Organ>,
+    val dzialyStawow: List<Group>,
+    val stawy: List<Joint>,
 )
 
 class Content(
@@ -140,12 +224,20 @@ class Content(
     val functions: Map<String, String>,
     val muscles: List<Muscle>,
     private val illustrations: Map<String, List<Illustration>>,
+    /** Osobne rysunki z modelu żeńskiego, tylko dla mięśni, które wyglądają na nich inaczej. */
+    private val femaleIllustrations: Map<String, List<Illustration>>,
     val boneRegions: List<Group>,
     val bones: List<Bone>,
     val nerveRegions: List<Group>,
     val nerveList: List<Nerve>,
     /** Pasma, rozcięgna i inne części modelu, które nie są kością, mięśniem ani nerwem. */
     bands: List<NamedPart>,
+    val vesselRegions: List<Group>,
+    val vessels: List<Vessel>,
+    val organSystems: List<Group>,
+    val organs: List<Organ>,
+    val jointRegions: List<Group>,
+    val joints: List<Joint>,
 ) {
     private val byId = muscles.associateBy { it.id }
     private val groupNames = groups.associate { it.id to it.name }
@@ -155,6 +247,14 @@ class Content(
     private val bonesByPart = bones.flatMap { b -> b.parts.map { it.id to (b to it) } }.toMap()
     private val nervesById = nerveList.associateBy { it.id }
     private val bandsById = bands.associateBy { it.id }
+    private val vesselsById = vessels.associateBy { it.id }
+    private val vesselsByPart = vessels.flatMap { v -> v.parts.map { it.id to (v to it) } }.toMap()
+    private val organsById = organs.associateBy { it.id }
+    private val organsByPart = organs.flatMap { o -> o.parts.map { it.id to (o to it) } }.toMap()
+    private val jointsById = joints.associateBy { it.id }
+    private val jointsByPart = joints.flatMap { j -> j.parts.map { it.id to (j to it) } }.toMap()
+    /** Nazwy, które mają części kilku stron, np. „Torebka stawowa”. */
+    private val sharedNames = joints.flatMap { it.parts }.groupingBy { it.name }.eachCount().filterValues { it > 1 }.keys
 
     fun muscle(id: String): Muscle? = byId[id]
     fun region(m: Muscle): String = regionOf.getValue(m.group)
@@ -164,16 +264,29 @@ class Content(
     fun areRelated(a: String, b: String): Boolean = a == b || relatedFunctions.any { a in it && b in it }
     fun bone(id: String): Bone? = bonesById[id]
     fun nerve(id: String): Nerve? = nervesById[id]
+    fun vessel(id: String): Vessel? = vesselsById[id]
+    fun organ(id: String): Organ? = organsById[id]
+    fun joint(id: String): Joint? = jointsById[id]
 
     fun band(id: String): NamedPart? = bandsById[id]
 
-    /** Tytuł widoku całego ciała: „miesnie”, „kosci” albo „nerwy”. */
+    /** Tytuł widoku całego ciała: „miesnie”, „kosci”, „stawy”, „nerwy”, „naczynia” albo „narzady”. */
     fun wholeTitle(kind: String): String = wholeTitles.getValue(kind)
 
     /** Strona i nazwa dla części modelu. Lewa strona ma w modelu końcówkę „.l”. */
     fun bonePart(id: String): Pair<Bone, NamedPart>? = bonesByPart[id.removeSuffix(".l")]
+    fun vesselPart(id: String): Pair<Vessel, NamedPart>? = vesselsByPart[id.removeSuffix(".l")]
+    fun organPart(id: String): Pair<Organ, NamedPart>? = organsByPart[id.removeSuffix(".l")]
+    fun jointPart(id: String): Pair<Joint, NamedPart>? = jointsByPart[id.removeSuffix(".l")]
+    fun isSharedName(part: NamedPart): Boolean = part.name in sharedNames
+    /** Stawy, w których porusza się dana kość albo które ją łączą z sąsiednią. */
+    fun jointsOf(b: Bone): List<Joint> = joints.filter { j -> j.joinsBones && b.parts.any { it.id in j.bones } }
+    /** Strony kości, które tworzą staw. */
+    fun bonesOf(j: Joint): List<Bone> = bones.filter { b -> b.parts.any { it.id in j.bones } }
+    fun musclesFor(function: String): List<Muscle> = muscles.filter { function in it.functions }
     fun groupName(id: String): String = groupNames.getValue(id)
-    fun illustrations(id: String): List<Illustration> = illustrations[id].orEmpty()
+    fun illustrations(id: String, sex: Sex = Sex.MALE): List<Illustration> =
+        femaleIllustrations[id].takeIf { sex == Sex.FEMALE } ?: illustrations[id].orEmpty()
     fun mainImage(id: String): String? = illustrations(id).firstOrNull { !it.isAttachments }?.file
 
     /** Rysunek przyczepu; najlepiej zbliżenie tylko tego jednego. */
@@ -195,39 +308,65 @@ class Content(
 
     fun functionTexts(m: Muscle): List<String> = m.functions.map(functions::getValue)
 
-    fun search(query: String, group: String?): List<Muscle> {
-        return muscles.filter { m -> (group == null || belongs(m, group)) && matches(query, "${m.name} ${m.lat} ${m.nerveText}") }
+    fun search(query: String, group: String?): List<Muscle> =
+        muscles.filter { group == null || belongs(it, group) }.matching(query, { it.name }) { "${it.lat} ${it.nerveText}" }
+
+    fun searchBones(query: String, region: String?): List<Bone> =
+        bones.filter { region == null || it.region == region }.matching(query, { it.name }) { b -> "${b.lat} ${b.landmarks} ${b.parts.map { it.name + " " + it.lat }}" }
+
+    fun searchNerves(query: String, region: String?): List<Nerve> =
+        nerveList.filter { region == null || it.region == region }.matching(query, { it.name }) { n -> "${n.lat} ${n.motor} ${n.muscles.map { byId.getValue(it).name }}" }
+
+    fun searchVessels(query: String, region: String?): List<Vessel> =
+        vessels.filter { region == null || it.region == region }.matching(query, { it.name }) { v -> "${v.lat} ${v.branches} ${v.parts.map { it.name + " " + it.lat }}" }
+
+    fun searchOrgans(query: String, system: String?): List<Organ> =
+        organs.filter { system == null || it.region == system }.matching(query, { it.name }) { o -> "${o.lat} ${o.structure} ${o.parts.map { it.name + " " + it.lat }}" }
+
+    fun searchJoints(query: String, region: String?): List<Joint> =
+        joints.filter { region == null || it.region == region }.matching(query, { it.name }) { j -> "${j.lat} ${j.structure} ${j.parts.map { it.name + " " + it.lat }}" }
+
+    /**
+     * Strony, w których są wszystkie szukane słowa. Najpierw te, gdzie słowo zaczyna wyraz w nazwie, potem w opisie,
+     * a na końcu te, gdzie jest w środku wyrazu: „oczna” to także „poboczna”.
+     */
+    private fun <T> List<T>.matching(query: String, title: (T) -> String, text: (T) -> String): List<T> {
+        val words = normalize(query).split(' ').filter { it.isNotEmpty() }
+        if (words.isEmpty()) return this
+        return mapNotNull { x ->
+            val name = normalize(title(x))
+            val all = name + " " + normalize(text(x))
+            when {
+                words.any { it !in all } -> null
+                words.all { startsWord(name, it) } -> x to 0
+                words.all { startsWord(all, it) } -> x to 1
+                else -> x to 2
+            }
+        }.sortedBy { it.second }.map { it.first }
     }
 
-    fun searchBones(query: String, region: String?): List<Bone> = bones.filter { b ->
-        (region == null || b.region == region) && matches(query, "${b.name} ${b.lat} ${b.landmarks} ${b.parts.map { it.name + " " + it.lat }}")
-    }
-
-    fun searchNerves(query: String, region: String?): List<Nerve> = nerveList.filter { n ->
-        (region == null || n.region == region) &&
-            matches(query, "${n.name} ${n.lat} ${n.motor} ${n.muscles.map { byId.getValue(it).name }}")
-    }
-
-    private fun matches(query: String, text: String): Boolean {
-        val t = normalize(text)
-        return normalize(query).split(' ').all { it in t }
+    private fun startsWord(text: String, word: String): Boolean {
+        var at = text.indexOf(word)
+        while (at > 0 && text[at - 1].isLetterOrDigit()) at = text.indexOf(word, at + 1)
+        return at >= 0
     }
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
 
-        fun parse(content: String, illustrations: String): Content {
+        fun parse(content: String, illustrations: String, femaleIllustrations: String): Content {
             val f = json.decodeFromString<ContentFile>(content)
             return Content(
-                f.calosc, f.regiony, f.grupy, f.nerwySzersze, f.funkcjePokrewne, f.nerwy, f.funkcje, f.miesnie, json.decodeFromString(illustrations),
-                f.dzialyKosci, f.kosci, f.dzialyNerwow, f.opisyNerwow, f.pasma,
+                f.calosc, f.regiony, f.grupy, f.nerwySzersze, f.funkcjePokrewne, f.nerwy, f.funkcje, f.miesnie, json.decodeFromString(illustrations), json.decodeFromString(femaleIllustrations),
+                f.dzialyKosci, f.kosci, f.dzialyNerwow, f.opisyNerwow, f.pasma, f.dzialyNaczyn, f.naczynia, f.dzialyNarzadow, f.narzady,
+                f.dzialyStawow, f.stawy,
             )
         }
 
         /** [language] to nazwa pliku z treścią, taka sama jak w zasobach (R.string.language). */
         fun load(context: Context, language: String): Content {
             fun read(name: String) = context.assets.open(name).bufferedReader().use { it.readText() }
-            return parse(read("tresc/$language.json"), read("ilustracje.json"))
+            return parse(read("tresc/$language.json"), read("ilustracje.json"), read("ilustracje_k.json"))
         }
 
         /** Wyszukiwanie bez znaków narodowych: „lopatki” znajduje „łopatki”, a „musculo” „músculo”. */

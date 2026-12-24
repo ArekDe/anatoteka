@@ -36,6 +36,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,6 +46,7 @@ import io.github.arekde.anatoteka.R
 import io.github.arekde.anatoteka.StudyState
 import io.github.arekde.anatoteka.data.Attachment
 import io.github.arekde.anatoteka.data.Content
+import io.github.arekde.anatoteka.data.Muscle
 import io.github.arekde.anatoteka.srs.Rating
 import io.github.arekde.anatoteka.study.CardKind
 import io.github.arekde.anatoteka.study.DeckCounts
@@ -161,31 +164,28 @@ private fun CardFace(content: Content, card: Flashcard, s: StudyState, onReveal:
     val m = card.muscle
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Text(stringResource(card.kind.label), Modifier.padding(start = 4.dp, top = 8.dp), style = MaterialTheme.typography.titleSmall, color = kindColor(card.kind))
+            QuestionHeader(card.kind, m)
             if (card.kind == CardKind.IMAGE) {
                 Spacer(Modifier.height(12.dp))
                 content.mainImage(m.id)?.let {
                     Plate(it, stringResource(R.string.muscle_to_identify), 420.dp)
                 }
-            } else {
-                Text(m.name, Modifier.padding(start = 4.dp, top = 4.dp), style = MaterialTheme.typography.headlineMedium)
-                Text(m.lat, Modifier.padding(start = 4.dp), style = LatinStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(16.dp))
             if (s.revealed) {
                 Panel {
                     when (card.kind) {
                         CardKind.IMAGE -> {
-                            Text(m.name, style = MaterialTheme.typography.titleLarge)
-                            Text(m.lat, style = LatinStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(m.name, style = MaterialTheme.typography.headlineSmall)
+                            Text(m.lat, style = LatinLargeStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        CardKind.ORIGIN -> Bullets(m.origin.map(Attachment::toString))
-                        CardKind.INSERTION -> Bullets(m.insertion.map(Attachment::toString))
+                        CardKind.ORIGIN -> Bullets(m.origin.map(Attachment::toString), AnswerStyle)
+                        CardKind.INSERTION -> Bullets(m.insertion.map(Attachment::toString), AnswerStyle)
                         CardKind.NERVE -> {
-                            Bullets(listOf(m.nerveText))
+                            Bullets(listOf(m.nerveText), AnswerStyle)
                             Text(stringResource(R.string.segments, m.roots), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        CardKind.FUNCTION -> Bullets(content.functionTexts(m))
+                        CardKind.FUNCTION -> Bullets(content.functionTexts(m), AnswerStyle)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -196,9 +196,26 @@ private fun CardFace(content: Content, card: Flashcard, s: StudyState, onReveal:
             }
         }
         if (s.revealed) RatingBar(s, onRate)
-        else Button(onReveal, Modifier.fillMaxWidth().padding(vertical = 16.dp).heightIn(min = 56.dp)) { Text(stringResource(R.string.show_answer)) }
+        else Button(onReveal, Modifier.fillMaxWidth().padding(vertical = 16.dp).heightIn(min = 56.dp)) { ButtonText(stringResource(R.string.show_answer)) }
     }
 }
+
+/** O co pytamy: najpierw mięsień, potem pytanie całym zdaniem, a pod nim fachowy termin w kolorze przyczepu z rysunków. */
+@Composable
+fun QuestionHeader(kind: CardKind, m: Muscle, term: String = stringResource(kind.label)) {
+    if (kind != CardKind.IMAGE) Panel(Modifier.padding(top = 4.dp, bottom = 16.dp)) {
+        Text(m.name, style = MaterialTheme.typography.headlineSmall)
+        Text(m.lat, style = LatinLargeStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    Text(stringResource(kind.question(m)), Modifier.padding(horizontal = 4.dp).semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+    if (kind != CardKind.IMAGE) Text(
+        term, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),
+        style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp), color = kindColor(kind),
+    )
+}
+
+@Composable
+fun ButtonText(text: String) = Text(text, style = MaterialTheme.typography.titleMedium)
 
 /** Przy przyczepach odpowiedź pokazuje też miejsce na kości, a przy pozostałych sam mięsień. */
 private fun answerImage(content: Content, card: Flashcard): String? {
@@ -219,15 +236,15 @@ private fun kindColor(k: CardKind) = when (k) {
 }
 
 // Cztery przyciski w rzędzie: przy dużej czcionce napis ma się zmniejszyć, a nie urwać.
-private val SHRINK = TextAutoSize.StepBased(9.sp, 14.sp, 0.5.sp)
-private val SHRINK_SMALL = TextAutoSize.StepBased(8.sp, 11.sp, 0.5.sp)
+private val SHRINK = TextAutoSize.StepBased(9.sp, 16.sp, 0.5.sp)
+private val SHRINK_SMALL = TextAutoSize.StepBased(8.sp, 13.sp, 0.5.sp)
 
 @Composable
 private fun RatingBar(s: StudyState, onRate: (Rating) -> Unit) {
     Column(Modifier.padding(vertical = 12.dp)) {
         Text(
             stringResource(R.string.how_did_it_go), Modifier.padding(start = 4.dp, bottom = 8.dp),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((rating, label) in listOf(Rating.AGAIN to R.string.rate_again, Rating.HARD to R.string.rate_hard, Rating.GOOD to R.string.rate_good, Rating.EASY to R.string.rate_easy)) {

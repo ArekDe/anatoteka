@@ -12,7 +12,10 @@
     <string name="close">Закрыть</string>
     <string name="muscles">Мышцы</string>
     <string name="bones">Кости</string>
+    <string name="joints">Суставы</string>
     <string name="nerves">Нервы</string>
+    <string name="vessels">Сосуды</string>
+    <string name="organs">Органы</string>
     <string name="all">Все</string>
     <string name="whole_body">Всё тело</string>
     <string name="n_of_m">%1$d из %2$d</string>
@@ -20,18 +23,30 @@
     <!-- Atlas -->
     <string name="atlas_muscles">Атлас мышц</string>
     <string name="atlas_bones">Атлас костей</string>
+    <string name="atlas_joints">Атлас суставов</string>
     <string name="atlas_nerves">Атлас нервов</string>
+    <string name="atlas_vessels">Атлас сосудов</string>
+    <string name="atlas_organs">Атлас органов</string>
     <string name="hint_muscles">Название, латынь или нерв</string>
     <string name="hint_bones">Название, латынь или часть</string>
+    <string name="hint_joints">Название, латынь или связка</string>
     <string name="hint_nerves">Название, латынь или мышца</string>
+    <string name="hint_vessels">Название, латынь или ветвь</string>
+    <string name="hint_organs">Название, латынь или часть</string>
     <string name="missing_muscle">Такой мышцы нет. Проверьте написание или выберите другой раздел.</string>
     <string name="missing_bone">Такой кости нет. Проверьте написание или выберите другой раздел.</string>
+    <string name="missing_joint">Такого сустава нет. Проверьте написание или выберите другой раздел.</string>
     <string name="missing_nerve">Такого нерва нет. Проверьте написание или выберите другой раздел.</string>
+    <string name="missing_vessel">Такого сосуда нет. Проверьте написание или выберите другой раздел.</string>
+    <string name="missing_organ">Такого органа нет. Проверьте написание или выберите другой раздел.</string>
     <string name="clear">Очистить</string>
     <string name="whole_region">Вся область</string>
     <string name="all_muscles_3d">Мышцы всего тела в 3D</string>
     <string name="skeleton_3d">Весь скелет в 3D</string>
+    <string name="all_joints_3d">Все суставы и связки в 3D</string>
     <string name="all_nerves_3d">Все нервы в 3D</string>
+    <string name="all_vessels_3d">Все сосуды в 3D</string>
+    <string name="all_organs_3d">Все органы в 3D</string>
 
     <!-- Strona mięśnia, kości i nerwu -->
     <string name="origin">Начало</string>
@@ -48,14 +63,24 @@
     <string name="no_origin">Начало мышцы находится не на кости, поэтому на рисунках отмечено только прикрепление.</string>
     <string name="landmarks">Основные части</string>
     <string name="connects_with">С чем соединяется</string>
+    <string name="description">Описание</string>
+    <string name="movements">Движения</string>
     <string name="muscles_begin">Здесь начинаются</string>
     <string name="muscles_end">Здесь прикрепляются</string>
-    <string name="course">Ход нерва</string>
+    <string name="course">Ход</string>
     <string name="supplies_muscles">Иннервирует мышцы</string>
     <string name="supplies_motor">Двигательная иннервация</string>
     <string name="in_detail">Подробнее</string>
     <string name="sensation">Чувствительность</string>
     <string name="when_injured">При повреждении</string>
+    <string name="branches">Ветви</string>
+    <string name="tributaries">Притоки</string>
+    <string name="supplies">Область кровоснабжения</string>
+    <string name="drains">Откуда собирает кровь</string>
+    <string name="location">Расположение</string>
+    <string name="structure">Строение</string>
+    <string name="function">Функция</string>
+    <string name="blood_supply">Кровоснабжение</string>
 
     <!-- Ujęcia na rysunkach i w modelu -->
     <string name="view_front">Спереди</string>
@@ -82,7 +107,13 @@
     <string name="attachments">Прикрепления</string>
     <string name="nerve">Нерв</string>
     <string name="other_nerves">Другие нервы</string>
+    <string name="other_vessels">Другие сосуды</string>
+    <string name="nearby_vessels">Соседние сосуды</string>
+    <string name="nearby_organs">Соседние органы</string>
     <string name="nearby_muscles">Соседние мышцы</string>
+    <string name="nearby_joints">Соседние связки</string>
+    <string name="fasciae">Фасции</string>
+    <string name="nearby_fasciae">Соседние фасции</string>
     <string name="supplied_muscles">Иннервируемые мышцы</string>
     <string name="see_through_bones">Прозрачные кости</string>
     <string name="undo">Отменить</string>
@@ -90,6 +121,9 @@
     <string name="depth_deeper">Средние</string>
     <string name="depth_deepest">Глубокие</string>
     <string name="tap_part">Коснитесь части модели, чтобы увидеть её название.</string>
+    <string name="sex">Пол</string>
+    <string name="male">Мужчина</string>
+    <string name="female">Женщина</string>
     <string name="quality">Качество модели</string>
     <string name="quality_low">Низкое</string>
     <string name="quality_high">Высокое</string>
@@ -99,6 +133,14 @@
 
     <!-- Fiszki -->
     <string name="which_muscle">Какая это мышца?</string>
+    <string name="ask_origin">Где начинается эта мышца?</string>
+    <string name="ask_origin_many">Где начинаются эти мышцы?</string>
+    <string name="ask_insertion">Где заканчивается эта мышца?</string>
+    <string name="ask_insertion_many">Где заканчиваются эти мышцы?</string>
+    <string name="ask_nerve">Какой нерв иннервирует эту мышцу?</string>
+    <string name="ask_nerve_many">Какой нерв иннервирует эти мышцы?</string>
+    <string name="ask_action">Что делает эта мышца?</string>
+    <string name="ask_action_many">Что делают эти мышцы?</string>
     <string name="muscle_to_identify">Рисунок мышцы, которую нужно узнать</string>
     <plurals name="cards_today">
         <item quantity="one">%d карточка на сегодня</item>
@@ -191,14 +233,15 @@
 
     <!-- O aplikacji -->
     <string name="about">О приложении</string>
-    <string name="about_intro">Anatoteka — интерактивный атлас анатомии и помощник в учёбе. Он описывает мышцы, кости и нервы всего тела, а 3D-модель позволяет рассмотреть их со всех сторон. Карточки и тест помогают запомнить мышцы.</string>
+    <string name="about_intro">Anatoteka — интерактивный атлас анатомии и помощник в учёбе. Он описывает мышцы, кости, суставы, нервы, сосуды и органы всего тела, а 3D-модель позволяет рассмотреть их со всех сторон. Карточки и тест помогают запомнить мышцы.</string>
     <string name="about_offline">Приложение работает без интернета и ничего не отправляет с телефона.</string>
     <string name="about_author_title">Автор</string>
     <string name="about_author">Приложение создаёт ArekDe:</string>
     <string name="about_content_title">О содержании</string>
     <string name="about_content">Описания и переводы ещё не проверял специалист, поэтому важные сведения сверяйте с учебником. Приложение не предназначено для диагностики и лечения.</string>
     <string name="about_model_title">3D-модель и рисунки</string>
-    <string name="about_model">Они созданы на основе модели Z-Anatomy (Gauthier Kervyn и соавторы), которая опирается на BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Изменения: выбор структур, упрощённые сетки, цвета, освещение, отметки мест прикрепления, а также добавленные мышцы, нервы, хрящи и зубы, которых в модели не было. Отмеченные места прикрепления приблизительны, а полный их список есть в описании мышцы.</string>
+    <string name="about_model">Они созданы на основе модели Z-Anatomy (Gauthier Kervyn и соавторы), которая опирается на BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Изменения: выбор структур, упрощённые сетки, цвета, освещение, отметки мест прикрепления, а также добавленные мышцы, нервы, хрящи, связки, зубы и органы, которых в модели не было. Отмеченные места прикрепления приблизительны, а полный их список есть в описании мышцы.</string>
+    <string name="about_female">Женская модель получена из мужской. Кости изменены по средним различиям, измеренным на томограммах 966 человек из набора TotalSegmentator (CC BY 4.0), а конечности, гортань и толщина мышц — по опубликованным измерениям. Женская промежность и репродуктивные органы смоделированы отдельно. Это усреднённое тело, а реальные тела различаются. Данные:</string>
     <string name="about_license">Модель и рисунки доступны по лицензии CC BY-SA 4.0. Их можно копировать и изменять, если указать авторов и сохранить ту же лицензию:</string>
     <string name="about_cards">Даты повторений рассчитывает алгоритм FSRS-6 на основе py-fsrs, © Open Spaced Repetition (лицензия MIT).</string>
     <string name="about_source_title">Исходный код</string>

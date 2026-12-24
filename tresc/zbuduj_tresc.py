@@ -8,9 +8,9 @@ na ich podstawie quiz odrzuca odpowiedzi, ktore tez bylyby prawdziwe.
 Oryginal jest po polsku. Tlumaczenia leza w tlumaczenia/<jezyk>.json jako {tekst polski: przeklad},
 wiec po zmianie polskiego tekstu skrypt sam wypisze, czego brakuje w pozostalych jezykach.
 """
-import json, pathlib, re, sys
+import fnmatch, json, pathlib, re, sys
 sys.dont_write_bytecode = True
-import kosci, miesnie_dolna, miesnie_tulow_glowa, nerwy
+import kosci, miesnie_dolna, miesnie_tulow_glowa, naczynia, narzady, nerwy, polaczenia
 
 REGIONY = [("gorna", "Kończyna górna"), ("dolna", "Kończyna dolna"), ("tulow", "Tułów"), ("glowa", "Głowa i szyja")]
 GRUPY = [   # id, nazwa, region
@@ -327,6 +327,9 @@ def miesnie_na_kosciach():
 JEZYKI = "pl en es de ru".split()
 TU = pathlib.Path(__file__).resolve().parent
 CALE_CIALO = dict(miesnie="Mięśnie całego ciała", kosci="Szkielet", nerwy="Wszystkie nerwy")
+CALE_NOWE = dict(naczynia=("Naczynia całego ciała", "Vessels of the whole body", "Vasos de todo el cuerpo", "Gefäße des ganzen Körpers", "Сосуды всего тела"),
+                 narzady=("Narządy wewnętrzne", "Internal organs", "Órganos internos", "Innere Organe", "Внутренние органы"),
+                 stawy=("Stawy i więzadła całego ciała", "Joints and ligaments of the whole body", "Articulaciones y ligamentos de todo el cuerpo", "Gelenke und Bänder des ganzen Körpers", "Суставы и связки всего тела"))
 # „głowa długa: guzek…”: nazwa czesci miesnia jest osobno, bo w quizie zdradzalaby, o ktory miesien chodzi.
 CZESC = re.compile("(głowa|część|brzusiec|mięsień|prosty|obszerny|bliźniaczy|biodrowy|przedni|tylny|górny|środkowy|dolny|podłużne|poprzeczne|poprzeczny|pionowy|dźwigacz|napinacz|[a-ząćęłńóśźż]+o-[a-ząćęłńóśźż]+)[^:;]*: ")
 SEGMENTY = re.compile("([CLS]|Th|[IVX])[-–, ThCLSIVX0-9]*")
@@ -360,14 +363,15 @@ class Tlumacz:
 
 def tresc(t, k, n):
     """Cala tresc w jednym jezyku; [k] i [n] to strony kosci i nerwow."""
+    nr = JEZYKI.index(t.jezyk)
     def pary(p): return [dict(id=a, nazwa=t(b)) for a, b in p]
     def wszystkie(l): return [t(x) for x in l]
     return dict(
-        calosc={a: t(b) for a, b in CALE_CIALO.items()},
+        calosc={a: t(b) for a, b in CALE_CIALO.items()} | {a: b[nr] for a, b in CALE_NOWE.items()},
         regiony=pary(REGIONY), grupy=[dict(id=a, nazwa=t(b), region=c) for a, b, c in GRUPY],
         nerwy={a: t(b) for a, b in NERWY.items()}, funkcje={a: t(b) for a, b in FUNKCJE.items()}, nerwySzersze=NERWY_SZERSZE, funkcjePokrewne=FUNKCJE_POKREWNE,
         miesnie=[dict(id=x["id"], nazwa=t(x["pl"]), krotka=t.krotka(x["pl"]), lat=x["lat"], grupa=x["grupa"], poczatek=[t.przyczep(y) for y in x["poczatek"]], koniec=[t.przyczep(y) for y in x["koniec"]],
-                      nerwy=x["nerwy"], nerwOpis=t(x["nerwOpis"]), korzenie=t.korzenie(x["korzenie"]), funkcje=x["funkcje"], uwagi=t(x["uwagi"]), mP=x["mP"], mK=x["mK"], rysUwaga=t(x["rysUwaga"])) for x in M],
+                      nerwy=x["nerwy"], nerwOpis=t(x["nerwOpis"]), korzenie=t.korzenie(x["korzenie"]), funkcje=x["funkcje"], uwagi=t(x["uwagi"]), mP=x["mP"], mK=x["mK"], rysUwaga=t(x["rysUwaga"]), **({"plec": "m"} if x["id"] == "dzwigacz_jadra" else {}), **({"mnogie": True} if x["pl"].startswith("Mięśnie ") else {})) for x in M],
         dzialyKosci=pary(kosci.DZIALY),
         kosci=[dict(id=x["id"], nazwa=t(x["pl"]), lat=x["lat"], dzial=x["dzial"], elementy=wszystkie(x["elementy"]), laczy=wszystkie(x["laczy"]), uwagi=t(x["uwagi"]),
                     czesci=[dict(id=c["id"], nazwa=t(c["pl"]), lat=c["lat"]) for c in x["czesci"]], poczatki=x["poczatki"], konce=x["konce"]) for x in k],
@@ -375,6 +379,9 @@ def tresc(t, k, n):
         opisyNerwow=[dict(id=x["id"], nazwa=t(x["pl"]), lat=x["lat"], dzial=x["dzial"], korzenie=t.korzenie(x["korzenie"]), przebieg=t(x["przebieg"]), ruch=wszystkie(x["ruch"]), czucie=t(x["czucie"]),
                           uszkodzenie=t(x["uszkodzenie"]), modelUwaga=t(x["modelUwaga"]), miesnie=x["miesnie"]) for x in n],
         pasma=[dict(id=a, nazwa=t(b), lat=c) for a, b, c in PASMA],
+        dzialyNaczyn=[dict(id=a, nazwa=b[nr]) for a, b in naczynia.DZIALY], naczynia=naczynia.w_jezyku(t.jezyk),
+        dzialyNarzadow=[dict(id=a, nazwa=b[nr]) for a, b in narzady.DZIALY], narzady=narzady.w_jezyku(t.jezyk),
+        dzialyStawow=[dict(id=a, nazwa=b[nr]) for a, b in polaczenia.DZIALY], stawy=polaczenia.w_jezyku(t.jezyk, [c["id"] for x in k for c in x["czesci"]], [(x["id"], x["grupa"]) for x in M]),
     )
 
 def main():
@@ -389,8 +396,13 @@ def main():
     na_kosciach = miesnie_na_kosciach()
     k = [dict(x, poczatki=na_kosciach[x["id"]]["P"], konce=na_kosciach[x["id"]]["K"]) for x in kosci.KOSCI]
     n = [dict(x, miesnie=x["miesnie"].split() if x["miesnie"] else [y["id"] for y in M if x["id"] in y["nerwy"]]) for x in nerwy.NERWY]
-    for lista, dzialy in ((k, kosci.DZIALY), (n, nerwy.DZIALY)):
+    for lista, dzialy in ((k, kosci.DZIALY), (n, nerwy.DZIALY), (naczynia.STRONY, naczynia.DZIALY), (narzady.STRONY, narzady.DZIALY), (polaczenia.STRONY, polaczenia.DZIALY)):
         assert len({x["id"] for x in lista}) == len(lista) and {x["dzial"] for x in lista} == {d for d, _ in dzialy}
+    kostne = [c["id"] for x in k for c in x["czesci"]]
+    for x in polaczenia.STRONY:
+        for wzor in x["dalej"][0].split(): assert fnmatch.filter(kostne, wzor), (x["id"], wzor)
+    for x in polaczenia.STRONY: assert set(" ".join(x["dalej"][4:]).split()) <= {*ids, *grupy}, x["id"]
+    for x in polaczenia.w_jezyku("pl", kostne, [(y["id"], y["grupa"]) for y in M]): assert {r["funkcja"] for r in x["ruchy"]} <= set(FUNKCJE), x["id"]
     assert set(NERWY) <= {x["id"] for x in n} and all(y in ids for x in n for y in x["miesnie"])
 
     out = TU.parent / "app/src/main/assets/tresc"
@@ -402,10 +414,10 @@ def main():
             for x in lista: print(f"{j}: {opis}: {x}")
             zle += len(lista)
         # W quizie dwie jednakowe nazwy bylyby dwiema poprawnymi odpowiedziami.
-        for opis, nazwy in (("funkcje", list(w["funkcje"].values())), ("nerwy", list(w["nerwy"].values())), ("miesnie", [x["nazwa"] for x in w["miesnie"]]), ("kosci", [x["nazwa"] for x in w["kosci"]]), ("strony nerwow", [x["nazwa"] for x in w["opisyNerwow"]])):
+        for opis, nazwy in (("funkcje", list(w["funkcje"].values())), ("nerwy", list(w["nerwy"].values())), ("miesnie", [x["nazwa"] for x in w["miesnie"]]), ("kosci", [x["nazwa"] for x in w["kosci"]]), ("strony nerwow", [x["nazwa"] for x in w["opisyNerwow"]]), ("naczynia", [x["nazwa"] for x in w["naczynia"]]), ("narzady", [x["nazwa"] for x in w["narzady"]]), ("stawy", [x["nazwa"] for x in w["stawy"]])):
             dwa = {x for x in nazwy if nazwy.count(x) > 1}
             if dwa: print(f"{j}: powtorzone nazwy ({opis}): {dwa}"); zle += 1
         (out / f"{j}.json").write_text(json.dumps(w, ensure_ascii=False, indent=1), encoding="utf-8")
     if zle: sys.exit(f"Do poprawy: {zle}")
-    print("miesni:", len(M), "stron kosci:", len(k), "nerwow:", len(n), "jezyki:", *JEZYKI, "->", out)
+    print("miesni:", len(M), "stron kosci:", len(k), "nerwow:", len(n), "naczyn:", len(naczynia.STRONY), "narzadow:", len(narzady.STRONY), "stawow:", len(polaczenia.STRONY), "jezyki:", *JEZYKI, "->", out)
 if __name__ == "__main__": main()

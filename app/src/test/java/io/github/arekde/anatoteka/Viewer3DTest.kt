@@ -6,6 +6,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -19,14 +20,19 @@ import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.swipe
 import io.github.arekde.anatoteka.three.Camera
 import io.github.arekde.anatoteka.three.Focus
+import io.github.arekde.anatoteka.three.Model3D
+import io.github.arekde.anatoteka.three.Options
 import io.github.arekde.anatoteka.three.PartKind
 import io.github.arekde.anatoteka.three.Picked
 import io.github.arekde.anatoteka.three.Quality
+import io.github.arekde.anatoteka.three.Sex
+import io.github.arekde.anatoteka.three.Variant
 import io.github.arekde.anatoteka.ui.AnatotekaTheme
 import io.github.arekde.anatoteka.ui.InlineViewer3D
 import io.github.arekde.anatoteka.ui.Model3DScreen
 import io.github.arekde.anatoteka.ui.Topic
 import io.github.arekde.anatoteka.ui.Viewer3DState
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -48,12 +54,12 @@ class Viewer3DTest {
     private val muscle = content.muscle("naramienny")!!
     private val topic = Topic.of(content, Topic.muscle(muscle.id))!!
     private val state = Viewer3DState(Focus.Muscle(muscle.id, muscle.nerves), "bok")
-    private var quality by mutableStateOf(Quality.LOW)
+    private var variant by mutableStateOf(Variant(Quality.LOW))
     private var opened: String? = null
     private val camera get() = rule.runOnIdle { state.camera!! }
 
     private fun open() {
-        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, topic, state, quality, { quality = it }, { opened = it }, {}) } }
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, topic, state, variant, { variant = it }, { opened = it }, {}) } }
         ready()
     }
 
@@ -133,7 +139,7 @@ class Viewer3DTest {
     @Test
     fun `cofnij przywraca ukryte miesnie po kolei`() {
         val whole = Viewer3DState(body.focus, body.view, body.options)
-        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, body, whole, quality, {}, {}, {}) } }
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, body, whole, variant, { variant = it }, {}, {}) } }
         rule.waitUntil(20_000) { whole.camera != null }
         rule.onNodeWithText("Cofnij").assertDoesNotExist()
 
@@ -159,9 +165,105 @@ class Viewer3DTest {
     }
 
     @Test
+    fun `narzad mozna ukryc i przywrocic`() {
+        val inside = Topic.of(content, Topic.ALL_ORGANS)!!
+        val whole = Viewer3DState(inside.focus, inside.view, inside.options)
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, inside, whole, variant, { variant = it }, { opened = it }, {}) } }
+        rule.waitUntil(20_000) { whole.camera != null }
+        surface().performTouchInput { click(Offset(width * .47f, height * .33f)) }
+        rule.mainClock.advanceTimeBy(1_000)
+        val organ = rule.runOnIdle { whole.picked!! }
+        assertEquals(PartKind.ORGAN, organ.kind)
+        rule.onNodeWithText("Ukryj").performClick()
+        rule.runOnIdle { assertTrue(whole.layers!!.let { l -> l.solid + l.ghosts }.none { it.part.kind == PartKind.ORGAN && it.part.id == organ.id }) }
+        rule.onNodeWithText("Cofnij").performClick()
+        rule.runOnIdle { assertEquals(inside.options, whole.options) }
+        // Ukrywanie i warstwy przetrwają obrót telefonu.
+        rule.runOnIdle { whole.hide(organ.id); whole.options = whole.options.copy(vessels = true) }
+        val saver = Viewer3DState.saver(inside)
+        val saved = with(saver) { androidx.compose.runtime.saveable.SaverScope { true }.save(whole) }!!
+        assertEquals(whole.options, saver.restore(saved)!!.options)
+    }
+
+    @Test
+    fun `kazda ukryta czesc ktora byloby widac da sie przywrocic`() {
+        val state = Viewer3DState(Focus.Skeleton, "przod", Options(muscles = true))
+        state.show(Model3D.read(File(assets, Variant(Quality.LOW).file).inputStream()), Sex.MALE)
+        // Jądro jest zarazem częścią widoku mięśni i narządem.
+        listOf("jadro", "watroba", "krawiecki").forEach(state::hide)
+        fun shown(o: Options): List<String> { state.options = o.copy(hidden = state.options.hidden); return state.hidden }
+        assertEquals(listOf("jadro", "krawiecki"), shown(Options(muscles = true)))
+        assertEquals(listOf("jadro", "watroba"), shown(Options(organs = true)))
+        assertEquals(listOf("jadro", "watroba", "krawiecki"), shown(Options(muscles = true, organs = true)))
+        assertEquals(emptyList<String>(), shown(Options(nerves = true)))
+    }
+
+    @Test
+    fun `po ukryciu komory widac zastawki serca`() {
+        val heart = Topic.of(content, Topic.organ("serce"))!!
+        val own = Viewer3DState(heart.focus, heart.view, heart.options)
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, heart, own, variant, { variant = it }, {}, {}) } }
+        rule.waitUntil(20_000) { own.camera != null }
+        surface().performTouchInput { click(center) }
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.runOnIdle { assertEquals("komora_prawa", own.picked!!.id) }
+        rule.onNodeWithText("Ukryj").performClick()
+        rule.runOnIdle { assertTrue(own.layers!!.solid.none { it.part.id == "komora_prawa" } && own.layers!!.solid.any { it.part.id == "zastawki" }) }
+        rule.onNodeWithText("Cofnij").performClick()
+        rule.runOnIdle { assertEquals(heart.options, own.options) }
+    }
+
+    @Test
+    fun `torebke stawowa mozna nazwac ukryc i przywrocic`() {
+        val knee = Topic.of(content, Topic.joint("kolanowy"))!!
+        val own = Viewer3DState(knee.focus, knee.view, knee.options)
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, knee, own, variant, { variant = it }, { opened = it }, {}) } }
+        rule.waitUntil(20_000) { own.camera != null }
+        rule.runOnIdle { own.picked = Picked(PartKind.JOINT, "torebka_kolana") }
+        rule.onNodeWithText("Torebka stawowa").assertIsDisplayed()
+        rule.onNodeWithText("Pokaż").assertDoesNotExist()
+        rule.onNodeWithText("Ukryj").performClick()
+        fun shown(id: String) = own.layers!!.let { l -> l.solid + l.ghosts }.any { it.part.id == id }
+        rule.runOnIdle { assertFalse(shown("torebka_kolana")) }
+        rule.onNodeWithText("Cofnij").performClick()
+        rule.runOnIdle { assertEquals(knee.options, own.options) }
+
+        rule.onNodeWithText("Sąsiednie więzadła").performClick()
+        rule.onNodeWithText("Sąsiednie mięśnie").performClick()
+        rule.runOnIdle {
+            assertTrue(shown("w_krzyzowe_przednie") && shown("krawiecki"))
+            own.hide("krawiecki")
+            val saver = Viewer3DState.saver(knee)
+            val saved = with(saver) { androidx.compose.runtime.saveable.SaverScope { true }.save(own) }!!
+            assertEquals(own.options, saver.restore(saved)!!.options)
+            assertEquals(own.camera, saver.restore(saved)!!.camera)
+        }
+        rule.onNodeWithText("Cofnij").assertIsDisplayed()
+    }
+
+    @Test
+    fun `w calym ciele torebka ma nazwe swojego stawu`() {
+        val joints = Topic.of(content, Topic.ALL_JOINTS)!!
+        val whole = Viewer3DState(joints.focus, joints.view, joints.options)
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, joints, whole, variant, { variant = it }, { opened = it }, {}) } }
+        rule.waitUntil(20_000) { whole.camera != null }
+        rule.runOnIdle { whole.picked = Picked(PartKind.JOINT, "torebka_kolana.l") }
+        rule.onNodeWithText("Staw kolanowy: Torebka stawowa", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("Pokaż").performClick()
+        assertEquals("staw/kolanowy", opened)
+        rule.runOnIdle { whole.hide("torebka_kolana.l") }
+        rule.onNodeWithText("Cofnij").assertIsDisplayed()
+        // Po wyłączeniu stawów nie ma czego przywracać.
+        rule.onNodeWithText("Stawy").performClick()
+        rule.onNodeWithText("Cofnij").assertDoesNotExist()
+        rule.onNodeWithText("Powięzie").performClick()
+        rule.runOnIdle { assertTrue(whole.layers!!.ghosts.any { it.part.id == "powiez_szeroka" } && whole.layers!!.solid.none { it.part.kind == PartKind.JOINT }) }
+    }
+
+    @Test
     fun `cofnij pomija miesnie ktorych w tej warstwie nie widac`() {
         val whole = Viewer3DState(body.focus, body.view, body.options)
-        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, body, whole, quality, {}, {}, {}) } }
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, body, whole, variant, { variant = it }, {}, {}) } }
         rule.waitUntil(20_000) { whole.model != null }
         val shallow = whole.model!!.bodyMuscles.first { whole.model!!.depth(it.id) == 1 }.id
         val deep = whole.model!!.bodyMuscles.first { whole.model!!.depth(it.id) == 3 }.id
@@ -183,7 +285,7 @@ class Viewer3DTest {
             AnatotekaTheme(false) {
                 val whole = rememberSaveable(saver = Viewer3DState.saver(body)) { Viewer3DState(body.focus, body.view, body.options) }
                 current = whole
-                Model3DScreen(content, body, whole, quality, {}, {}, {})
+                Model3DScreen(content, body, whole, variant, { variant = it }, {}, {})
             }
         }
         rule.waitUntil(20_000) { current.camera != null }
@@ -203,9 +305,40 @@ class Viewer3DTest {
     }
 
     @Test
+    fun `znaki plci zmieniaja model i zostawiaja reszte widoku`() {
+        open()
+        rule.onNodeWithText("Przyczepy").performClick()
+        val before = camera
+        val male = state.model!!
+        rule.onNodeWithContentDescription("Mężczyzna").assertIsSelected()
+        rule.onNodeWithContentDescription("Kobieta").performClick()
+        rule.waitUntil(20_000) { state.model !== male }
+        assertEquals(Variant(Quality.LOW, Sex.FEMALE), variant)
+        rule.onNodeWithContentDescription("Kobieta").assertIsSelected()
+        assertTrue("bark kobiety jest niżej", camera.z < before.z - 0.02f)
+        assertEquals(before.yaw, camera.yaw, 0f)
+        assertTrue(state.options.attachments)
+        val female = state.model!!
+        rule.onNodeWithContentDescription("Mężczyzna").performClick()
+        rule.waitUntil(20_000) { state.model !== female }
+        assertEquals(before.z, camera.z, 0.003f)
+    }
+
+    @Test
+    fun `miesien tylko u mezczyzn nie ma przelacznika`() {
+        val only = Topic.of(content, Topic.muscle("dzwigacz_jadra"))!!
+        val own = Viewer3DState(only.focus, only.view)
+        variant = Variant(Quality.LOW, Sex.FEMALE)
+        rule.setContent { AnatotekaTheme(false) { Model3DScreen(content, only, own, variant, { variant = it }, {}, {}) } }
+        rule.waitUntil(20_000) { own.camera != null }
+        rule.onNodeWithContentDescription("Kobieta").assertDoesNotExist()
+        rule.runOnIdle { assertTrue(own.layers!!.solid.any { it.part.id == "dzwigacz_jadra" }) }
+    }
+
+    @Test
     fun `podglad na stronie miesnia obraca sie i otwiera pelny ekran`() {
         var full = 0
-        rule.setContent { AnatotekaTheme(false) { InlineViewer3D(state, Quality.LOW, muscle.name, { full++ }) } }
+        rule.setContent { AnatotekaTheme(false) { InlineViewer3D(state, variant, { variant = it }, muscle.name, { full++ }) } }
         ready()
         val before = camera
         surface().performTouchInput { swipe(center, center + Offset(250f, 0f), 200) }

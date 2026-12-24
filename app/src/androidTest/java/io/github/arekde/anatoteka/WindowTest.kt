@@ -28,12 +28,17 @@ import io.github.arekde.anatoteka.three.Options
 import io.github.arekde.anatoteka.three.PartKind
 import io.github.arekde.anatoteka.three.Picked
 import io.github.arekde.anatoteka.three.Quality
+import io.github.arekde.anatoteka.three.Sex
+import io.github.arekde.anatoteka.three.Variant
 import io.github.arekde.anatoteka.ui.AnatotekaTheme
 import io.github.arekde.anatoteka.ui.BoneScreen
+import io.github.arekde.anatoteka.ui.JointScreen
 import io.github.arekde.anatoteka.ui.Model3DScreen
 import io.github.arekde.anatoteka.ui.MuscleScreen
 import io.github.arekde.anatoteka.ui.NerveScreen
+import io.github.arekde.anatoteka.ui.OrganScreen
 import io.github.arekde.anatoteka.ui.Topic
+import io.github.arekde.anatoteka.ui.VesselScreen
 import io.github.arekde.anatoteka.ui.Viewer3DState
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -111,7 +116,7 @@ class WindowTest {
         val nerveState = Viewer3DState(nerves.focus, nerves.view, nerves.options)
         val body = Topic.of(content, Topic.ALL_MUSCLES)!!
         val bodyState = Viewer3DState(body.focus, body.view, body.options)
-        var quality by mutableStateOf(Quality.HIGH)
+        var variant by mutableStateOf(Variant())
         var page by mutableStateOf("model")
         var dark by mutableStateOf(false)
         val owner = main { Owner() }
@@ -127,12 +132,15 @@ class WindowTest {
                         AnatotekaTheme(dark) {
                             Surface(color = MaterialTheme.colorScheme.background) {
                                 when (page) {
-                                    "model" -> Model3DScreen(content, topic, state, quality, { quality = it }, {}, {})
-                                    "nerwy" -> Model3DScreen(content, nerves, nerveState, quality, { quality = it }, {}, {})
-                                    "cialo" -> Model3DScreen(content, body, bodyState, quality, { quality = it }, {}, {})
-                                    "kosc" -> BoneScreen(content, content.bone("ramienna")!!, quality, {}) {}
-                                    "nerw" -> NerveScreen(content, content.nerve("kulszowy")!!, quality, {}) {}
-                                    else -> MuscleScreen(content, muscle, quality, {}) {}
+                                    "model" -> Model3DScreen(content, topic, state, variant, { variant = it }, {}, {})
+                                    "nerwy" -> Model3DScreen(content, nerves, nerveState, variant, { variant = it }, {}, {})
+                                    "cialo" -> Model3DScreen(content, body, bodyState, variant, { variant = it }, {}, {})
+                                    "kosc" -> BoneScreen(content, content.bone("ramienna")!!, variant, { variant = it }, {}) {}
+                                    "staw" -> JointScreen(content, content.joint("kolanowy")!!, variant, { variant = it }, {}) {}
+                                    "narzad" -> OrganScreen(content, content.organ("serce")!!, variant, { variant = it }, {}) {}
+                                    "naczynie" -> VesselScreen(content, content.vessel("aorta")!!, variant, { variant = it }, {}) {}
+                                    "nerw" -> NerveScreen(content, content.nerve("kulszowy")!!, variant, { variant = it }, {}) {}
+                                    else -> MuscleScreen(content, muscle, variant, { variant = it }, {}) {}
                                 }
                             }
                         }
@@ -158,13 +166,13 @@ class WindowTest {
             assertEquals(Picked(PartKind.MUSCLE, "naramienny"), main { state.picked })
 
             val high = main { state.model!! }
-            main { state.picked = null; state.options = Options(attachments = true); quality = Quality.LOW }
+            main { state.picked = null; state.options = Options(attachments = true); variant = Variant(Quality.LOW) }
             waitFor("model oszczędny") { state.model !== high }
             assertTrue(main { state.model!!.indices.capacity() } < high.indices.capacity())
             shot("okno_4_przyczepy_oszczedna")
             main { state.options = Options(muscles = true, nerves = true); dark = true }
             shot("okno_5_sasiednie_ciemny")
-            main { page = "nerwy"; dark = false; quality = Quality.HIGH }
+            main { page = "nerwy"; dark = false; variant = Variant() }
             waitFor("szkielet") { nerveState.camera != null && nerveState.model != null }
             shot("okno_8_wszystkie_nerwy", 1500)
             // Pod palcem jest kręgosłup, a tuż przed nim gałęzie nerwu błędnego.
@@ -178,6 +186,22 @@ class WindowTest {
             assertTrue("mięśnie znikają", shot("okno_13_ukryte").differs(whole) > 0.01f)
             main { repeat(3) { bodyState.restoreLast() } }
             assertEquals("cofnięcie przywraca ten sam obraz", 0f, shot("okno_14_przywrocone").differs(whole), 0f)
+            val male = main { bodyState.model!! }
+            main { variant = Variant(sex = Sex.FEMALE) }
+            waitFor("model żeński") { bodyState.model !== male }
+            assertTrue("widać drugi model", shot("okno_15_kobieta", 1500).differs(whole) > 0.02f)
+            val female = main { bodyState.model!! }
+            main { variant = Variant() }
+            waitFor("model męski") { bodyState.model !== female }
+            assertTrue("po powrocie widok jest ten sam", shot("okno_16_powrot", 1500).differs(whole) < 0.02f)
+            main { bodyState.options = bodyState.options.copy(organs = true, vessels = true, depth = 3); listOf("prosty_brzucha", "poprzeczny_brzucha").forEach(bodyState::hide) }
+            assertTrue("widać narządy", shot("okno_17_narzady", 1500).differs(whole) > 0.02f)
+            main { page = "narzad"; dark = true }
+            shot("okno_18_narzad", 2000)
+            main { page = "naczynie"; dark = false }
+            shot("okno_19_naczynie", 2000)
+            main { page = "staw" }
+            shot("okno_20_staw", 2000)
             main { page = "kosc"; dark = true }
             shot("okno_10_kosc", 2000)
             main { page = "nerw"; dark = false }

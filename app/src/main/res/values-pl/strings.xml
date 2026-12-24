@@ -12,7 +12,10 @@
     <string name="close">Zamknij</string>
     <string name="muscles">Mięśnie</string>
     <string name="bones">Kości</string>
+    <string name="joints">Stawy</string>
     <string name="nerves">Nerwy</string>
+    <string name="vessels">Naczynia</string>
+    <string name="organs">Narządy</string>
     <string name="all">Wszystkie</string>
     <string name="whole_body">Całe ciało</string>
     <string name="n_of_m">%1$d z %2$d</string>
@@ -20,18 +23,30 @@
     <!-- Atlas -->
     <string name="atlas_muscles">Atlas mięśni</string>
     <string name="atlas_bones">Atlas kości</string>
+    <string name="atlas_joints">Atlas stawów</string>
     <string name="atlas_nerves">Atlas nerwów</string>
+    <string name="atlas_vessels">Atlas naczyń</string>
+    <string name="atlas_organs">Atlas narządów</string>
     <string name="hint_muscles">Nazwa, łacina albo nerw</string>
     <string name="hint_bones">Nazwa, łacina albo element</string>
+    <string name="hint_joints">Nazwa, łacina albo więzadło</string>
     <string name="hint_nerves">Nazwa, łacina albo mięsień</string>
+    <string name="hint_vessels">Nazwa, łacina albo gałąź</string>
+    <string name="hint_organs">Nazwa, łacina albo część</string>
     <string name="missing_muscle">Nie ma takiego mięśnia. Sprawdź pisownię albo wybierz inny dział.</string>
     <string name="missing_bone">Nie ma takiej kości. Sprawdź pisownię albo wybierz inny dział.</string>
+    <string name="missing_joint">Nie ma takiego stawu. Sprawdź pisownię albo wybierz inny dział.</string>
     <string name="missing_nerve">Nie ma takiego nerwu. Sprawdź pisownię albo wybierz inny dział.</string>
+    <string name="missing_vessel">Nie ma takiego naczynia. Sprawdź pisownię albo wybierz inny dział.</string>
+    <string name="missing_organ">Nie ma takiego narządu. Sprawdź pisownię albo wybierz inny dział.</string>
     <string name="clear">Wyczyść</string>
     <string name="whole_region">Cała okolica</string>
     <string name="all_muscles_3d">Mięśnie całego ciała w 3D</string>
     <string name="skeleton_3d">Cały szkielet w 3D</string>
+    <string name="all_joints_3d">Wszystkie stawy i więzadła w 3D</string>
     <string name="all_nerves_3d">Wszystkie nerwy w 3D</string>
+    <string name="all_vessels_3d">Wszystkie naczynia w 3D</string>
+    <string name="all_organs_3d">Wszystkie narządy w 3D</string>
 
     <!-- Strona mięśnia, kości i nerwu -->
     <string name="origin">Przyczep początkowy</string>
@@ -48,6 +63,8 @@
     <string name="no_origin">Przyczep początkowy nie leży na kości, dlatego na rysunkach jest tylko końcowy.</string>
     <string name="landmarks">Najważniejsze elementy</string>
     <string name="connects_with">Łączy się z</string>
+    <string name="description">Opis</string>
+    <string name="movements">Ruchy</string>
     <string name="muscles_begin">Tu się zaczynają</string>
     <string name="muscles_end">Tu się kończą</string>
     <string name="course">Przebieg</string>
@@ -56,6 +73,14 @@
     <string name="in_detail">Dokładniej</string>
     <string name="sensation">Czucie</string>
     <string name="when_injured">Gdy jest uszkodzony</string>
+    <string name="branches">Gałęzie</string>
+    <string name="tributaries">Dopływy</string>
+    <string name="supplies">Obszar ukrwienia</string>
+    <string name="drains">Skąd zbiera krew</string>
+    <string name="location">Położenie</string>
+    <string name="structure">Budowa</string>
+    <string name="function">Czynność</string>
+    <string name="blood_supply">Unaczynienie</string>
 
     <!-- Ujęcia na rysunkach i w modelu -->
     <string name="view_front">Przód</string>
@@ -82,7 +107,13 @@
     <string name="attachments">Przyczepy</string>
     <string name="nerve">Nerw</string>
     <string name="other_nerves">Inne nerwy</string>
+    <string name="other_vessels">Inne naczynia</string>
+    <string name="nearby_vessels">Naczynia w pobliżu</string>
+    <string name="nearby_organs">Sąsiednie narządy</string>
     <string name="nearby_muscles">Sąsiednie mięśnie</string>
+    <string name="nearby_joints">Sąsiednie więzadła</string>
+    <string name="fasciae">Powięzie</string>
+    <string name="nearby_fasciae">Sąsiednie powięzie</string>
     <string name="supplied_muscles">Unerwiane mięśnie</string>
     <string name="see_through_bones">Prześwietl kości</string>
     <string name="undo">Cofnij</string>
@@ -90,6 +121,9 @@
     <string name="depth_deeper">Głębsze</string>
     <string name="depth_deepest">Najgłębsze</string>
     <string name="tap_part">Dotknij części modelu, aby zobaczyć jej nazwę.</string>
+    <string name="sex">Płeć</string>
+    <string name="male">Mężczyzna</string>
+    <string name="female">Kobieta</string>
     <string name="quality">Jakość modelu</string>
     <string name="quality_low">Oszczędna</string>
     <string name="quality_high">Wysoka</string>
@@ -99,6 +133,14 @@
 
     <!-- Fiszki -->
     <string name="which_muscle">Jaki to mięsień?</string>
+    <string name="ask_origin">Gdzie zaczyna się ten mięsień?</string>
+    <string name="ask_origin_many">Gdzie zaczynają się te mięśnie?</string>
+    <string name="ask_insertion">Gdzie kończy się ten mięsień?</string>
+    <string name="ask_insertion_many">Gdzie kończą się te mięśnie?</string>
+    <string name="ask_nerve">Jaki nerw unerwia ten mięsień?</string>
+    <string name="ask_nerve_many">Jaki nerw unerwia te mięśnie?</string>
+    <string name="ask_action">Co robi ten mięsień?</string>
+    <string name="ask_action_many">Co robią te mięśnie?</string>
     <string name="muscle_to_identify">Rysunek mięśnia do rozpoznania</string>
     <plurals name="cards_today">
         <item quantity="one">%d fiszka na dziś</item>
@@ -191,14 +233,15 @@
 
     <!-- O aplikacji -->
     <string name="about">O aplikacji</string>
-    <string name="about_intro">Anatoteka to interaktywny atlas anatomii i pomoc w nauce. Opisuje mięśnie, kości i nerwy całego ciała, a model 3D pozwala obejrzeć je z każdej strony. Fiszki i quiz pomagają utrwalić wiedzę o mięśniach.</string>
+    <string name="about_intro">Anatoteka to interaktywny atlas anatomii i pomoc w nauce. Opisuje mięśnie, kości, stawy, nerwy, naczynia i narządy całego ciała, a model 3D pozwala obejrzeć je z każdej strony. Fiszki i quiz pomagają utrwalić wiedzę o mięśniach.</string>
     <string name="about_offline">Aplikacja działa bez internetu i niczego nie wysyła z telefonu.</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author">Aplikację tworzy ArekDe:</string>
     <string name="about_content_title">O treści</string>
     <string name="about_content">Opisów ani tłumaczeń nie sprawdził jeszcze specjalista, dlatego ważne informacje porównaj z podręcznikiem. Aplikacja nie służy do diagnozowania ani leczenia.</string>
     <string name="about_model_title">Model 3D i rysunki</string>
-    <string name="about_model">Powstały na podstawie modelu Z-Anatomy (Gauthier Kervyn i współautorzy), opartego na BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Zmiany: wybór struktur, uproszczone siatki, kolory, oświetlenie, oznaczenia przyczepów oraz dorobione mięśnie, nerwy, chrząstki i zęby, których w nim nie było. Zaznaczone pola przyczepów są przybliżone, a ich pełna lista jest w opisie mięśnia.</string>
+    <string name="about_model">Powstały na podstawie modelu Z-Anatomy (Gauthier Kervyn i współautorzy), opartego na BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Zmiany: wybór struktur, uproszczone siatki, kolory, oświetlenie, oznaczenia przyczepów oraz dorobione mięśnie, nerwy, chrząstki, więzadła, zęby i narządy, których w nim nie było. Zaznaczone pola przyczepów są przybliżone, a ich pełna lista jest w opisie mięśnia.</string>
+    <string name="about_female">Model żeński powstał z męskiego. Kości zmieniono według średnich różnic zmierzonych na tomografii 966 osób ze zbioru TotalSegmentator (CC BY 4.0), a kończyny, krtań i grubość mięśni według opublikowanych pomiarów. Krocze i narządy rozrodcze kobiety wymodelowano osobno. To postać przeciętna, a prawdziwe ciała się różnią. Dane:</string>
     <string name="about_license">Model i rysunki są dostępne na licencji CC BY-SA 4.0. Możesz je kopiować i zmieniać, jeśli podasz autorów i zachowasz tę samą licencję:</string>
     <string name="about_cards">Terminy powtórek wylicza algorytm FSRS-6 na podstawie py-fsrs, © Open Spaced Repetition (licencja MIT).</string>
     <string name="about_source_title">Kod źródłowy</string>

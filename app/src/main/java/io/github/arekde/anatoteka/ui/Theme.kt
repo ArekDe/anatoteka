@@ -58,6 +58,10 @@ private val Type = Typography(
 /** Nazwy łacińskie zawsze kursywą szeryfową, jak w atlasach. */
 val LatinStyle = TextStyle(fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic, fontSize = 15.sp, lineHeight = 20.sp)
 
+/** W quizie i na fiszkach tekst jest większy niż na stronach atlasu. */
+val LatinLargeStyle = LatinStyle.copy(fontSize = 18.sp, lineHeight = 24.sp)
+val AnswerStyle = TextStyle(fontSize = 18.sp, lineHeight = 26.sp)
+
 @Composable
 fun AnatotekaTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalAnatomy provides if (dark) DarkAnatomy else LightAnatomy) {

@@ -1,12 +1,14 @@
 package io.github.arekde.anatoteka.three
 
 import android.content.Context
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import io.github.arekde.anatoteka.R
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.abs
+import kotlin.math.sqrt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -16,8 +18,18 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 enum class Quality(val file: String, @param:StringRes val label: Int) {
-    LOW("model/oszczedna.fz3d", R.string.quality_low),
-    HIGH("model/wysoka.fz3d", R.string.quality_high),
+    LOW("oszczedna", R.string.quality_low),
+    HIGH("wysoka", R.string.quality_high),
+}
+
+enum class Sex(val suffix: String, @param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
+    @SerialName("m") MALE("", R.string.male, R.drawable.ic_male),
+    @SerialName("k") FEMALE("_k", R.string.female, R.drawable.ic_female),
+}
+
+/** Który z zapisanych modeli pokazać. */
+data class Variant(val quality: Quality = Quality.HIGH, val sex: Sex = Sex.MALE) {
+    val file get() = "model/${quality.file}${sex.suffix}.fz3d"
 }
 
 enum class PartKind {
@@ -30,6 +42,15 @@ enum class PartKind {
     @SerialName("cialo") BODY_MUSCLE,
     /** To, na czym mięśnie kończą się poza kośćmi: gałka oczna, pasma i rozcięgna. */
     @SerialName("tlo") BACKDROP,
+    @SerialName("tetnica") ARTERY,
+    @SerialName("zyla") VEIN,
+    @SerialName("narzad") ORGAN,
+    /** Więzadło, torebka, chrząstka stawu, kaletka, pochewka albo troczek. */
+    @SerialName("staw") JOINT,
+    /** Powięź albo przegroda międzymięśniowa. */
+    @SerialName("powiez") FASCIA;
+
+    val isVessel get() = this == ARTERY || this == VEIN
 }
 
 /** Z czego jest część szkieletu. */
@@ -52,7 +73,22 @@ data class Part(
     @SerialName("roz") val size: FloatArray,
     @SerialName("lewa") val mirrored: Boolean = false,
     @SerialName("tkanka") val tissue: Tissue = Tissue.BONE,
-)
+    /** Własna barwa (liniowa) naczynia, narządu albo części stawu. */
+    @SerialName("kolor") val color: FloatArray? = null,
+    /** Torebka, błona albo powięź: prześwituje, żeby było widać, co jest pod nią. */
+    @SerialName("przezroczyste") val seeThrough: Boolean = false,
+    /** Pokazywana tylko na swojej stronie, bo powtarza albo zasłania inne części. */
+    @SerialName("osobno") val separate: Boolean = false,
+) {
+    /** Nazwa bez oznaczenia lewej strony. */
+    val name: String get() = id.removeSuffix(Model3D.LEFT)
+
+    /** Odległość punktu od pudełka; 0, gdy leży w środku. */
+    fun distance(p: FloatArray): Float {
+        val d = FloatArray(3) { a -> maxOf(minOf(lo[a], lo[a] + size[a]) - p[a], p[a] - maxOf(lo[a], lo[a] + size[a]), 0f) }
+        return sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])
+    }
+}
 
 class Box(val lo: FloatArray, val hi: FloatArray) {
     val center get() = FloatArray(3) { (lo[it] + hi[it]) / 2 }
@@ -94,6 +130,12 @@ class Model3D(
     }
     val backdrop: List<Part> = parts.filter { it.kind == PartKind.BACKDROP }
     val nerves: List<Part> = parts.filter { it.kind == PartKind.NERVE }
+    val vessels: List<Part> = parts.filter { it.kind.isVessel }
+    /** Narządy całego ciała. Przezroczyste, np. rogówka i opłucna, są tylko na swoich stronach. */
+    val organs: List<Part> = parts.filter { it.kind == PartKind.ORGAN && !it.separate && !it.seeThrough }
+    // Więzadło karkowe, pasma i rozcięgna leżą w tle, bo kończą się na nich mięśnie, ale należą też do stawów i powięzi.
+    val joints: List<Part> = parts.filter { it.kind == PartKind.JOINT || it.kind == PartKind.BACKDROP && it.name == NUCHAL_LIGAMENT }
+    val fasciae: List<Part> = parts.filter { it.kind == PartKind.FASCIA || it.kind == PartKind.BACKDROP && it.name != NUCHAL_LIGAMENT && !isOrgan(it) }
 
     fun parts(kind: PartKind, id: String): List<Part> = byKind[kind to id].orEmpty()
     fun bones(muscle: String): List<Part> = bonesFor[muscle].orEmpty().flatMap { parts(PartKind.BONE, it) + parts(PartKind.BACKDROP, it) }
@@ -102,6 +144,15 @@ class Model3D(
     fun neighbours(muscle: String): List<Part> {
         val box = Box.around(parts(PartKind.MUSCLE, muscle).ifEmpty { return emptyList() })
         return muscles.filter { it.id != muscle && box.isNear(it) }
+    }
+    fun vessel(id: String): List<Part> = parts(PartKind.ARTERY, id) + parts(PartKind.VEIN, id)
+    fun joint(id: String): List<Part> = parts(PartKind.JOINT, id) + parts(PartKind.FASCIA, id) + parts(PartKind.BACKDROP, id)
+    /** Kilka części tła, np. gałka oczna, jest też narządami. */
+    fun isOrgan(p: Part): Boolean = parts(PartKind.ORGAN, p.id).isNotEmpty()
+    /** Części z [from], które leżą przy podanych, ale nie należą do nich. */
+    fun near(main: List<Part>, from: List<Part>): List<Part> {
+        val box = Box.around(main.ifEmpty { return emptyList() })
+        return from.filter { it !in main && box.isNear(it) }
     }
     fun nerve(id: String): List<Part> = (listOf(id) + branches[id].orEmpty()).flatMap { parts(PartKind.NERVE, it) }
     fun hasAttachments(muscle: String) =
@@ -178,6 +229,7 @@ class Model3D(
         const val LEFT = ".l"
         const val DEPTHS = 3
         const val EYE = "galka_oczna"
+        private const val NUCHAL_LIGAMENT = "wiezadlo_karkowe"
 
         @Serializable
         private data class Header(
@@ -198,12 +250,12 @@ class Model3D(
         }
 
         private val lock = Mutex()
-        @Volatile private var cached: Pair<Quality, Model3D>? = null
-        private fun loaded(quality: Quality) = cached?.takeIf { it.first == quality }?.second
+        @Volatile private var cached: Pair<Variant, Model3D>? = null
+        private fun loaded(variant: Variant) = cached?.takeIf { it.first == variant }?.second
 
-        /** W pamięci trzymamy tylko jedną jakość naraz. Blokada działa poza wątkiem ekranu, żeby zamknięty w trakcie ekran jej nie zatrzymał. */
-        suspend fun load(context: Context, quality: Quality): Model3D = loaded(quality) ?: withContext(Dispatchers.IO) {
-            lock.withLock { loaded(quality) ?: context.assets.open(quality.file).use(::read).also { cached = quality to it } }
+        /** W pamięci trzymamy tylko jeden model naraz. Blokada działa poza wątkiem ekranu, żeby zamknięty w trakcie ekran jej nie zatrzymał. */
+        suspend fun load(context: Context, variant: Variant): Model3D = loaded(variant) ?: withContext(Dispatchers.IO) {
+            lock.withLock { loaded(variant) ?: context.assets.open(variant.file).use(::read).also { cached = variant to it } }
         }
     }
 }

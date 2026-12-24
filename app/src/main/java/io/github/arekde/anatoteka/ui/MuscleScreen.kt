@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -54,12 +55,11 @@ import io.github.arekde.anatoteka.data.Attachment
 import io.github.arekde.anatoteka.data.Content
 import io.github.arekde.anatoteka.data.Illustration
 import io.github.arekde.anatoteka.data.Muscle
-import io.github.arekde.anatoteka.three.Focus
-import io.github.arekde.anatoteka.three.Quality
+import io.github.arekde.anatoteka.three.Variant
 import kotlinx.coroutines.launch
 
 @Composable
-fun MuscleScreen(content: Content, m: Muscle, quality: Quality, onPage: (String) -> Unit, onBack: () -> Unit) {
+fun MuscleScreen(content: Content, m: Muscle, variant: Variant, onVariant: (Variant) -> Unit, onPage: (String) -> Unit, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         IconButton(onBack, Modifier.padding(start = 8.dp, top = 8.dp)) { AppIcon(R.drawable.ic_back, stringResource(R.string.back)) }
         Column(Modifier.padding(horizontal = 20.dp)) {
@@ -67,7 +67,7 @@ fun MuscleScreen(content: Content, m: Muscle, quality: Quality, onPage: (String)
             Text(m.lat, style = LatinStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(16.dp))
-        Gallery(content, m, content.illustrations(m.id), quality) { onPage("model/${Topic.muscle(m.id)}") }
+        Gallery(content, m, variant, onVariant) { onPage("model/${Topic.muscle(m.id)}") }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val colors = LocalAnatomy.current
             Panel {
@@ -102,20 +102,21 @@ fun Section(title: String, lines: List<String>, marker: Color? = null) {
 }
 
 @Composable
-fun Bullets(lines: List<String>) {
+fun Bullets(lines: List<String>, style: TextStyle = MaterialTheme.typography.bodyLarge) {
     if (lines.isEmpty()) return
-    if (lines.size == 1) Text(lines[0].replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.bodyLarge)
-    else lines.forEach { Row { Text("•  "); Text(it, style = MaterialTheme.typography.bodyLarge) } }
+    if (lines.size == 1) Text(lines[0].replaceFirstChar { it.uppercase() }, style = style)
+    else lines.forEach { Row { Text("•  ", style = style); Text(it, style = style) } }
 }
 
 @Composable
-private fun Gallery(content: Content, m: Muscle, images: List<Illustration>, quality: Quality, onOpen3D: () -> Unit) {
-    if (images.isEmpty()) return
+private fun Gallery(content: Content, m: Muscle, variant: Variant, onVariant: (Variant) -> Unit, onOpen3D: () -> Unit) {
+    val topic = Topic.of(content, Topic.muscle(m.id))!!
+    val images = content.illustrations(m.id, topic.variant(variant).sex).ifEmpty { return }
     // Strona 0 to obracany model, dalej gotowe rysunki.
     val pager = rememberPagerState { images.size + 1 }
     val scope = rememberCoroutineScope()
     var zoomed by remember { mutableStateOf<Illustration?>(null) }
-    val viewer = remember(m.id) { Viewer3DState(Focus.Muscle(m.id, m.nerves), Topic.of(content, Topic.muscle(m.id))!!.view) }
+    val viewer = remember(m.id) { Viewer3DState(topic.focus, topic.view) }
 
     Box(Modifier.padding(horizontal = 16.dp).clip(RoundedCornerShape(20.dp)).background(LocalAnatomy.current.plate)) {
         HorizontalPager(pager) { i ->
@@ -123,7 +124,7 @@ private fun Gallery(content: Content, m: Muscle, images: List<Illustration>, qua
             if (i == 0) Box(frame) {
                 // Zanim model się wczyta (albo gdy telefon go nie udźwignie), widać zwykły rysunek.
                 if (viewer.model == null || viewer.failed || LocalInspectionMode.current) AssetImage(images.first().file, m.name, Modifier.fillMaxSize())
-                if (!viewer.failed) InlineViewer3D(viewer, quality, m.name, onOpen3D, Modifier.fillMaxSize())
+                if (!viewer.failed) InlineViewer3D(viewer, topic.variant(variant), onVariant.takeIf { topic.only == null }, m.name, onOpen3D, Modifier.fillMaxSize())
             } else {
                 val image = images[i - 1]
                 AssetImage(image.file, stringResource(R.string.tap_to_enlarge, m.name, stringResource(image.label)), frame.clickable { zoomed = image })

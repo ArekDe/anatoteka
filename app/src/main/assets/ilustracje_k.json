@@ -1,0 +1,138 @@
+{
+ "dzwigacz_odbytu": [
+  {
+   "plik": "rys/dzwigacz_odbytu__miesien_z_gory_k.webp",
+   "tryb": "miesien",
+   "ujecie": "z_gory",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_odbytu__miesien_z_dolu_k.webp",
+   "tryb": "miesien",
+   "ujecie": "z_dolu",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_odbytu__miesien_przod_k.webp",
+   "tryb": "miesien",
+   "ujecie": "przod",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_odbytu__zblizenieP_tyl_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/dzwigacz_odbytu__zblizenieK_przod_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "guziczny": [
+  {
+   "plik": "rys/guziczny__miesien_tyl_k.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/guziczny__miesien_przysrodek_k.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/guziczny__przyczepy_przysrodek_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": true,
+   "K": true
+  },
+  {
+   "plik": "rys/guziczny__zblizenieP_tyl_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "tyl",
+   "P": true,
+   "K": false
+  },
+  {
+   "plik": "rys/guziczny__zblizenieK_przod_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przod",
+   "P": false,
+   "K": true
+  }
+ ],
+ "zwieracz_odbytu": [
+  {
+   "plik": "rys/zwieracz_odbytu__miesien_z_dolu_k.webp",
+   "tryb": "miesien",
+   "ujecie": "z_dolu",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zwieracz_odbytu__miesien_tyl_k.webp",
+   "tryb": "miesien",
+   "ujecie": "tyl",
+   "P": false,
+   "K": false
+  }
+ ],
+ "zwieracz_cewki": [
+  {
+   "plik": "rys/zwieracz_cewki__miesien_z_dolu_k.webp",
+   "tryb": "miesien",
+   "ujecie": "z_dolu",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zwieracz_cewki__miesien_z_gory_k.webp",
+   "tryb": "miesien",
+   "ujecie": "z_gory",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/zwieracz_cewki__zblizenieP_przysrodek_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "przysrodek",
+   "P": true,
+   "K": false
+  }
+ ],
+ "krocza": [
+  {
+   "plik": "rys/krocza__miesien_z_dolu_k.webp",
+   "tryb": "miesien",
+   "ujecie": "z_dolu",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/krocza__miesien_przysrodek_k.webp",
+   "tryb": "miesien",
+   "ujecie": "przysrodek",
+   "P": false,
+   "K": false
+  },
+  {
+   "plik": "rys/krocza__zblizenieP_z_dolu_k.webp",
+   "tryb": "przyczepy",
+   "ujecie": "z_dolu",
+   "P": true,
+   "K": false
+  }
+ ]
+}

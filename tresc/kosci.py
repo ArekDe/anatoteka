@@ -51,7 +51,7 @@ k("chrzastki_nosa", "Chrząstki nosa", "cartilagines nasi", "czaszka", ["chrząs
   [("chrz_przegrody", "Chrząstka przegrody nosa", "cartilago septi nasi"), ("chrz_nosa_boczne", "Chrząstka boczna nosa", "processus lateralis cartilaginis septi nasi"), ("chrz_skrzydlowe", "Chrząstka skrzydłowa większa", "cartilago alaris major")])
 k("krtan", "Chrząstki krtani", "cartilagines laryngis", "czaszka", ["chrząstka tarczowata z wyniosłością krtaniową", "chrząstka pierścieniowata", "parzyste chrząstki nalewkowate, różkowate i klinowate", "nagłośnia"],
   ["chrząstka tarczowata z pierścieniowatą: stawy pierścienno-tarczowe", "chrząstki nalewkowate z pierścieniowatą: stawy pierścienno-nalewkowe", "kość gnykowa i tchawica: przez błony i więzadła"],
-  "Wyniosłość krtaniową, czyli jabłko Adama, łatwo wyczuć pod skórą. Między chrząstkami nalewkowatymi a tarczowatą rozpięte są fałdy głosowe. Nagłośnia zamyka wejście do krtani przy połykaniu.",
+  "Wyniosłość krtaniową, czyli jabłko Adama, łatwo wyczuć pod skórą. Między chrząstkami nalewkowatymi a tarczowatą rozpięte są fałdy głosowe. Nagłośnia zamyka wejście do krtani przy połykaniu. U mężczyzn krtań jest większa, a blaszki chrząstki tarczowatej łączą się pod ostrzejszym kątem, dlatego jabłko Adama bardziej wystaje.",
   [("chrz_tarczowata", "Chrząstka tarczowata", "cartilago thyroidea"), ("chrz_pierscieniowata", "Chrząstka pierścieniowata", "cartilago cricoidea"), ("chrz_nalewkowate", "Chrząstka nalewkowata", "cartilago arytenoidea"),
    ("chrz_rozkowate", "Chrząstka różkowata", "cartilago corniculata"), ("chrz_klinowate", "Chrząstka klinowata", "cartilago cuneiformis"), ("naglosnia", "Nagłośnia", "epiglottis")])
 
@@ -72,11 +72,11 @@ k("kregi_ledzwiowe", "Kręgi lędźwiowe L1–L5", "vertebrae lumbales", "kregos
   ["masywne trzony", "czworokątne wyrostki kolczyste", "wyrostki żebrowe", "powierzchnie stawowe ustawione strzałkowo"],
   ["sąsiednie kręgi", "L5 z kością krzyżową"], "Ustawienie stawów sprzyja zginaniu i prostowaniu, a ogranicza rotację. Linia łącząca grzebienie biodrowe wypada zwykle na wysokości L4.",
   [(f"krag_l{i}", f"Kręg lędźwiowy L{i}", f"vertebra lumbalis {RZ[i]}") for i in range(1, 6)])
-k("krazki", "Krążki międzykręgowe", "disci intervertebrales", "kregoslup", ["pierścień włóknisty", "jądro miażdżyste"], ["trzony sąsiednich kręgów od C2 do S1"],
+k("krazki", "Krążki międzykręgowe", "disci intervertebrales", "kregoslup", ["pierścień włóknisty", "jądro miażdżyste"], ["trzony sąsiednich kręgów od C2 do S1", "kość krzyżowa i guziczna"],
   "Między C1 a C2 krążka nie ma. Przepukliny powstają najczęściej na poziomach L4–L5 i L5–S1.",
-  [(f"krazek_{a.lower()}", f"Krążek międzykręgowy {a}–{b}", f"discus intervertebralis {a}–{b}") for a, b in zip(KREGI[1:], KREGI[2:])])
+  [(f"krazek_{a.lower()}", f"Krążek międzykręgowy {a}–{b}", f"discus intervertebralis {a}–{b}") for a, b in zip(KREGI[1:], KREGI[2:])] + [("krazek_guziczny", "Krążek krzyżowo-guziczny", "articulatio sacrococcygea")])
 k("krzyzowa", "Kość krzyżowa", "os sacrum", "kregoslup", ["podstawa i wzgórek", "powierzchnie uchowate", "otwory krzyżowe", "grzebień krzyżowy pośrodkowy", "rozwór krzyżowy"],
-  ["kości miedniczne: stawy krzyżowo-biodrowe", "kręg L5", "kość guziczna"], "Powstaje ze zrośnięcia pięciu kręgów krzyżowych.")
+  ["kości miedniczne: stawy krzyżowo-biodrowe", "kręg L5", "kość guziczna"], "Powstaje ze zrośnięcia pięciu kręgów krzyżowych. U kobiet jest krótsza i w stosunku do długości szersza niż u mężczyzn.")
 k("guziczna", "Kość guziczna", "os coccygis", "kregoslup", ["rogi guziczne"], ["kość krzyżowa"], "Powstaje zwykle z 3–5 szczątkowych kręgów.")
 
 # ---------------- KLATKA
@@ -127,7 +127,7 @@ k("paliczki_reki", "Paliczki ręki", "phalanges manus", "reka", ["paliczek bliż
 k("miedniczna", "Kość miedniczna", "os coxae", "dolna",
   ["kość biodrowa: grzebień i kolce biodrowe", "kość kulszowa: guz i kolec kulszowy", "kość łonowa: guzek i spojenie łonowe", "panewka", "otwór zasłoniony"],
   ["kość krzyżowa: staw krzyżowo-biodrowy", "kość udowa: staw biodrowy", "druga kość miedniczna: spojenie łonowe"],
-  "Powstaje ze zrośnięcia trzech kości: biodrowej, kulszowej i łonowej. Spotykają się one w panewce.")
+  "Powstaje ze zrośnięcia trzech kości: biodrowej, kulszowej i łonowej. Spotykają się one w panewce. Miednica kobiety jest niższa i ma szerszy otwór, a kąt pod spojeniem łonowym jest większy niż u mężczyzny.")
 k("spojenie_lonowe", "Spojenie łonowe", "symphysis pubica", "dolna", ["krążek międzyłonowy z chrząstki włóknistej", "więzadło łonowe górne", "więzadło łonowe dolne"], ["prawa i lewa kość łonowa"],
   "W ciąży rozluźnia się i poszerza zwykle o 2–3 mm. Ułatwia to poród, ale bywa przyczyną bólu.", [("krazek_lonowy", "Krążek międzyłonowy", "discus interpubicus")])
 k("udowa", "Kość udowa", "femur", "dolna", ["głowa i szyjka", "krętarze większy i mniejszy", "kresa chropawa", "kłykcie: przyśrodkowy i boczny", "nadkłykcie", "powierzchnia rzepkowa"],

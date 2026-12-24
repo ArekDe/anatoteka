@@ -4,6 +4,7 @@ import io.github.arekde.anatoteka.data.Content
 import io.github.arekde.anatoteka.quiz.QuizGenerator
 import io.github.arekde.anatoteka.study.CardKind
 import io.github.arekde.anatoteka.study.flashcards
+import io.github.arekde.anatoteka.three.Sex
 import io.github.arekde.anatoteka.ui.quizGroups
 import java.io.File
 import kotlin.random.Random
@@ -14,7 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 val assets = File("src/main/assets")
-fun testContent(language: String = "pl") = Content.parse(File(assets, "tresc/$language.json").readText(), File(assets, "ilustracje.json").readText())
+fun testContent(language: String = "pl") = Content.parse(File(assets, "tresc/$language.json").readText(), File(assets, "ilustracje.json").readText(), File(assets, "ilustracje_k.json").readText())
 
 class ContentTest {
     private val content = testContent()
@@ -26,6 +27,17 @@ class ContentTest {
             assertNotNull(m.id, content.mainImage(m.id))
             assertTrue(m.id, File(assets, "mini/${m.id}.webp").exists())
             content.illustrations(m.id).forEach { assertTrue(it.file, File(assets, it.file).exists()) }
+        }
+    }
+
+    @Test
+    fun `krocze ma osobne rysunki kobiety a reszta miesni wspolne`() {
+        val own = content.muscles.map { it.id }.filter { content.illustrations(it, Sex.FEMALE) != content.illustrations(it) }
+        assertEquals(setOf("dzwigacz_odbytu", "guziczny", "zwieracz_odbytu", "zwieracz_cewki", "krocza"), own.toSet())
+        for (id in own) {
+            val female = content.illustrations(id, Sex.FEMALE)
+            assertFalse(id, female.first().isAttachments)
+            female.forEach { assertTrue(it.file, it.file.endsWith("_k.webp") && File(assets, it.file).exists()) }
         }
     }
 
@@ -59,11 +71,48 @@ class ContentTest {
             assertTrue(n.id, muscles.containsAll(n.muscles))
             assertTrue(n.id, File(assets, "mini/nerw_${n.id}.webp").exists())
         }
+        for (v in content.vessels) {
+            assertTrue(v.id, v.course.isNotBlank() && v.area.isNotBlank() && v.branches.isNotEmpty() && content.vesselRegions.any { it.id == v.region })
+            assertTrue(v.id, v.parts.isNotEmpty() && v.organs.all { content.organPart(it) != null })
+            assertTrue(v.id, File(assets, "mini/naczynie_${v.id}.webp").exists())
+        }
+        for (o in content.organs) {
+            assertTrue(o.id, o.location.isNotBlank() && o.structure.isNotEmpty() && o.function.isNotBlank() && o.blood.isNotBlank() && content.organSystems.any { it.id == o.region })
+            assertTrue(o.id, o.parts.isNotEmpty() && File(assets, "mini/narzad_${o.id}.webp").exists())
+        }
+        for (all in listOf("naczynia", "narzady")) assertTrue(File(assets, "mini/$all.webp").exists())
+        assertEquals("nerki", content.searchOrgans("miedniczka", null).single().id)
+        val eye = content.searchVessels("oczna", null).map { it.id }
+        assertEquals("cały wyraz przed jego środkiem: „boczna” też zawiera „oczna”", "szyjna_wewnetrzna", eye.first())
+        assertTrue("miedzyzebrowe" in eye)
+        assertEquals("nazwa przed opisem", "aorta", content.searchVessels("aorta", null).first().id)
         // Każdy nerw wymieniony przy mięśniu ma swoją stronę, a ona wskazuje ten mięsień.
         for (m in content.muscles) for (n in m.nerves) assertTrue("${m.id} $n", m.id in content.nerve(n)!!.muscles)
         assertEquals("piersiowo_grzbietowy", content.searchNerves("najszerszy grzbietu", null).single().id)
         assertTrue(content.searchBones("żebro IV", null).any { it.id == "zebra" })
         assertEquals("lopatka", content.searchBones("nadpanewkowy", null).single().id)
+    }
+
+    @Test
+    fun `strony stawow i powiezi sa kompletne`() {
+        assertEquals(42, content.joints.size)
+        val bones = content.bones.flatMap { b -> b.parts.map { it.id } }
+        for (j in content.joints) {
+            assertTrue(j.id, j.summary.isNotBlank() && j.structure.isNotEmpty() && j.parts.isNotEmpty() && content.jointRegions.any { it.id == j.region })
+            assertTrue(j.id, bones.containsAll(j.bones) && j.muscles.all { content.muscle(it) != null })
+            assertTrue("${j.id}: ruch bez mięśni", j.movements.all { content.musclesFor(it.function).isNotEmpty() })
+            assertTrue(j.id, File(assets, "mini/staw_${j.id}.webp").exists())
+            // Ze strony stawu można przejść na strony jego kości i z powrotem.
+            if (j.joinsBones) assertTrue(j.id, content.bonesOf(j).let { pages -> pages.isNotEmpty() && pages.all { j in content.jointsOf(it) } })
+            else assertTrue(j.id, j.movements.isEmpty() && content.bones.none { j in content.jointsOf(it) })
+        }
+        assertTrue(File(assets, "mini/stawy.webp").exists())
+        assertTrue(content.jointRegions.all { r -> content.joints.any { it.region == r.id } })
+        assertEquals("kolanowy", content.searchJoints("więzadło rzepki", null).first().id)
+        assertEquals("biodrowy", content.searchJoints("articulatio coxae", "dolna").single().id)
+        assertTrue(content.searchJoints("articulatio coxae", "gorna").isEmpty())
+        assertTrue("dwuglowy_uda" in content.musclesFor("kolano_zgina").map { it.id })
+        assertEquals("kolanowy" to "w_rzepki", content.jointPart("w_rzepki.l")!!.let { (page, part) -> page.id to part.id })
     }
 
     /** „Nie leży na kości” nie może się kłócić ze stronami kości. Jedyny wyjątek to chrząstki nosa, które też mają swoją stronę. */

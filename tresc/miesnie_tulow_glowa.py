@@ -76,10 +76,10 @@ def dodaj(m):
       rys="Kształt tego mięśnia jest w modelu uproszczony.")
     m("zwieracz_cewki", "Mięsień zwieracz zewnętrzny cewki moczowej", "m. sphincter urethrae externus", "dno_miednicy", ["miejsce połączenia gałęzi kości łonowej i kulszowej (część włókien)"], ["pierścień włókien wokół cewki moczowej"],
       "sromowy", "nerw sromowy (nerwy krocza)", "S2–S4", "cewka_zamyka",
-      "Zależy od woli, w przeciwieństwie do zwieracza wewnętrznego. Ćwiczy się go razem z całym dnem miednicy, na przykład przy nietrzymaniu moczu.", "lonowa_dol", "cewka",
+      "Zależy od woli, w przeciwieństwie do zwieracza wewnętrznego. Ćwiczy się go razem z całym dnem miednicy, na przykład przy nietrzymaniu moczu. U kobiet pomagają mu dwa dodatkowe mięśnie: ściskacz cewki oraz zwieracz cewki i pochwy. W modelu żeńskim są pokazane razem z nim.", "lonowa_dol", "cewka",
       rys="Kształt tego mięśnia jest w modelu uproszczony.")
     m("krocza", "Mięśnie krocza", "mm. perinei", "dno_miednicy", ["kulszowo-jamisty: gałąź kości kulszowej", "opuszkowo-gąbczasty: środek ścięgnisty krocza", "poprzeczne krocza: gałąź i guz kości kulszowej"], ["kulszowo-jamisty i opuszkowo-gąbczasty: ciała jamiste i gąbczaste", "poprzeczne krocza: środek ścięgnisty krocza"],
-      "sromowy", "nerw sromowy (nerwy krocza)", "S2–S4", "dno_podpiera", "Leżą poniżej dźwigacza odbytu. Środek ścięgnisty krocza łączy je z dnem miednicy i bywa uszkodzony przy porodzie.", "guz_kulsz krocze", "krocze", rys="Kształt tych mięśni jest w modelu uproszczony.")
+      "sromowy", "nerw sromowy (nerwy krocza)", "S2–S4", "dno_podpiera", "Leżą poniżej dźwigacza odbytu. Środek ścięgnisty krocza łączy je z dnem miednicy i bywa uszkodzony przy porodzie. U kobiet mięsień opuszkowo-gąbczasty obejmuje z obu stron przedsionek pochwy, a u mężczyzn opuszkę prącia.", "guz_kulsz krocze", "krocze", rys="Kształt tych mięśni jest w modelu uproszczony.")
     # ---------------- SZYJA: przednie i boczne
     m("szeroki_szyi", "Mięsień szeroki szyi", "platysma", "szyja_przod", ["powięź i skóra nad obojczykiem i mięśniem piersiowym większym"], ["brzeg dolny żuchwy", "skóra dolnej części twarzy i kącik ust"],
       "cz7", "nerw twarzowy (gałąź szyjna)", "VII", "szyja_skora kacik_obniza", "Leży tuż pod skórą. Należy do mięśni mimicznych, dlatego unerwia go nerw twarzowy.", "powiez_szyi", "zuch_brzeg skora")

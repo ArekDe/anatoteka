@@ -5,11 +5,11 @@ Miesnie: brakujace brzusce sa kopia jedynego, ktory jest w modelu, przeniesiona 
 Nerwy: przebieg poprowadzony recznie wedlug sasiednich struktur modelu (polozenia w mm).
 """
 import hashlib, os
-import bpy
+import bmesh, bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from konfiguracja import KOSCI, MIESNIE, TLO
+from konfiguracja import _KREG, _NR, KOSCI, MIESNIE, TLO
 from miesnie_ciala import ZEWN
 
 BOK = 0.0016    # najdluzszy bok trojkata w dorobionych polach (m)
@@ -191,19 +191,38 @@ def pas(nazwa, punkty, bok, pierscienie=26, boki=14):
     nowy(nazwa, v, np.array(t))
     for w_ in bpy.data.objects[nazwa].data.polygons: w_.use_smooth = True
 
-def pasy():
+def krocze_zenskie():
+    """Miesnie krocza kobiety, w polozeniach modelu meskiego (potem zmienia je zenski.py). Opuszkowo-gabczasty obejmuje z obu stron przedsionek pochwy."""
+    pas("fizjo kulszowo-jamisty.r", [(-35, 20.5, 801.5, 4, 2.5), (-27, 4.5, 803.5, 7, 3.6), (-18.3, -10.5, 808.5, 6.5, 3.6), (-9.8, -24, 816.5, 4, 2.8), (-4, -31, 822, 2.2, 1.8)], (1, .3, -.6))
+    pas("fizjo opuszkowo-gabczasty.r", [(-2, 39, 807, 3, 3), (-8, 31, 804, 7, 4), (-12.5, 18, 802, 9, 4.5), (-12.5, 4, 803, 9, 4.5), (-8, -10, 807, 6.5, 4), (-3.6, -20, 813.5, 3.6, 2.8), (-2, -26, 819, 2.2, 1.8)], (.5, 0, .85))
+    pas("fizjo poprzeczny powierzchowny krocza.r", [(-34, 26, 805, 4.5, 2.6), (-24, 31, 806, 6, 3.4), (-12, 37, 807, 6, 3.4), (-1.5, 41, 808, 4.5, 2.6)], (0, 1, .1))
+    pas("fizjo poprzeczny gleboki krocza.r", [(-24, 14, 815, 12, 2), (-17, 23, 815, 13, 2.8), (-12, 31, 813.5, 9, 2.6), (-3, 36, 811.5, 6, 2.2)], (0, 1, 0))
+    # Zwieracz cewki, sciskacz cewki (od galezi kosci lonowych przed cewke) i zwieracz cewki i pochwy, ktory obejmuje obie.
+    zwieracz_cewki(srodek=(0, 1.5, 819), h=8, ramiona=False); czesci = ["fizjo zwieracz cewki"]
+    for q, s in ((1, 1), (2, -1)):
+        pas(f"fizjo cewka {q}", [(s * -.4, -5.4, 815, 5, 2), (s * -6, -4.6, 814.5, 6, 2.2), (s * -12, -2, 813.8, 6, 2), (s * -19.5, 1.5, 813.5, 7, 1.2)], (0, .5, 1), 18, 12)
+        pas(f"fizjo cewka {q + 2}", [(s * -11.5 * np.sin(k), 14 - 19 * np.cos(k), 812 - 1.5 * k / np.pi, 6, 2.2) for k in np.linspace(.03, np.pi - .03, 11)], (0, 0, 1), 34, 12); czesci += [f"fizjo cewka {q}", f"fizjo cewka {q + 2}"]
+    bpy.data.objects[czesci[0]].name = "fizjo cewka 0"; czesci[0] = "fizjo cewka 0"; scalone("fizjo zwieracz cewki", czesci)
+
+def pasy(kobieta=False):
     """Male miesnie krocza, podniebienia i jezyka. Ksztalt uproszczony: przebieg wedlug przyczepow."""
+    if kobieta: krocze_zenskie()
+    else: krocze_meskie()
+    podniebienie(); zwieracz()
+
+def krocze_meskie():
     pas("fizjo kulszowo-jamisty.r", [(-37, 21, 803, 5, 3), (-29, 5, 806, 10, 5), (-20, -10, 811, 9, 5), (-12, -24, 819, 6, 4), (-6, -34, 826, 3, 2)], (1, .3, -.6))
     pas("fizjo opuszkowo-gabczasty.r", [(-1.5, 41, 807, 3, 3), (-5, 30, 803, 8, 5), (-6.5, 12, 800, 11, 5), (-6, -6, 803, 10, 5), (-5, -20, 811, 6, 4), (-4, -28, 818, 3, 2)], (.5, 0, .85))
     pas("fizjo poprzeczny powierzchowny krocza.r", [(-34, 26, 805, 5, 3), (-24, 31, 806, 7, 4), (-12, 37, 807, 7, 4), (-1.5, 41, 808, 5, 3)], (0, 1, .1))
     pas("fizjo poprzeczny gleboki krocza.r", [(-24, 12, 815, 16, 2), (-15, 19, 815, 20, 3.5), (-7, 25.5, 814, 14, 3.5), (-1, 29, 812.5, 8, 2.5)], (0, 1, 0))
+
+def podniebienie():
     pas("fizjo dzwigacz podniebienia.r", [(-24, 1, 1570, 4, 3), (-19, -8, 1563, 6, 5), (-11, -18, 1555, 6, 5), (-1, -23, 1549, 9, 3)], (0, 1, .3))
     pas("fizjo napinacz podniebienia.r", [(-27, -9, 1574, 10, 1.5), (-23, -19, 1564, 7, 2), (-17, -27, 1552, 3, 2), (-13, -28, 1549, 3, 2), (-7, -29, 1549, 8, 1.2), (-1, -29, 1549.5, 12, 1)], (0, 1, .2))
     pas("fizjo jezyczka.r", [(-1.2, -30, 1550, 2, 2), (-1.5, -21, 1547, 3, 2.5), (-1.3, -15, 1540, 3, 2.5), (-.8, -13, 1534, 1.5, 1.5)], (1, 0, 0))
     pas("fizjo podniebienno-jezykowy.r", [(-3, -26, 1548, 5, 2), (-12, -27, 1543, 4, 3), (-17, -31, 1533, 4, 3), (-16, -40, 1525, 6, 2)], (0, 1, .3))
     pas("fizjo trabkowo-gardlowy.r", [(-14.5, -17, 1564, 3, 2), (-15, -15, 1550, 4, 2), (-14.5, -13, 1535, 4, 2.5), (-14, -10, 1520, 4, 2.5), (-14, -7, 1508, 6, 1.5)], (.3, 1, 0))
     pas("fizjo rylcowo-jezykowy.r", [(-39, -2, 1550, 2, 2), (-33, -13, 1540, 5, 4), (-24, -28, 1529, 6, 4), (-17, -42, 1523, 8, 3), (-13, -58, 1520, 7, 2), (-9, -70, 1521, 3, 1.5)], (0, .3, 1))
-    zwieracz()
 
 def zwieracz(n=64, m=96):
     """Zwieracz zewnetrzny odbytu: zamkniety pierscien z trzech warstw, wyciagniety ku kosci guzicznej i srodkowi krocza."""
@@ -344,10 +363,10 @@ def malzowina():
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free()
     for w in me.polygons: w.use_smooth = True
 
-def zwieracz_cewki(n=64, m=72):
+def zwieracz_cewki(n=64, m=72, srodek=(0, 12.6, 817.), h=9, ramiona=True):
     """Zwieracz zewnetrzny cewki moczowej: pierscien grubszy z przodu, z wloknami od galezi kosci lonowych."""
-    srodek, os = np.array([0, 12.6, 817.]), np.array([0, .31, .951]); przod, bok = np.array([0, -.951, .31]), np.array([1., 0, 0])
-    t = np.linspace(0, 2 * np.pi, 4000); h, x = 9 * np.sign(np.sin(t)) * abs(np.sin(t)) ** .5, np.sign(np.cos(t)) * abs(np.cos(t)) ** .6
+    wys = h; srodek, os = np.array(srodek), np.array([0, .31, .951]); przod, bok = np.array([0, -.951, .31]), np.array([1., 0, 0])
+    t = np.linspace(0, 2 * np.pi, 4000); h, x = wys * np.sign(np.sin(t)) * abs(np.sin(t)) ** .5, np.sign(np.cos(t)) * abs(np.cos(t)) ** .6
     d = np.r_[0, np.cumsum(np.hypot(np.diff(h), 1.6 * np.diff(x)))]; s = np.linspace(0, d[-1], m, endpoint=False); h, x = np.interp(s, d, h), np.interp(s, d, x)
     kat = np.arange(n) * 2 * np.pi / n; gr = (1.15 + 1.25 * (1 + np.cos(kat)) / 2 + .55 * np.sin(kat) ** 2)[:, None]   # polowa grubosci sciany
     r = 3.5 + gr + x * gr + np.clip(x, 0, 1) * .15 * np.cos(2 * np.pi * h / 1.8)
@@ -355,6 +374,8 @@ def zwieracz_cewki(n=64, m=72):
     i, j = (q.ravel() for q in np.meshgrid(np.arange(n), np.arange(m), indexing="ij")); a, b, c, e = i * m + j, i * m + (j + 1) % m, (i + 1) % n * m + (j + 1) % m, (i + 1) % n * m + j
     v = v.reshape(-1, 3); t = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
     if (np.cross(v[t[:, 1]], v[t[:, 2]]) * v[t[:, 0]]).sum() < 0: t = t[:, ::-1]
+    if not ramiona:
+        nowy("fizjo zwieracz cewki", v / 1000, t); return
     nowy("fizjo cewka 0", v / 1000, t)
     for q, s in ((1, 1), (2, -1)): pas(f"fizjo cewka {q}", [(s * -5, 7.5, 811, 6, 2.4), (s * -10, 5, 811.5, 6, 2), (s * -15, 3, 812.5, 6.5, 1.8), (s * -19.5, 1.5, 813.5, 8, 1.2)], (0, 1, .1), 16, 12)
     scalone("fizjo zwieracz cewki", [f"fizjo cewka {q}" for q in range(3)])
@@ -418,16 +439,206 @@ def nerwy():
          (-18, 38, 928), (-17, 60, 916), (-13, 70, 904), (-7, 71, 890), (-2, 73, 880)]
     krzywa("fizjo pien ledzwiowy.r", p, *[[(x - 1.5, y, zz + 4), (x, y - .5, zz), (x - .5, y, zz - 4)] for x, y, zz in p[2:15:2]], grubosc=1.2)
 
+def zaszyj(nazwa, zrodlo, srodek, pierscienie=8):
+    """Kopia narzadu z zaszytym otworem, ktory lezy najblizej punktu `srodek` (mm). Latka przedluza krzywizne otoczenia (plytka cienkosprezysta)."""
+    z = bpy.data.objects[zrodlo]; o = z.copy(); o.data = z.data.copy(); o.name = nazwa; bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update()
+    M = np.array(o.matrix_world); bm = bmesh.new(); bm.from_mesh(o.data); zb = {e for e in bm.edges if e.is_boundary}; petle = []
+    while zb:
+        k = list(zb.pop().verts)
+        while n := [e for e in k[-1].link_edges if e in zb]: zb.discard(n[0]); k.append(n[0].other_vert(k[-1]))
+        petle.append(k[:-1])
+    xyz = lambda k: np.array([v.co[:] for v in k]); k = min(petle, key=lambda k: np.linalg.norm(M[:3, :3] @ xyz(k).mean(0) + M[:3, 3] - np.array(srodek) / 1000)); m = len(k)
+    ot = set(k); [ot.update([e.other_vert(v) for v in list(ot) for e in v.link_edges]) for _ in range(3)]; Q = xyz(k); c = Q.mean(0); osie = np.linalg.svd(Q - c)[2]; skala = np.ptp(Q, 0).max()
+    q = (xyz(ot) - c) @ osie.T / skala; fi = lambda a, b: (lambda d: d * np.log(d + 1e-12) / 2)(((a[:, None] - b[None]) ** 2).sum(2)); wiel = lambda a: np.hstack([np.ones((len(a), 1)), a]); n = len(q)
+    A = np.zeros((n + 3, n + 3)); A[:n, :n] = fi(q[:, :2], q[:, :2]) + 1e-4 * np.eye(n); A[:n, n:] = wiel(q[:, :2]); A[n:, :n] = A[:n, n:].T; w = np.linalg.solve(A, np.r_[q[:, 2], 0, 0, 0]); uv = ((Q - c) @ osie.T / skala)[:, :2]
+    nowe = lambda a: [bm.verts.new((c + r * skala @ osie).tolist()) for r in np.hstack([a, (fi(a, q[:, :2]) @ w[:n] + wiel(a) @ w[n:])[:, None]])]
+    P = [k] + [nowe(uv * (1 - i / pierscienie)) for i in range(1, pierscienie)]; s = nowe(np.zeros((1, 2)))[0]
+    for a, b in zip(P, P[1:]):
+        for j in range(m): bm.faces.new((a[j], a[(j + 1) % m], b[(j + 1) % m], b[j]))
+    for j in range(m): bm.faces.new((P[-1][j], P[-1][(j + 1) % m], s))
+    for f in bm.faces: f.smooth = True
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return nazwa
+
+def narzady():
+    """Poprawki narzadow wspolnych dla obu plci."""
+    zaszyj("fizjo zoladek", "Stomach", (61, -81, 1153)); zatoka("fizjo zatoka szczekowa.r", (-27.5, -57, 1560), (13, 17, 17), ["Maxilla.r"])
+    # W modelu zrodlowym migdalki sa za male i leza wewnatrz miesnia skrzydlowego. Miejsce migdalka jest miedzy lukiem podniebienno-jezykowym a sciana gardla.
+    pas("fizjo migdalek.r", [(-17.4, -21.6, 1541.2, 4, 3), (-17.5, -21.9, 1539.6, 9.5, 6.5), (-17.5, -22.3, 1535.8, 14, 9.4), (-17.3, -22.8, 1531, 15.2, 10), (-16.9, -23.4, 1526.4, 13.4, 9), (-16.5, -24, 1522.4, 9, 6.4), (-16.3, -24.3, 1520.6, 4, 3)], (0, 1, 0), 60, 56)
+    v, t = geometria("fizjo migdalek.r"); n = normalne(v, t); f = v * 1000; bpy.data.objects.remove(bpy.data.objects["fizjo migdalek.r"]); los = np.random.default_rng(4)
+    d = .5 * np.sin(f[:, 0] * .9 + 1) * np.sin(f[:, 1] * .75) * np.sin(f[:, 2] * .7 + 2) + .18 * np.sin(f[:, 1] * 2.1) * np.sin(f[:, 2] * 1.9)   # guzkowata powierzchnia z ujsciami krypt
+    for q in los.choice(np.flatnonzero(n[:, 0] > .3), 14, replace=False): d -= 1.1 * np.exp(-((f - f[q]) ** 2).sum(1) / .55)
+    nowy("fizjo migdalek.r", v + n * d[:, None] / 1000, t)
+    for q in bpy.data.objects["fizjo migdalek.r"].data.polygons: q.use_smooth = True
+    # Zrenica jest otworem, przez ktory widac by bylo jasna soczewke. Wypelnia go ciemny krazek, schowany brzegiem w teczowce.
+    f = geometria("Iris.r")[0] * 1000; s = f.mean(0); a, b, os_ = np.linalg.svd(f - s, full_matrices=False)[2]; os_ = os_ * -np.sign(os_[1]); k = np.linspace(0, 2 * np.pi, 48, endpoint=False)[:, None]; m = len(k)
+    p = s + 1.75 * (np.cos(k) * a + np.sin(k) * b); j = np.arange(m); i = (j + 1) % m; srodek = np.full(m, m); t = np.stack([j, i, srodek], 1); z_przodu = np.cross(p[1] - p[0], s - p[0]) @ os_ > 0
+    nowy("fizjo zrenica.r", np.concatenate([p + .3 * os_, [s + .3 * os_], p + .2 * os_, [s + .2 * os_]]) / 1000, np.concatenate([t if z_przodu else t[:, ::-1], (t[:, ::-1] if z_przodu else t) + m + 1]))
+
+def zatoka(nazwa, srodek, osie, kosci, scianka=2.2):
+    """Jama w litej kosci: elipsoida (mm) przycieta tak, zeby zostala scianka kosci."""
+    v, t = zlacz(kosci); drzewo = BVHTree.FromPolygons(v.tolist(), t.tolist()); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1); s = Vector(srodek) / 1000
+    for x in bm.verts:
+        d = x.co.normalized(); h = drzewo.ray_cast(s, d)[3]; r = 1 / np.linalg.norm(np.array(d) / osie); x.co = d * float(min(r, h * 1000 - scianka if h else r))
+    for _ in range(18): bmesh.ops.smooth_vert(bm, verts=bm.verts[:], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.verts.index_update(); nowy(nazwa, (np.array([x.co for x in bm.verts]) + srodek) / 1000, np.array([[x.index for x in f.verts] for f in bm.faces])); bm.free()
+    for w in bpy.data.objects[nazwa].data.polygons: w.use_smooth = True
+
+def plachta(nazwa, p, grubosc=.9):
+    """Cienka blona z siatki punktow p[i, j] (mm), zamknieta po obu stronach."""
+    p = np.asarray(p, float); a, b, _ = p.shape; n = np.cross(np.gradient(p, axis=0), np.gradient(p, axis=1)); n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
+    g = grubosc / 2 * np.minimum(1, .35 + np.minimum.outer(np.minimum(np.arange(a), np.arange(a)[::-1]), np.full(b, 9)).clip(0, 1) * np.minimum(np.arange(b), np.arange(b)[::-1]).clip(0, 1))[..., None]
+    v = np.concatenate([(p + n * g).reshape(-1, 3), (p - n * g).reshape(-1, 3)]) / 1000; t = []; m = a * b
+    for i in range(a - 1):
+        for j in range(b - 1): q = i * b + j; t += [(q, q + b, q + b + 1), (q, q + b + 1, q + 1), (m + q, m + q + b + 1, m + q + b), (m + q, m + q + 1, m + q + b + 1)]
+    brzeg = [j for j in range(b)] + [i * b + b - 1 for i in range(1, a)] + [(a - 1) * b + j for j in range(b - 2, -1, -1)] + [i * b for i in range(a - 2, 0, -1)]
+    for q, r in zip(brzeg, brzeg[1:] + brzeg[:1]): t += [(q, r, m + r), (q, m + r, m + q)]
+    nowy(nazwa, v, np.array(t))
+    for w in bpy.data.objects[nazwa].data.polygons: w.use_smooth = True
+
+def miedzy(dol, gora, ile=9, wypukla=0.0):
+    """Siatka punktow miedzy dwiema krzywymi [(x, y, z)] w mm, podanymi dla x >= 0 i odbijanymi; wypukla = wygiecie do tylu w polowie wysokosci."""
+    def krzywa(k): k = np.array(k, float); k = np.concatenate([k[:0:-1] * [-1, 1, 1], k]); s = np.linspace(0, len(k) - 1, 25); return np.stack([np.interp(s, np.arange(len(k)), k[:, i]) for i in range(3)], 1)
+    a, b = krzywa(dol), krzywa(gora); u = np.linspace(0, 1, ile)[:, None, None]; return a * (1 - u) + b * u + np.array([0, 1, 0]) * wypukla * np.sin(u * np.pi)
+
+def styk_kosci(a, b, mm, gdzie=lambda x, y, z: x < 1e9):
+    """Punkty (mm) na obu kosciach, ktore leza blizej niz mm od drugiej kosci."""
+    w = []; (va, ta), (vb, tb) = zlacz(a), zlacz(b)
+    for (v, t), (q, s) in (((va, ta), (vb, tb)), ((vb, tb), (va, ta))):
+        drzewo = BVHTree.FromPolygons(q.tolist(), s.tolist()); m = np.concatenate([v, v[t].mean(1), (v[t[:, 0]] + v[t[:, 1]]) / 2, (v[t[:, 1]] + v[t[:, 2]]) / 2]); m = m[gdzie(*(m * 1000).T)]
+        w.append(m[[drzewo.find_nearest(Vector(x), mm / 1000)[0] is not None for x in m]])
+    return np.concatenate(w) * 1000
+
+def torebka(nazwa, stawy_, nad=1.2, bok=2.0):
+    """Torebki stawowe: gladka otoczka punktow styku kosci (mm) kazdego stawu, odsunieta na zewnatrz o nad mm."""
+    V, T, n = [], [], 0
+    for p in stawy_:
+        bm = bmesh.new(); [bm.verts.new(x) for x in p]; r = bmesh.ops.convex_hull(bm, input=bm.verts[:]); zb = {x for k in ("geom_interior", "geom_unused") for x in r[k] if isinstance(x, bmesh.types.BMVert)}
+        bmesh.ops.delete(bm, geom=list(zb), context="VERTS")
+        for _ in range(5):
+            dl = [e for e in bm.edges if e.calc_length() > bok]
+            if not dl: break
+            bmesh.ops.subdivide_edges(bm, edges=dl, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        for _ in range(8): bmesh.ops.smooth_vert(bm, verts=bm.verts[:], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.normal_update(); bm.verts.index_update()
+        V.append(np.array([x.co + x.normal * nad for x in bm.verts])); T.append(np.array([[x.index for x in f.verts] for f in bm.faces]) + n); n += len(V[-1]); bm.free()
+    nowy(nazwa, np.concatenate(V) / 1000, np.concatenate(T))
+    for w in bpy.data.objects[nazwa].data.polygons: w.use_smooth = True
+
+def stawy():
+    """Wiezadla, torebki i kaletka, ktorych model nie ma. Miejsca zmierzone na kosciach modelu, wymiary wedlug podrecznikow (mm)."""
+    # Polaczenia glowy z kregoslupem. Zab obrotnika: czubek (0; 9; 1551), tylna sciana y = 15.
+    pas("fizjo skrzydlowate.r", [(-2.4, 10, 1548.4, 5, 3.2), (-5.2, 10, 1550.6, 5.6, 3.3), (-7.8, 9.8, 1553.2, 6.2, 3.4), (-10.2, 9.6, 1555.8, 6.8, 3.6)], (0, 1, .3), 16, 12)
+    pas("fizjo poprzeczne atlasu", [(x * q, y, 1545.2, w, 2.4) for q, lista in ((-1, ((11, 7), (9, 11), (6, 15))), (1, ((0, 17), (6, 15), (9, 11), (11, 7)))) for x, y in lista for w in [{0: 9.5, 6: 8, 9: 5.5, 11: 4.5}[x]]], (0, 0, 1), 40, 12)
+    pas("fizjo pasma podluzne", [(0, 15.4, 1531.5, 5, 1), (0, 16.8, 1538, 3.6, 1.2), (0, 18.5, 1545, 4, 1.2), (0, 16.6, 1553, 3.2, 1.2), (0, 13.4, 1559.4, 3.6, 1.2), (0, 10.8, 1564.8, 4.6, 1.1), (0, 8.6, 1568.4, 5, .8)], (1, 0, 0), 34, 12)
+    pas("fizjo szczytu zeba", [(0, 9.6, 1550.4, 2.6, 2.2), (0, 9.6, 1555.6, 2.2, 1.6), (0, 9, 1561.2, 3.2, 2)], (1, 0, 0), 14, 10)
+    pas("fizjo blona pokrywajaca", [(0, 16, 1527, 13, 1), (0, 17.6, 1537, 14, 1), (0, 20.2, 1545, 16, 1), (0, 18.8, 1552.5, 19, 1), (0, 15.2, 1559.5, 22, 1), (0, 12, 1565.6, 25, 1), (0, 7.6, 1572.4, 24, 1), (0, 5, 1577, 19, .8)], (1, 0, 0), 36, 20)
+    plachta("fizjo blona przednia", miedzy([(0, -1.6, 1547.2), (4.5, -.9, 1547.6), (8, .7, 1548.4), (12, 2.7, 1550)], [(0, -1.8, 1566), (5, -1.6, 1566.2), (9, -1, 1567.4), (11.5, 0, 1568.2)], wypukla=-.8))
+    plachta("fizjo blona tylna", miedzy([(0, 41, 1543.4), (6, 40, 1543.3), (11, 36.8, 1543), (15, 31.5, 1543.6), (17.5, 27, 1546)], [(0, 48, 1555.6), (5, 46.4, 1555), (10, 42.6, 1553.4), (13.5, 37.5, 1553.6), (15.5, 32, 1554.6)], wypukla=1))
+    glowa = ["Occipital bone"], ["Atlas (C1)"], ["Axis (C2)"]
+    torebka("fizjo torebki szczytowe.r", [styk_kosci(glowa[0], glowa[1], 3.2, lambda x, y, z: (x < -6) & (y < 24)), styk_kosci(glowa[1], glowa[2], 3.2, lambda x, y, z: (x < -6) & (y < 26))])
+    # Torebki stawow miedzykregowych: styk wyrostkow stawowych, czyli za tylna sciana trzonow.
+    pl = geometria("Posterior longitudinal ligament")[0] * 1000; os_ = pl[np.argsort(pl[:, 2])]; kregi = _NR[1:]; w = []
+    for a, b in zip(kregi, kregi[1:]):
+        for mm in (2.6, 3.4, 4.4):
+            p = styk_kosci([_KREG.get(a, f"Vertebra {a}")], [_KREG.get(b, f"Vertebra {b}")], mm, lambda x, y, z: (x < -4) & (y > np.interp(z, os_[:, 2], os_[:, 1]) + 1))
+            for _ in range(3): p = p[np.linalg.norm(p - np.median(p, 0), axis=1) < 10]   # bez styku blaszek i lukow
+            if len(p) > 150: break
+        w.append(p)
+    torebka("fizjo torebki miedzykregowe.r", w)
+    # Wiezadla mostkowo-zebrowe promieniste: wachlarz od chrzastki zebra na przednia powierzchnie mostka.
+    mostek = ["Manubrium of sternum", "Body of sternum", "Xiphoid process"]; chrz = [f"Costal cartilage of {o} rib.r" for o in "first second third fourth fifth sixth seventh".split()]
+    v, t = zlacz(mostek + chrz); drzewo = BVHTree.FromPolygons(v.tolist(), t.tolist()); czesci = []
+    for c in chrz:
+        p = styk_kosci([c], mostek, 3).mean(0); ch = geometria(c)[0] * 1000; d = np.linalg.norm(ch - p, axis=1); q = ch[(d > 9) & (d < 18)].mean(0); k = (p - q)[[0, 2]]; k /= np.linalg.norm(k); n = np.array([-k[1], k[0]]); G = np.full((13, 13, 3), np.nan); xz = lambda i, r: p[[0, 2]] + k * (-9 + 23 * i / 12 * (1 - .42 * r ** 4) - 1.5 * r * r) + n * r * (4.5 + 7 * (i / 12) ** .8)
+        for i in range(13):
+            for j, r in enumerate(np.linspace(-1, 1, 13)):
+                x, z = xz(i, r); tr = drzewo.ray_cast(Vector((min(x, -.5) / 1000, -.4, z / 1000)), Vector((0, 1, 0)))[0]
+                if tr: G[i, j] = np.array(tr) * 1000 - [0, .7, 0]
+        for os2 in (0, 1):   # punkty poza koscia: wysokosc najblizszego sasiada
+            for i in range(13):
+                for j in range(13):
+                    if np.isnan(G[i, j, 0]):
+                        m = [G[i + di, j + dj] for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)) if 0 <= i + di < 13 and 0 <= j + dj < 13 and not np.isnan(G[i + di, j + dj, 0])]
+                        if m: x, z = xz(i, np.linspace(-1, 1, 13)[j]); G[i, j] = (x, np.mean(m, 0)[1], z)
+        y = G[..., 1].copy()
+        for _ in range(2): y[1:-1, 1:-1] = np.minimum(y[1:-1, 1:-1], (y[:-2, 1:-1] + y[2:, 1:-1] + y[1:-1, :-2] + y[1:-1, 2:]) / 4)
+        G[..., 1] = y; plachta(c + " promieniste", G); czesci.append(c + " promieniste")
+    scalone("fizjo mostkowo zebrowe.r", czesci)
+    # Wiezadlo rzepki jest w modelu dolna czescia miesnia prostego uda.
+    v, t = geometria("Rectus femoris muscle.r"); nowy("fizjo wiezadlo rzepki.r", v, t[(v[t][:, :, 2].max(1) < .436) & (v[t][:, :, 1].min(1) < .02)])
+    me = bpy.data.objects["fizjo wiezadlo rzepki.r"].data
+    for w in me.polygons: w.use_smooth = True
+    me.vertices.foreach_set("co", (np.array([x.co for x in me.vertices]) + np.array([x.normal for x in me.vertices]) * 4e-4).astype(np.float32).ravel()); me.update()
+    torebka("fizjo torebka skokowa.r", [styk_kosci(["Tibia.r", "Fibula.r"], ["Talus.r"], 3.6)], 1.6)
+    torebka("fizjo torebka kciuka.r", [styk_kosci(["Trapezium bone.r"], ["First metacarpal bone.r"], 3)], 1.4)
+    # Troczek zginaczy: od kosci grochowatej i haczyka kosci haczykowatej do guzkow kosci lodeczkowatej i czworobocznej wiekszej, przed pochewka zginaczy. Pas z modelu lezy blizej przedramienia.
+    lok, prom = np.array([(-252, -34.2, 833), (-249, -35.8, 840), (-245.6, -37.4, 846), (-246, -37, 852), (-247.5, -36, 857)]), np.array([(-280, -34.8, 834), (-279.6, -35, 842), (-279, -34.4, 848), (-278.6, -28, 854), (-278.6, -26.6, 858)])
+    u = np.linspace(0, 1, 21)[None, :, None]; p = lok[:, None] * (1 - u) + prom[:, None] * u; s = np.linspace(0, 4, 13); przod = np.array([-45.4, -44.4, -43.2, -41.6, -40])
+    p[..., 1] += (przod[:, None] - p[:, 10:11, 1]) * np.sin(u[..., 0] * np.pi) ** .7; plachta("fizjo troczek zginaczy.r", np.stack([[np.interp(s, range(5), p[:, j, k]) for j in range(21)] for k in range(3)], 2).transpose(1, 0, 2), 1.4)
+    pas("fizjo kaletka lokcia.r", [(-213.5, 60, 1103, 5, 1.2), (-213.5, 62, 1098, 13, 3), (-214.5, 62.2, 1092, 16, 3.4), (-215.5, 60.8, 1085, 15, 3.2), (-217, 58.8, 1079, 9, 2.2), (-217.5, 58.2, 1076, 3, 1)], (1, 0, 0), 24, 18)
+
+def narzady_zenskie():
+    """Narzady, ktorych nie ma w modelu meskim, w jego polozeniach (potem zmienia je zenski.py). Ksztalt i wymiary wedlug podrecznikow: macica nierodki ok. 7,5 cm, w przodozgieciu."""
+    pas("fizjo macica", [(0, y, z, w, g) for y, z, w, g in ((31.5, 862.5, 15, 13), (29.5, 865.5, 24, 21), (26, 871, 26, 24), (20, 879.5, 25, 23), (13, 887, 22, 20), (4, 892, 30, 26), (-7, 895.5, 41, 33), (-17, 897.2, 50, 36), (-25, 898, 48, 33), (-30, 898.4, 36, 25), (-33, 898.6, 15, 10))], (1, 0, 0), 56, 40)
+    krzywa_jajowodu = [(-20, -19, 900, 5, 5), (-29, -17, 903, 3.6, 3.6), (-39, -9, 905, 4.2, 4.2), (-49, 2, 905, 6.4, 6.4), (-57, 13, 901, 8, 8), (-58.5, 21, 894, 9.5, 9.5), (-56.5, 25.5, 888, 15, 15), (-55.8, 26.8, 886.3, 13, 13)]
+    pas("fizjo jajowod 0", krzywa_jajowodu, (0, 0, 1), 44, 20); czesci = ["fizjo jajowod 0"]; sr, os = np.array([-55.8, 26.8, 886.3]), np.array([.32, .56, -.76]); os /= np.linalg.norm(os); a = np.cross(os, [0, 0, 1.]); a /= np.linalg.norm(a); b = np.cross(os, a)
+    for i, k in enumerate(np.linspace(0, 2 * np.pi, 19)[:-1]):   # strzepki
+        r = a * np.cos(k) + b * np.sin(k); st = np.cross(os, r); dl = 7 + 6 * ((i * 7) % 5) / 4; f = 1.4 * (-1) ** i; p = [sr + r * 5 - os * 2, sr + r * 7.6 + os * dl * .3, sr + r * 9.6 + os * dl * .62 + st * f, sr + r * 10.4 + os * dl * .85 + st * f * .4, sr + r * 10.6 + os * dl - st * f * .6]
+        pas(f"fizjo jajowod {i + 1}", [(*p[0], 3.2, 1.8), (*p[1], 2.7, 1.5), (*p[2], 2.2, 1.2), (*p[3], 1.7, 1), (*p[4], .8, .6)], st, 12, 8); czesci.append(f"fizjo jajowod {i + 1}")
+    scalone("fizjo jajowod.r", czesci)
+    pas("fizjo jajnik.r", [(-49, 8.5, 897, 5, 4), (-49.7, 10.5, 896, 12, 9), (-50.7, 15, 893.5, 17, 12.5), (-51.7, 20.5, 890, 18, 13), (-52, 25.5, 886.5, 15, 11), (-51.8, 28.5, 884.4, 6, 5)], (0, .5, .87), 30, 26)
+    v, t = geometria("fizjo jajnik.r"); n = normalne(v, t); f = v * 1000; bpy.data.objects.remove(bpy.data.objects["fizjo jajnik.r"])   # nierowna powierzchnia z pecherzykami
+    nowy("fizjo jajnik.r", v + n * (.45 * np.sin(f[:, :1] * 1.1 + 1) * np.sin(f[:, 1:2] * .95) * np.sin(f[:, 2:] * 1.05) + .2 * np.sin(f[:, :1] * 2.3) * np.sin(f[:, 2:] * 2.1)) / 1000, t)
+    for q in bpy.data.objects["fizjo jajnik.r"].data.polygons: q.use_smooth = True
+    pas("fizjo pochwa", [(0, 12.5, 803, 13, 8), (0, 13.8, 806, 17, 9), (0, 16.5, 813, 21, 9), (0, 19.6, 823, 25, 9), (0, 23, 835, 28, 9.5), (0, 26.2, 848, 30, 11), (0, 28.8, 858, 33, 17), (0, 30, 865, 34, 24), (0, 30.4, 869.5, 30, 24), (0, 30.4, 871.5, 24, 20)], (1, 0, 0), 48, 36)
+    krzywa("fizjo cewka moczowa", [(0, 1, 838), (0, .6, 828), (0, 1.3, 819), (0, -1.5, 810), (0, -4, 802)], grubosc=7)
+    for s, k in ((-1, "r"), (1, "l")):   # naczynia jajnikowe: gorny odcinek jak jadrowe, dalej przez brzeg miednicy do jajnika
+        dol = [(s * 60, 11, 940), (s * 62, 18, 917), (s * 59, 19, 904), (s * 54, 20, 896), (s * 52, 17, 893)]
+        for baza, nazwa, gr in ((("Right testicular artery.r", "Left testicular artery")[s > 0], f"fizjo jajnikowa t {k}", 1.1), (("Right testicular vein", "Left testicular vein")[s > 0], f"fizjo jajnikowa z {k}", 1.8)):
+            o = bpy.data.objects[baza]; p = [tuple(np.array(o.matrix_world @ q.co.to_3d()) * 1000) for q in max(o.data.splines, key=lambda x: len(x.bezier_points) or len(x.points)).bezier_points or max(o.data.splines, key=lambda x: len(x.points)).points]
+            p = sorted([q for q in p if q[2] > 962], key=lambda q: -q[2]); krzywa(nazwa, p + [(x, y + (2.5 if "z" == nazwa[-3] else 0), z) for x, y, z in dol], grubosc=gr)
+    piers()
+
+def piers(nr=44, nk=240, platow=16):
+    """Gruczol piersiowy jako preparat (bez skory i tluszczu): platy zbiegajace sie promieniscie do brodawki, z przewodami mlecznymi. Lezy na miesniu piersiowym wiekszym od II do VI zebra, z ogonem ku pasze; brodawka w IV przestrzeni miedzyzebrowej."""
+    los = np.random.default_rng(3); C, N = np.array([-75, 0, 1281.]), np.array([-.20, -.979, -.03]); N /= np.linalg.norm(N); S = np.cross(N, [0, 0, 1.]); S /= np.linalg.norm(S); U = np.cross(S, N)
+    if S[0] > 0: S = -S   # S = w bok, U = w gore
+    if U[2] < 0: U = -U
+    v, t = zlacz(MIESNIE["piersiowy_wiekszy"]["ob"] + MIESNIE["zebaty_przedni"]["ob"] + [n for i in range(1, 9) for n in KOSCI[f"zebro_{i}"]]); drzewo = BVHTree.FromPolygons(v.tolist(), t.tolist())
+    kat = np.arange(nk) * 2 * np.pi / nk; sn, cs = np.sin(kat), np.cos(kat); ogon = np.exp(-(((kat - .72 + np.pi) % (2 * np.pi) - np.pi) / .36) ** 2); granice = np.sort((np.arange(platow) + los.uniform(-.2, .2, platow)) * 2 * np.pi / platow); granice = np.r_[granice, granice[0] + 2 * np.pi]
+    kk = (kat - granice[0]) % (2 * np.pi) + granice[0]; i = np.clip(np.searchsorted(granice, kk, "right") - 1, 0, platow - 1); w = (kk - granice[i]) / (granice[i + 1] - granice[i]); rowek = 1 - np.sqrt(np.sin(np.pi * np.clip(w, 0, 1)))   # 1 = szczelina miedzy platami
+    R = (1 / np.sqrt((cs / np.where(cs > 0, 50, 55)) ** 2 + (sn / np.where(sn > 0, 74, 50)) ** 2) + 24 * ogon) * (1 - .17 * rowek) * (1 + .05 * np.sin(kat * 5 + 1)); ro = np.linspace(0, 1, nr) ** .9; q = C + (ro[:, None] * R)[..., None] * (cs[None, :, None] * S + sn[None, :, None] * U)
+    def grunt(p): h = drzewo.ray_cast(Vector((p + N * 260) / 1000), Vector((-N).tolist()), .5)[3]; return np.nan if h is None else 260 - h * 1000
+    g = np.full((nr, nk), np.nan); g[::2, ::5] = [[grunt(p) for p in w_] for w_ in q[::2, ::5]]; x, y = ((q - C) @ S / 60, (q - C) @ U / 60); W = np.stack([x ** i * y ** j for i in range(5) for j in range(5 - i)], -1); ok = np.isfinite(g); wa = np.ones(ok.sum())
+    for _ in range(12): z = W[ok] @ (wsp := np.linalg.lstsq(W[ok] * wa[:, None], g[ok] * wa, rcond=None)[0]); d = g[ok] - z; wa = np.where(d > 0, 1, np.where(d < -8, .02, .35))   # gladka sciana klatki piersiowej: szczeliny miedzy zebrami sie nie licza
+    g = W @ wsp; g[0] = g[0].mean(); r = ro[:, None]; gora = np.clip(1 - r, 0, 1) ** 1.05 * (1 + .8 * r); dol = np.sqrt(np.clip(1 - r ** 2.3, 0, 1)); s = (1 + sn[None]) / 2; f = gora * s + dol * (1 - s); f = f * (1 - .5 * rowek[None] * np.clip((r - .2) / .35, 0, 1))
+    ile = 260; k_ = los.uniform(0, 2 * np.pi, ile); zr = C + (np.sqrt(los.uniform(.05, 1, ile)) * np.interp(k_, kat, R))[:, None] * (np.cos(k_)[:, None] * S + np.sin(k_)[:, None] * U); d = np.sort(np.linalg.norm(q[:, :, None] - zr, axis=3), axis=2)
+    guz = np.clip((d[..., 1] - d[..., 0]) / 5.5, 0, 1) ** .6 * 3.4 * np.clip((r * R - 16) / 8, 0, 1) * np.clip((1 - r) / .1, 0, 1); zew = q + (g + 1 + 33 * f + guz)[..., None] * N; spod = q + (g + .4)[..., None] * N
+    def siatka(w): nk = w.shape[1]; a, b = (x.ravel() for x in np.meshgrid(np.arange(len(w) - 1), np.arange(nk), indexing="ij")); c = (b + 1) % nk; return np.concatenate([np.stack([a * nk + b, (a + 1) * nk + b, (a + 1) * nk + c], 1), np.stack([a * nk + b, (a + 1) * nk + c, a * nk + c], 1)])
+    t1 = siatka(zew); v = np.vstack([zew.reshape(-1, 3), spod.reshape(-1, 3)]); m = nr * nk; k = (nr - 1) * nk + np.arange(nk); k2 = (nr - 1) * nk + (np.arange(nk) + 1) % nk
+    nowy("fizjo gruczol piersiowy.r", *scal(v / 1000, np.concatenate([t1, t1[:, ::-1] + m, np.stack([k, k + m, k2 + m], 1), np.stack([k, k2 + m, k2], 1)])))
+    r2 = np.linspace(0, 14, 28); i = r2[:, None] / R[None]; h = np.stack([np.interp(i[:, j], ro, (g + 1 + 33 * f)[:, j]) for j in range(nk)], 1); b = np.clip((5.4 - r2) / 1.6, 0, 1)[:, None]
+    p = C + r2[:, None, None] * (cs[None, :, None] * S + sn[None, :, None] * U) + (h + .9 * np.clip((14 - r2) / 2, 0, 1)[:, None] + 7 * b * b * (3 - 2 * b) - .5)[..., None] * N; p = p[:, ::4]; nowy("fizjo brodawka.r", *scal(p.reshape(-1, 3) / 1000, siatka(p)))
+    for n in ("fizjo gruczol piersiowy.r", "fizjo brodawka.r"):
+        me = bpy.data.objects[n].data; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    czesci = []
+    for i in range(platow):   # przewody mleczne: od miazszu plata pod otoczke, tuz przed nia rozszerzone w zatoke
+        j = int(np.argmin(np.abs((kat - (granice[i] + granice[i + 1]) / 2 + np.pi) % (2 * np.pi) - np.pi))); kon = min(.66, 46 / R[j]); pk = []
+        for u, sz in ((kon, 1.1), (kon * .85, 1.8), (kon * .68, 2.1), (kon * .52, 2.6), (.5 * (kon * .52 + 13 / R[j]), 3.6), (13 / R[j], 2.4)):
+            l = (j + int(3 * np.sin(u * 21 + i * 2))) % nk; pk.append((*(C + u * R[l] * (cs[l] * S + sn[l] * U) + (np.interp(u, ro, (g + 1 + 33 * f + guz)[:, l]) + .35 * sz - .4) * N), sz, sz))
+        pas(f"fizjo przewod mleczny {i}", pk, np.cross(cs[j] * S + sn[j] * U, N), 26, 8); czesci.append(f"fizjo przewod mleczny {i}")
+    scalone("fizjo przewody mleczne.r", czesci)
+
 PAMIEC = os.environ.get("ANATOTEKA_PAMIEC")   # katalog na policzone pola, zeby nie liczyc ich przy kazdym uruchomieniu
 KOD = open(__file__).read(); KOD = KOD[:KOD.index("# Przyczepy miesni konczyny gornej")] + KOD[KOD.index("def _uklad"):KOD.index("def pas(")]   # zmiana obliczen uniewaznia pamiec
 
-def struktury():
+def struktury(kobieta=False):
     """Tworzy wszystkie dorobione miesnie, kosci i nerwy."""
-    brzusce(); pasy(); miedzypoprzeczne(); drobne(); zwieracz_cewki(); malzowina(); koscne(); nerwy()
+    brzusce(); pasy(kobieta); miedzypoprzeczne(); drobne(); kobieta or zwieracz_cewki(); malzowina(); koscne(); nerwy()
 
-def przygotuj(tylko=None):
+def przygotuj(tylko=None, kobieta=False):
     """Tworzy brakujace obiekty i dopisuje pola przyczepow do MIESNIE."""
-    struktury(); kosci = {}; wszystkie = None
+    struktury(kobieta); kosci = {}; wszystkie = None
     for mid, k in MIESNIE.items():
         if tylko and mid not in tylko: continue
         lista = {p: k.get("s" + p) or STYKI.get(mid, {}).get(p, []) for p in "PK"}
@@ -436,7 +647,7 @@ def przygotuj(tylko=None):
         for p, wpisy in lista.items():
             if not wpisy: continue
             nazwa = f"fizjo_{p}_{mid}"; zrodlo = p == "K" and k.get("dotyk") or k["ob"]
-            plik = PAMIEC and os.path.join(PAMIEC, hashlib.md5((KOD + repr((nazwa, zrodlo, wpisy, BOK))).encode()).hexdigest() + ".npz")
+            plik = PAMIEC and os.path.join(PAMIEC, hashlib.md5((KOD + repr((nazwa, zrodlo, wpisy, BOK) + (("k3",) if kobieta and mid in ("krocza", "zwieracz_cewki") else ()))).encode()).hexdigest() + ".npz")
             if plik and os.path.exists(plik):
                 d = np.load(plik); k[p] = k[p] + ([nowy(nazwa, d["v"], d["t"], d["n"])] if len(d["t"]) else []); continue
             if tuple(zrodlo) not in drzewa: v, t = zlacz(zrodlo); drzewa[tuple(zrodlo)] = BVHTree.FromPolygons(v.tolist(), t.tolist()), (v.min(0), v.max(0))

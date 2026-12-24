@@ -103,7 +103,7 @@ kreg = kregoslup("C1", "T12")
 zeby = [f"{luk} {z}{s}" for luk in ("Upper", "Lower") for z in ("medial incisor", "lateral incisor", "canine", "first premolar", "second premolar", "first molar tooth", "second molar tooth", "third molar tooth") for s in (".r", ".l")]
 nos = ["Nasal septal cartilage"] + [n + s for n in ("Lateral process of nasal septal cartilage", "Major alar cartilage") for s in (".r", ".l")]
 czaszka = [n + s for n in ("Parietal bone", "Temporal bone", "Zygomatic bone", "Maxilla", "Nasal bone", "Lacrimal bone", "Palatine bone", "Inferior nasal concha bone") for s in (".r", ".l")] + ["Occipital bone", "Frontal bone", "Sphenoid bone", "Ethmoid bone", "Mandible", "Vomer"] + zeby + nos
-dol_miednicy = ["Sacrum", "Coccyx", "Hip bone.r", "Hip bone.l", "Interpubic disc"]
+dol_miednicy = ["Sacrum", "Coccyx", "Sacrococcygeal symphysis", "Hip bone.r", "Hip bone.l", "Interpubic disc"]
 miednica = kregoslup("L1", "S1") + dol_miednicy[1:]
 reka = [n + " bone.r" for n in ("Scaphoid", "Lunate", "Triquetrum", "Pisiform", "Trapezium", "Trapezoid", "Capitate", "Hamate")]
 reka += [f"{p.capitalize()} metacarpal bone.r" for p in PALCE]
@@ -119,7 +119,7 @@ stopa += [f"{c} phalanx of {p} finger of foot.r" for p in PALCE for c in ("Proxi
 podudzie, krtan = ["Patella.r", "Tibia.r", "Fibula.r"], ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis"] + [n + s for n in ("Arytenoid cartilage", "Corniculate cartilage", "Cuneiform cartilage") for s in (".r", ".l")]
 zebra = klatka + [n for n in klatka_l if "rib" in n]
 szyja = kregoslup("C1", "T3") + ["Hyoid bone", "Manubrium of sternum"] + krtan
-ZESTAWY.update({"biodro": miednica + ["Femur.r"], "udo": ["Hip bone.r", "Sacrum", "Coccyx", "Femur.r"] + podudzie, "golen": ["Femur.r"] + podudzie + stopa, "stopa": podudzie[1:] + stopa,
+ZESTAWY.update({"biodro": miednica + ["Femur.r"], "udo": ["Hip bone.r", "Sacrum", "Coccyx", "Sacrococcygeal symphysis", "Femur.r"] + podudzie, "golen": ["Femur.r"] + podudzie + stopa, "stopa": podudzie[1:] + stopa,
                 "os": zebra + kreg + [KRAZKI["T12"]] + miednica + czaszka, "brzuch": zebra + kregoslup("T1", "S1") + dol_miednicy[1:],
                 "miednica": kregoslup("L4", "S1") + dol_miednicy[1:],
                 "szyja": czaszka + szyja + ["Clavicle.r", "Clavicle.l", "Scapula.r"] + [f"{o} rib{s}" for o in ORD[:3] for s in (".r", ".l")] + [f"Costal cartilage of first rib{s}" for s in (".r", ".l")],
@@ -149,7 +149,7 @@ KOSCI = {
     **{f"krag_th{i}": [f"Vertebra T{i}"] for i in range(1, 13)},
     **{f"krag_l{i}": [f"Vertebra L{i}"] for i in range(1, 6)},
     "krzyzowa": ["Sacrum"], "guziczna": ["Coccyx"],
-    **{f"krazek_{a.lower().replace('t', 'th')}": [n] for a, n in KRAZKI.items()}, "krazek_lonowy": ["Interpubic disc"],
+    **{f"krazek_{a.lower().replace('t', 'th')}": [n] for a, n in KRAZKI.items()}, "krazek_guziczny": ["Sacrococcygeal symphysis"], "krazek_lonowy": ["Interpubic disc"],
     **{f"zebro_{i + 1}": [f"{o} rib.r"] for i, o in enumerate(ORD)},
     "chrzastki_zebrowe": [f"Costal cartilage of {o.lower()} rib.r" for o in ORD],
     "mostek_rekojesc": ["Manubrium of sternum"], "mostek_trzon": ["Body of sternum"], "mostek_wyrostek": ["Xiphoid process"],
@@ -169,9 +169,12 @@ KOSCI = {
 }
 
 _CZYJA = {n: i for i, ns in KOSCI.items() for n in ns}
+def czyja(n):
+    """Id kosci, do ktorej nalezy obiekt modelu; lewa strona tak samo jak prawa."""
+    return _CZYJA.get(n) or _CZYJA.get(n[:-2] + ".r", "")
 def tkanka(n):
     """Kosc, chrzastka czy zab: na rysunkach i w aplikacji maja rozne kolory."""
-    i = _CZYJA.get(n) or _CZYJA.get(n[:-2] + ".r", "")
+    i = czyja(n)
     return "chrzastka" if i.startswith(("chrz", "krazek")) or i == "naglosnia" else "zab" if i.startswith("zeby") else "kosc"
 KOLORY_KOSCI = {"kosc": (.80, .72, .56), "chrzastka": (.58, .69, .75), "zab": (.88, .86, .80)}   # liniowe RGB, te same w Layers.kt
 
@@ -196,7 +199,7 @@ NERWY = {k: [n if n in _bez_strony else n + ".r" for n in v] for k, v in {
     "skorny_przysr_ramienia": ["Medial brachial cutaneous nerve"],
     "skorny_przysr_przedramienia": ["Medial antebrachial cutaneous nerve", "Anterior branch of medial antebrachial cutaneous nerve", "Posterior branch of medial antebrachial cutaneous nerve"],
     # tulow
-    "rdzen": ["Spinal dura", "Cauda equina", "Anterior root of spinal nerve", "Posterior root of spinal nerve"],
+    "rdzen": ["Spinal dura", "Cauda equina", "Spinal ganglion", "Anterior root of spinal nerve", "Posterior root of spinal nerve"],
     "miedzyzebrowe": ["Intercostal nerves", "fizjo podzebrowy"], "galezie_tylne": ["fizjo galezie tylne", "fizjo potyliczny wiekszy"], "przeponowy": ["fizjo przeponowy"],
     "splot_szyjny": ["fizjo splot szyjny", "fizjo petla szyjna"], "podpotyliczny": ["fizjo podpotyliczny"], "pien_wspolczulny": ["Sympathetic trunk", "fizjo pien ledzwiowy", "Ganglia of sympathetic trunk", "Sympathetic nerves"],
     "biodrowo_podbrzuszny": ["Iliohypogastric nerve"], "biodrowo_pachwinowy": ["Ilio-inguinal nerve"],
@@ -216,7 +219,7 @@ NERWY = {k: [n if n in _bez_strony else n + ".r" for n in v] for k, v in {
     "podeszwowy_boczny": ["Lateral plantar nerve", "Common plantar digital branches of lateral plantar nerve", "Proper plantar digital branches of lateral plantar nerve"],
     "lydkowy": ["Sural nerve", "Medial sural cutaneous nerve", "Sural communicating branch of common fibular nerve"],
     # nerwy czaszkowe
-    "cz1": ["Olfactory nerve (I)"], "cz2": ["Optic nerve (II)"], "cz3": ["Oculomotor nerve (III)"], "cz4": ["Trochlear nerve (IV)"],
+    "cz1": ["Olfactory nerve (I)"], "cz2": ["Optic nerve (II)", "Optic chiasm", "Optic tract"], "cz3": ["Oculomotor nerve (III)"], "cz4": ["Trochlear nerve (IV)"],
     "cz5": ["Trigeminal nerve (V)", "Motor root of trigeminal nerve", "Sensory root of trigeminal nerve", "Ophthalmic nerve", "Maxillary nerve", "Meningeal branch of maxillary nerve",
             "Anterior division of mandibular nerve", "Posterior division of mandibular nerve", "Buccal nerve", "Lingual nerve", "Inferior alveolar nerve", "Mental nerve", "Nerve to mylohyoid muscle"],
     "cz6": ["Abducens nerve (VI)"], "cz7": ["Facial nerve (VII)", "Chorda tympani"],

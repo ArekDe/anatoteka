@@ -25,20 +25,25 @@ import io.github.arekde.anatoteka.study.GroupScore
 import io.github.arekde.anatoteka.three.PartKind
 import io.github.arekde.anatoteka.three.Picked
 import io.github.arekde.anatoteka.three.Quality
+import io.github.arekde.anatoteka.three.Sex
+import io.github.arekde.anatoteka.three.Variant
 import io.github.arekde.anatoteka.ui.AboutScreen
 import io.github.arekde.anatoteka.ui.AnatotekaTheme
 import io.github.arekde.anatoteka.ui.AtlasScreen
 import io.github.arekde.anatoteka.ui.BoneScreen
 import io.github.arekde.anatoteka.ui.DecksScreen
+import io.github.arekde.anatoteka.ui.JointScreen
 import io.github.arekde.anatoteka.ui.Model3DScreen
 import io.github.arekde.anatoteka.ui.MuscleScreen
 import io.github.arekde.anatoteka.ui.NerveScreen
+import io.github.arekde.anatoteka.ui.OrganScreen
 import io.github.arekde.anatoteka.ui.ProgressScreen
 import io.github.arekde.anatoteka.ui.QuizScreen
 import io.github.arekde.anatoteka.ui.QuizSetupScreen
 import io.github.arekde.anatoteka.ui.SettingsScreen
 import io.github.arekde.anatoteka.ui.StudyScreen
 import io.github.arekde.anatoteka.ui.Topic
+import io.github.arekde.anatoteka.ui.VesselScreen
 import io.github.arekde.anatoteka.ui.Viewer3DState
 import kotlin.random.Random
 import org.junit.Rule
@@ -89,11 +94,11 @@ abstract class Screenshots(private val language: String, private val folder: Str
 
     @Test fun atlas() = shot("1_atlas") { AtlasScreen(content, {}) {} }
     @Test fun atlasCiemny() = shot("1_atlas_ciemny", dark = true) { AtlasScreen(content, {}) {} }
-    @Test fun miesien() = shot("2_miesien") { MuscleScreen(content, content.muscle("dwuglowy_ramienia")!!, Quality.HIGH, {}) {} }
-    @Test fun miesienCiemny() = shot("2_miesien_ciemny", dark = true) { MuscleScreen(content, content.muscle("prostownik_promieniowy_dlugi_nadgarstka")!!, Quality.HIGH, {}) {} }
-    @Test fun model3d() = shot("2_model3d") { Model3DScreen(content, Topic.of(content, "miesien/naramienny")!!, Quality.HIGH, {}, {}) {} }
-    @Test fun kosc() = shot("2_kosc") { BoneScreen(content, content.bone("lopatka")!!, Quality.HIGH, {}) {} }
-    @Test fun nerw() = shot("2_nerw_ciemny", dark = true) { NerveScreen(content, content.nerve("promieniowy")!!, Quality.HIGH, {}) {} }
+    @Test fun miesien() = shot("2_miesien") { MuscleScreen(content, content.muscle("dwuglowy_ramienia")!!, Variant(), {}, {}) {} }
+    @Test fun miesienCiemny() = shot("2_miesien_ciemny", dark = true) { MuscleScreen(content, content.muscle("prostownik_promieniowy_dlugi_nadgarstka")!!, Variant(), {}, {}) {} }
+    @Test fun model3d() = shot("2_model3d") { Model3DScreen(content, Topic.of(content, "miesien/naramienny")!!, Variant(), {}, {}) {} }
+    @Test fun kosc() = shot("2_kosc") { BoneScreen(content, content.bone("lopatka")!!, Variant(), {}, {}) {} }
+    @Test fun nerw() = shot("2_nerw_ciemny", dark = true) { NerveScreen(content, content.nerve("promieniowy")!!, Variant(), {}, {}) {} }
     private fun section(name: String, label: String, dark: Boolean = false) {
         rule.setContent {
             CompositionLocalProvider(LocalInspectionMode provides true) {
@@ -105,15 +110,30 @@ abstract class Screenshots(private val language: String, private val folder: Str
     }
     @Test fun atlasKosci() = section("1_atlas_kosci", text(R.string.bones))
     @Test fun atlasOkolica() = section("1_atlas_dolna", content.regions.single { it.id == "dolna" }.name)
-    @Test fun cialo3d() = shot("2_cialo3d") { Model3DScreen(content, Topic.of(content, Topic.ALL_MUSCLES)!!, Quality.HIGH, {}, {}) {} }
+    @Test fun atlasNaczyn() = section("1_atlas_naczynia", text(R.string.vessels))
+    @Test fun atlasNarzadow() = section("1_atlas_narzady_ciemny", text(R.string.organs), dark = true)
+    @Test fun atlasStawow() = section("1_atlas_stawy", text(R.string.joints))
+    @Test fun staw() = shot("2_staw") { JointScreen(content, content.joint("kolanowy")!!, Variant(), {}, {}) {} }
+    @Test fun stawKregoslupa() = shot("2_staw_ciemny", dark = true) { JointScreen(content, content.joint("miedzykregowe")!!, Variant(), {}, {}) {} }
+    @Test fun staw3d() = shot("2_staw3d") { Model3DScreen(content, Topic.of(content, Topic.joint("kolanowy"))!!, Variant(), {}, {}) {} }
+    @Test fun stawy3d() {
+        val topic = Topic.of(content, Topic.ALL_JOINTS)!!
+        val state = Viewer3DState(topic.focus, topic.view, topic.options.copy(hidden = listOf("torebka_kolana")))
+        state.picked = Picked(PartKind.JOINT, "torebka_biodrowa.l")
+        shot("2_stawy3d_ciemny", dark = true) { Model3DScreen(content, topic, state, Variant(), {}, {}) {} }
+    }
+    @Test fun naczynie() = shot("2_naczynie") { VesselScreen(content, content.vessel("pachowa")!!, Variant(), {}, {}) {} }
+    @Test fun narzad() = shot("2_narzad") { OrganScreen(content, content.organ("serce")!!, Variant(), {}, {}) {} }
+    @Test fun narzady3d() = shot("2_narzady3d_ciemny", dark = true) { Model3DScreen(content, Topic.of(content, Topic.ALL_ORGANS)!!, Variant(), {}, {}) {} }
+    @Test fun cialo3d() = shot("2_cialo3d") { Model3DScreen(content, Topic.of(content, Topic.ALL_MUSCLES)!!, Variant(), {}, {}) {} }
     @Test fun cialo3dUkryte() {
         val topic = Topic.of(content, Topic.ALL_MUSCLES)!!
         val state = Viewer3DState(topic.focus, topic.view, topic.options.copy(hidden = listOf("naramienny", "posladkowy_wielki", "czworoboczny")))
         state.picked = Picked(PartKind.BODY_MUSCLE, "krawiecki")
-        shot("2_cialo3d_ukryte") { Model3DScreen(content, topic, state, Quality.HIGH, {}, {}) {} }
+        shot("2_cialo3d_ukryte") { Model3DScreen(content, topic, state, Variant(), {}, {}) {} }
     }
-    @Test fun miesienStopy() = shot("2_miesien_stopy") { MuscleScreen(content, content.muscle("przywodziciel_palucha")!!, Quality.HIGH, {}) {} }
-    @Test fun nerwNowy() = shot("2_nerw_przeponowy") { NerveScreen(content, content.nerve("przeponowy")!!, Quality.HIGH, {}) {} }
+    @Test fun miesienStopy() = shot("2_miesien_stopy") { MuscleScreen(content, content.muscle("przywodziciel_palucha")!!, Variant(), {}, {}) {} }
+    @Test fun nerwNowy() = shot("2_nerw_przeponowy") { NerveScreen(content, content.nerve("przeponowy")!!, Variant(), {}, {}) {} }
     @Test fun atlasNerwow() = section("1_atlas_nerwy_ciemny", text(R.string.nerves), dark = true)
     @Test fun fiszki() = shot("3_fiszki") { DecksScreen(content, dashboard, {}, {}) {} }
     @Test fun fiszkaPytanie() = shot("4_fiszka_pytanie") { StudyScreen(content, study("podlopatkowy", CardKind.IMAGE, false), {}, {}, {}) }
@@ -133,7 +153,7 @@ abstract class Screenshots(private val language: String, private val folder: Str
         shot("7_quiz_wynik") { QuizScreen(content, QuizState(qs, 10, null, List(10) { it % 4 != 0 }), {}, {}, {}, {}) }
     }
     @Test fun postepy() = shot("8_postepy") { ProgressScreen(content, dashboard) {} }
-    @Test fun ustawienia() = shot("9_ustawienia") { SettingsScreen("", Quality.HIGH, 15, {}, {}, {}, {}) {} }
-    @Test fun ustawieniaCiemne() = shot("9_ustawienia_ciemne", dark = true) { SettingsScreen(language, Quality.LOW, 30, {}, {}, {}, {}) {} }
+    @Test fun ustawienia() = shot("9_ustawienia") { SettingsScreen("", Variant(), 15, {}, {}, {}, {}) {} }
+    @Test fun ustawieniaCiemne() = shot("9_ustawienia_ciemne", dark = true) { SettingsScreen(language, Variant(Quality.LOW, Sex.FEMALE), 30, {}, {}, {}, {}) {} }
     @Test fun oAplikacji() = shot("9_o_aplikacji") { AboutScreen {} }
 }

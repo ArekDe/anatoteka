@@ -51,6 +51,15 @@ data class Camera(
     val up: FloatArray get() = cross(back, right)
     val eye: FloatArray get() = back.let { floatArrayOf(x + it[0] * distance, y + it[1] * distance, z + it[2] * distance) }
 
+    /** Kamera skierowana na to samo miejsce ciała w innym modelu, np. po zmianie męskiego na żeński. */
+    fun follow(from: Model3D, to: Model3D): Camera {
+        val at = floatArrayOf(x, y, z)
+        val bone = from.skeleton.minWith(compareBy({ it.distance(at) }, { abs(it.size[0] * it.size[1] * it.size[2]) }))
+        val same = to.parts(PartKind.BONE, bone.id).firstOrNull() ?: return this
+        val (nx, ny, nz) = List(3) { a -> same.lo[a] + (at[a] - bone.lo[a]) / bone.size[a] * same.size[a] }
+        return copy(x = nx, y = ny, z = nz)
+    }
+
     fun rotate(dxPx: Float, dyPx: Float, density: Float): Camera =
         copy(yaw = (yaw + dxPx / density * 0.45f).mod(360f), pitch = (pitch + dyPx / density * 0.45f).coerceIn(-88f, 88f))
 
@@ -118,7 +127,7 @@ data class Camera(
             return Camera(yaw, pitch, fit * 1.18f + wide / 2, c[0], c[1], c[2])
         }
 
-        /** Obrót i pochylenie dla ujęcia o takiej samej nazwie jak na rysunkach. */
+        /** Obrót i pochylenie dla ujęcia o takiej samej nazwie jak na rysunkach albo podanego wprost, np. „325,12”. */
         private fun direction(view: String): Pair<Float, Float> = when (view) {
             "tyl" -> 180f to 4f
             "bok" -> 90f to 4f
@@ -128,7 +137,7 @@ data class Camera(
             "dol" -> 8f to -36f
             "z_dolu" -> 0f to -71f
             "podeszwa" -> 0f to -83f
-            else -> 0f to 4f
+            else -> if (',' in view) view.split(',').map(String::toFloat).let { (yaw, pitch) -> yaw to pitch } else 0f to 4f
         }
 
         /** Najkrótsza droga między ujęciami. */

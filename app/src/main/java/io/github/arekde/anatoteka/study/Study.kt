@@ -12,12 +12,15 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
-enum class CardKind(@param:StringRes val label: Int) {
-    IMAGE(R.string.which_muscle),
-    ORIGIN(R.string.origin),
-    INSERTION(R.string.insertion),
-    NERVE(R.string.innervation),
-    FUNCTION(R.string.action),
+/** Rodzaj pytania: fachowy termin i to samo pełnym zdaniem, o jeden mięsień albo o kilka. */
+enum class CardKind(@param:StringRes val label: Int, @param:StringRes private val one: Int, @param:StringRes private val many: Int) {
+    IMAGE(R.string.which_muscle, R.string.which_muscle, R.string.which_muscle),
+    ORIGIN(R.string.origin, R.string.ask_origin, R.string.ask_origin_many),
+    INSERTION(R.string.insertion, R.string.ask_insertion, R.string.ask_insertion_many),
+    NERVE(R.string.innervation, R.string.ask_nerve, R.string.ask_nerve_many),
+    FUNCTION(R.string.action, R.string.ask_action, R.string.ask_action_many);
+
+    @StringRes fun question(m: Muscle): Int = if (m.many) many else one
 }
 
 data class Flashcard(val muscle: Muscle, val kind: CardKind) {

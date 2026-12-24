@@ -1,14 +1,14 @@
 """Renderuje ilustracje miesni z modelu Z-Anatomy (CC BY-SA 4.0).
 
 blender -b --factory-startup --disable-autoexec Startup.blend -P render_zanatomy.py -- KATALOG_PNG [id,id,...|wszystkie] [calosc|zblizenia|oba|podglad]
-Zapisuje PNG oraz raport_*.json (co widac na ktorym ujeciu).
+Zapisuje PNG oraz raport_*.json (co widac na ktorym ujeciu). ANATOTEKA_PLEC=k rysuje model zenski.
 """
 import bpy, json, os, re, sys, time
 import numpy as np
 from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from konfiguracja import KOLORY_KOSCI, MIESNIE, TLO, ZESTAWY, obrecz, tkanka, tlo_miesnia
-import dorobione
+from konfiguracja import KOLORY_KOSCI, MIESNIE, TLO, ZESTAWY, czyja, obrecz, tkanka, tlo_miesnia
+import dorobione, material_kosci, zenski
 
 args = sys.argv[sys.argv.index("--") + 1:]
 OUT = args[0]; TYLKO = args[1].split(",") if len(args) > 1 and args[1] != "wszystkie" else list(MIESNIE)
@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 PODGLAD = CO == "podglad"   # male i szybkie obrazy do sprawdzenia
 if PODGLAD: CO = "oba"
 W, H = (360, 450) if PODGLAD else (1200, 1500); PROBKI = 12 if PODGLAD else 40
-sys.dont_write_bytecode = True; dorobione.przygotuj(TYLKO)
+sys.dont_write_bytecode = True; KOBIETA = os.environ.get("ANATOTEKA_PLEC") == "k"; dorobione.przygotuj(TYLKO, KOBIETA)
 
 prefs = bpy.context.preferences.addons["cycles"].preferences
 prefs.compute_device_type = "ONEAPI"; prefs.get_devices()
@@ -38,8 +38,15 @@ def mat_kosci(n, c):
     t.links.new(g.outputs["Backfacing"], m.inputs[0]); t.links.new(t.nodes["Principled BSDF"].outputs[0], m.inputs[1]); t.links.new(e.outputs[0], m.inputs[2]); t.links.new(m.outputs[0], t.nodes["Material Output"].inputs[0])
     return x
 KOSC = {t: mat_kosci("f_" + t, c) for t, c in KOLORY_KOSCI.items()}
+KOSC["kosc"] = tuple(mat_kosci(f"f_kosc_{i}", KOLORY_KOSCI["kosc"]) for i in range(3))   # osobny material dla kazdego kierunku wlokien
+for i, m in enumerate(KOSC["kosc"]): material_kosci.material_cycles(m, KOLORY_KOSCI["kosc"], i)
 MIES = mat("f_miesien", (.50, .040, .032), .42); PASMO = mat("f_pasmo", (.60, .63, .62), .35)
 POCZ = mat("f_pocz", (.72, .015, .015), .5); KON = mat("f_kon", (.015, .11, .75), .5)
+RODZAJ = {MIES.name: "miesien", PASMO.name: "tlo", POCZ.name: "P", KON.name: "K"}
+def zmien_plec(me, M, nazwa, mt):
+    v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); m, p = np.array(M.to_3x3()), np.array(M.translation)
+    w, _ = zenski.ksztalt(nazwa, "kosc" if isinstance(mt, tuple) else RODZAJ.get(mt.name, "kosc"), v.reshape(-1, 3) @ m.T + p, np.zeros((0, 3), int))
+    me.vertices.foreach_set("co", ((w - p) @ np.linalg.inv(m).T).astype(np.float32).ravel()); me.update()
 kopie = {}
 def kopia(n, mt, lustro=False):
     if n not in kopie:
@@ -49,6 +56,8 @@ def kopia(n, mt, lustro=False):
         d = o.copy(); me = o.data.copy(); d.data = me; d.name = "f_" + n; M = o.matrix_world.copy()
         d.parent = None; d.hide_render = d.hide_viewport = False
         if lustro: M = Matrix.Diagonal((-1, 1, 1, 1)) @ M
+        if KOBIETA: zmien_plec(me, M, n, mt)
+        if isinstance(mt, tuple): mt = mt[material_kosci.cechy(me, M, czyja(n))]
         d.matrix_world = M; me.materials.clear(); me.materials.append(mt)
         me.polygons.foreach_set("material_index", [0] * len(me.polygons)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
         me.update(); kopie[n] = d

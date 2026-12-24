@@ -101,15 +101,9 @@ private fun QuestionView(content: Content, s: QuizState, onAnswer: (Int) -> Unit
     val q = s.current ?: return
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            if (q.kind == CardKind.IMAGE) {
-                Text(stringResource(q.kind.label), Modifier.padding(4.dp), style = MaterialTheme.typography.headlineSmall)
-                Plate(q.image.orEmpty(), stringResource(R.string.muscle_to_identify), 320.dp, Modifier.padding(vertical = 8.dp))
-            } else {
-                val title = stringResource(if (q.kind == CardKind.FUNCTION) R.string.main_action else q.kind.label)
-                Text(title, Modifier.padding(start = 4.dp, top = 8.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                Text(q.muscle.name, Modifier.padding(start = 4.dp), style = MaterialTheme.typography.headlineSmall)
-                Text(q.muscle.lat, Modifier.padding(start = 4.dp, bottom = 16.dp), style = LatinStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            QuestionHeader(q.kind, q.muscle, stringResource(if (q.kind == CardKind.FUNCTION) R.string.main_action else q.kind.label))
+            if (q.kind == CardKind.IMAGE) Plate(q.image.orEmpty(), stringResource(R.string.muscle_to_identify), 320.dp, Modifier.padding(vertical = 8.dp))
+            else Spacer(Modifier.height(16.dp))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 q.options.forEachIndexed { i, text -> Option(text, i, q.correct, s.chosen) { onAnswer(i) } }
             }
@@ -120,7 +114,7 @@ private fun QuestionView(content: Content, s: QuizState, onAnswer: (Int) -> Unit
             Spacer(Modifier.height(16.dp))
         }
         Button(onNext, Modifier.fillMaxWidth().padding(vertical = 16.dp).heightIn(min = 56.dp), enabled = s.chosen != null) {
-            Text(stringResource(if (s.index == s.questions.lastIndex) R.string.see_result else R.string.next))
+            ButtonText(stringResource(if (s.index == s.questions.lastIndex) R.string.see_result else R.string.next))
         }
     }
 }
@@ -141,7 +135,7 @@ private fun Option(text: String, index: Int, correct: Int, chosen: Int?, onClick
         border = BorderStroke(if (icon != null) 2.dp else 1.dp, color),
     ) {
         Row(Modifier.heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(text.replaceFirstChar { it.uppercase() }, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Text(text.replaceFirstChar { it.uppercase() }, Modifier.weight(1f), style = AnswerStyle)
             if (icon != null) Icon(painterResource(icon), null, tint = color)
         }
     }

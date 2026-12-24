@@ -79,13 +79,16 @@ class TranslationTest {
             muscles.map { m -> listOf(m.id, m.group, m.origin.map { it.part.isEmpty() }, m.insertion.map { it.part.isEmpty() }, m.notes.isEmpty(), m.imageNote.isEmpty(), m.functions, m.nerves, m.lat) },
             bones.map { b -> listOf(b.id, b.landmarks.size, b.joints.size, b.notes.isEmpty(), b.parts.map { it.id }, b.origins, b.insertions) },
             nerveList.map { n -> listOf(n.id, n.motor.size, n.sensory.isEmpty(), n.injury.isEmpty(), n.modelNote.isEmpty(), n.muscles) },
-            groups.map { it.id }, regions.map { it.id }, boneRegions.map { it.id }, nerveRegions.map { it.id }, nerves.keys, functions.keys,
+            vessels.map { v -> listOf(v.id, v.region, v.lat, v.branches.size, v.notes.isEmpty(), v.parts.map { it.id to it.lat }) },
+            organs.map { o -> listOf(o.id, o.region, o.lat, o.only, o.structure.size, o.nerves.isEmpty(), o.notes.isEmpty(), o.parts.map { it.id to it.lat }) },
+            joints.map { j -> listOf(j.id, j.region, j.lat, j.structure.size, j.nerves.isEmpty(), j.notes.isEmpty(), j.parts.map { it.id to it.lat }, j.bones, j.muscles, j.movements.map { it.function to it.range.isEmpty() }, j.view, j.bothSides, j.xray) },
+            jointRegions.map { it.id }, groups.map { it.id }, regions.map { it.id }, vesselRegions.map { it.id }, organSystems.map { it.id }, boneRegions.map { it.id }, nerveRegions.map { it.id }, nerves.keys, functions.keys,
         )
         val polish = testContent("pl")
         for (code in codes) {
             val c = testContent(code)
             assertEquals(code, polish.outline(), c.outline())
-            assertTrue(code, (c.muscles.map { it.name } + c.bones.map { it.name } + c.nerveList.map { it.name }).none { it.isBlank() || it[0].isLowerCase() })
+            assertTrue(code, (c.muscles.map { it.name } + c.bones.map { it.name } + c.nerveList.map { it.name } + c.vessels.flatMap { v -> v.parts.map { it.name } + v.name } + c.organs.flatMap { o -> o.parts.map { it.name } + o.name } + c.joints.flatMap { j -> j.parts.map { it.name } + j.name }).none { it.isBlank() || it[0].isLowerCase() })
         }
         // Żadne polskie zdanie nie zostało nieprzetłumaczone.
         for (code in codes - "pl") {

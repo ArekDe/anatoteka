@@ -33,13 +33,13 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import io.github.arekde.anatoteka.LANGUAGES
 import io.github.arekde.anatoteka.R
-import io.github.arekde.anatoteka.three.Quality
+import io.github.arekde.anatoteka.three.Variant
 
 @Composable
 fun SettingsScreen(
     /** Kod języka; pusty oznacza ten sam co w telefonie. */
-    language: String, quality: Quality, newPerDay: Int,
-    onLanguage: (String) -> Unit, onQuality: (Quality) -> Unit, onNewPerDay: (Int) -> Unit,
+    language: String, variant: Variant, newPerDay: Int,
+    onLanguage: (String) -> Unit, onVariant: (Variant) -> Unit, onNewPerDay: (Int) -> Unit,
     onAbout: () -> Unit, onBack: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
@@ -62,8 +62,11 @@ fun SettingsScreen(
             Panel {
                 Text(stringResource(R.string.model_3d), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.sex), Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
+                SexPicker(variant.sex, { onVariant(variant.copy(sex = it)) }, Modifier.fillMaxWidth(), named = true)
+                Spacer(Modifier.height(12.dp))
                 Text(stringResource(R.string.quality), Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
-                QualityPicker(quality, onQuality, Modifier.fillMaxWidth())
+                QualityPicker(variant.quality, { onVariant(variant.copy(quality = it)) }, Modifier.fillMaxWidth())
             }
             Panel {
                 Text(stringResource(R.string.tab_cards), style = MaterialTheme.typography.titleMedium)
@@ -90,6 +93,7 @@ fun AboutScreen(onBack: () -> Unit) {
             Text(stringResource(R.string.about_content))
             Heading(stringResource(R.string.about_model_title))
             Text(stringResource(R.string.about_model))
+            TextWithLinks(stringResource(R.string.about_female), "zenodo.org/records/10047292")
             TextWithLinks(stringResource(R.string.about_license), "z-anatomy.com", "creativecommons.org/licenses/by-sa/4.0")
             Heading(stringResource(R.string.tab_cards))
             Text(stringResource(R.string.about_cards))

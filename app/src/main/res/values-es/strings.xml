@@ -12,7 +12,10 @@
     <string name="close">Cerrar</string>
     <string name="muscles">Músculos</string>
     <string name="bones">Huesos</string>
+    <string name="joints">Articulaciones</string>
     <string name="nerves">Nervios</string>
+    <string name="vessels">Vasos</string>
+    <string name="organs">Órganos</string>
     <string name="all">Todos</string>
     <string name="whole_body">Todo el cuerpo</string>
     <string name="n_of_m">%1$d de %2$d</string>
@@ -20,18 +23,30 @@
     <!-- Atlas -->
     <string name="atlas_muscles">Atlas de músculos</string>
     <string name="atlas_bones">Atlas de huesos</string>
+    <string name="atlas_joints">Atlas de articulaciones</string>
     <string name="atlas_nerves">Atlas de nervios</string>
+    <string name="atlas_vessels">Atlas de vasos</string>
+    <string name="atlas_organs">Atlas de órganos</string>
     <string name="hint_muscles">Nombre, latín o nervio</string>
     <string name="hint_bones">Nombre, latín o parte</string>
+    <string name="hint_joints">Nombre, latín o ligamento</string>
     <string name="hint_nerves">Nombre, latín o músculo</string>
+    <string name="hint_vessels">Nombre, latín o rama</string>
+    <string name="hint_organs">Nombre, latín o parte</string>
     <string name="missing_muscle">No hay ningún músculo así. Revisa la ortografía o elige otra sección.</string>
     <string name="missing_bone">No hay ningún hueso así. Revisa la ortografía o elige otra sección.</string>
+    <string name="missing_joint">No hay ninguna articulación así. Revisa la ortografía o elige otra sección.</string>
     <string name="missing_nerve">No hay ningún nervio así. Revisa la ortografía o elige otra sección.</string>
+    <string name="missing_vessel">No hay ningún vaso así. Revisa la ortografía o elige otra sección.</string>
+    <string name="missing_organ">No hay ningún órgano así. Revisa la ortografía o elige otra sección.</string>
     <string name="clear">Borrar</string>
     <string name="whole_region">Toda la región</string>
     <string name="all_muscles_3d">Músculos de todo el cuerpo en 3D</string>
     <string name="skeleton_3d">Esqueleto completo en 3D</string>
+    <string name="all_joints_3d">Todas las articulaciones y ligamentos en 3D</string>
     <string name="all_nerves_3d">Todos los nervios en 3D</string>
+    <string name="all_vessels_3d">Todos los vasos en 3D</string>
+    <string name="all_organs_3d">Todos los órganos en 3D</string>
 
     <!-- Strona mięśnia, kości i nerwu -->
     <string name="origin">Origen</string>
@@ -48,6 +63,8 @@
     <string name="no_origin">El origen no está en un hueso, por eso los dibujos muestran solo la inserción.</string>
     <string name="landmarks">Partes principales</string>
     <string name="connects_with">Se une con</string>
+    <string name="description">Descripción</string>
+    <string name="movements">Movimientos</string>
     <string name="muscles_begin">Aquí empiezan</string>
     <string name="muscles_end">Aquí terminan</string>
     <string name="course">Recorrido</string>
@@ -56,6 +73,14 @@
     <string name="in_detail">En detalle</string>
     <string name="sensation">Sensibilidad</string>
     <string name="when_injured">Si está dañado</string>
+    <string name="branches">Ramas</string>
+    <string name="tributaries">Afluentes</string>
+    <string name="supplies">Territorio irrigado</string>
+    <string name="drains">Territorio drenado</string>
+    <string name="location">Situación</string>
+    <string name="structure">Estructura</string>
+    <string name="function">Función</string>
+    <string name="blood_supply">Irrigación</string>
 
     <!-- Ujęcia na rysunkach i w modelu -->
     <string name="view_front">Por delante</string>
@@ -82,7 +107,13 @@
     <string name="attachments">Inserciones</string>
     <string name="nerve">Nervio</string>
     <string name="other_nerves">Otros nervios</string>
+    <string name="other_vessels">Otros vasos</string>
+    <string name="nearby_vessels">Vasos cercanos</string>
+    <string name="nearby_organs">Órganos vecinos</string>
     <string name="nearby_muscles">Músculos vecinos</string>
+    <string name="nearby_joints">Ligamentos vecinos</string>
+    <string name="fasciae">Fascias</string>
+    <string name="nearby_fasciae">Fascias vecinas</string>
     <string name="supplied_muscles">Músculos que inerva</string>
     <string name="see_through_bones">Huesos transparentes</string>
     <string name="undo">Deshacer</string>
@@ -90,6 +121,9 @@
     <string name="depth_deeper">Medios</string>
     <string name="depth_deepest">Profundos</string>
     <string name="tap_part">Toca una parte del modelo para ver su nombre.</string>
+    <string name="sex">Sexo</string>
+    <string name="male">Hombre</string>
+    <string name="female">Mujer</string>
     <string name="quality">Calidad del modelo</string>
     <string name="quality_low">Baja</string>
     <string name="quality_high">Alta</string>
@@ -99,6 +133,14 @@
 
     <!-- Fiszki -->
     <string name="which_muscle">¿Qué músculo es?</string>
+    <string name="ask_origin">¿Dónde empieza este músculo?</string>
+    <string name="ask_origin_many">¿Dónde empiezan estos músculos?</string>
+    <string name="ask_insertion">¿Dónde termina este músculo?</string>
+    <string name="ask_insertion_many">¿Dónde terminan estos músculos?</string>
+    <string name="ask_nerve">¿Qué nervio inerva este músculo?</string>
+    <string name="ask_nerve_many">¿Qué nervio inerva estos músculos?</string>
+    <string name="ask_action">¿Qué hace este músculo?</string>
+    <string name="ask_action_many">¿Qué hacen estos músculos?</string>
     <string name="muscle_to_identify">Dibujo de un músculo para identificar</string>
     <plurals name="cards_today">
         <item quantity="one">%d tarjeta para hoy</item>
@@ -186,14 +228,15 @@
 
     <!-- O aplikacji -->
     <string name="about">Acerca de la aplicación</string>
-    <string name="about_intro">Anatoteka es un atlas interactivo de anatomía y una ayuda para el estudio. Describe los músculos, los huesos y los nervios de todo el cuerpo, y el modelo 3D permite verlos desde cualquier lado. Las tarjetas y el test ayudan a recordar los músculos.</string>
+    <string name="about_intro">Anatoteka es un atlas interactivo de anatomía y una ayuda para el estudio. Describe los músculos, los huesos, las articulaciones, los nervios, los vasos y los órganos de todo el cuerpo, y el modelo 3D permite verlos desde cualquier lado. Las tarjetas y el test ayudan a recordar los músculos.</string>
     <string name="about_offline">La aplicación funciona sin internet y no envía nada desde el teléfono.</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author">La aplicación es obra de ArekDe:</string>
     <string name="about_content_title">Sobre el contenido</string>
     <string name="about_content">Ningún especialista ha revisado todavía las descripciones ni las traducciones, así que contrasta lo importante con un manual. La aplicación no sirve para diagnosticar ni para tratar.</string>
     <string name="about_model_title">Modelo 3D y dibujos</string>
-    <string name="about_model">Se basan en el modelo Z-Anatomy (Gauthier Kervyn y coautores), creado a partir de BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Cambios: selección de estructuras, mallas simplificadas, colores, iluminación, marcas de las inserciones y músculos, nervios, cartílagos y dientes añadidos que no estaban en el modelo. Las zonas de inserción marcadas son aproximadas; la lista completa está en la descripción de cada músculo.</string>
+    <string name="about_model">Se basan en el modelo Z-Anatomy (Gauthier Kervyn y coautores), creado a partir de BodyParts3D, © The Database Center for Life Science (CC BY 4.0). Cambios: selección de estructuras, mallas simplificadas, colores, iluminación, marcas de las inserciones y músculos, nervios, cartílagos, ligamentos, dientes y órganos añadidos que no estaban en el modelo. Las zonas de inserción marcadas son aproximadas; la lista completa está en la descripción de cada músculo.</string>
+    <string name="about_female">El modelo femenino se obtuvo a partir del masculino. Los huesos se modificaron según las diferencias medias medidas en tomografías de 966 personas del conjunto TotalSegmentator (CC BY 4.0); las extremidades, la laringe y el grosor muscular siguen mediciones publicadas. El periné y los órganos reproductores femeninos se modelaron aparte. Es un cuerpo medio, y los cuerpos reales varían. Datos:</string>
     <string name="about_license">El modelo y los dibujos están disponibles con la licencia CC BY-SA 4.0. Puedes copiarlos y modificarlos si citas a los autores y mantienes la misma licencia:</string>
     <string name="about_cards">El algoritmo FSRS-6 calcula las fechas de repaso. Se basa en py-fsrs, © Open Spaced Repetition (licencia MIT).</string>
     <string name="about_source_title">Código fuente</string>
